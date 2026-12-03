@@ -2,6 +2,7 @@
 A journal of the real reasoning behind this build: decisions, options rejected, and things that broke along the way.
 
 ## Index
+- [Entry 130 — Package the CFPB evaluation desk for Azure](#entry-130--package-the-cfpb-evaluation-desk-for-azure)
 - [Entry 129 — Exercise CFPB scope routing on Nemotron Free](#entry-129--exercise-cfpb-scope-routing-on-nemotron-free)
 - [Entry 125 — Bootstrap Olist from inside the private network](#entry-125--bootstrap-olist-from-inside-the-private-network)
 - [Entry 124 — Match Azure resources to the trial offer](#entry-124--match-azure-resources-to-the-trial-offer)
@@ -8964,3 +8965,57 @@ fields to be omitted even though the v2 validator needs them for an in-scope ans
 The revised candidate requires explicit fields, clarifies the nested response and
 records failed timing stages. A fresh live check is needed to determine whether
 that addresses the observed failure. The first attempt remains consumed.
+
+
+## Entry 130 — Package the CFPB evaluation desk for Azure
+
+**Files touched:** `projects/cfpb-triage/src/cfpb_triage/hosted_demo.py`,
+`projects/cfpb-triage/src/cfpb_triage/desk_api.py`, `containers/cfpb-azure/`,
+`deploy/cfpb-azure/`, `.github/workflows/cfpb-azure-image.yml`
+
+### Context
+
+The revised one-attempt Nemotron smoke verified the expected urgent review route.
+The desk itself still pins successful publication to the existing Gemini comparator.
+The owner authorized starting the hosted exercise and evaluation preparation.
+
+### Before you read on
+
+Which credentials and permissions does a desk process need to serve review requests,
+and which ones belong in a separate migration or evaluation job?
+
+### Options considered
+
+- Reuse the local desk CLI as the public process. It expects a disposable Workspace
+  service and only accepts a loopback origin.
+- Extend the same app factory with a trusted HTTPS opt-in. Keep the installed schema
+  and trusted provisioning logic and supply an Azure database factory at the host boundary.
+- Attach the smoke key to the app. This would conflate a spent single-case grant with
+  the hosted worker and would not satisfy the store's pinned comparator.
+
+### How to build it
+
+1. Add a host entry point with separate bootstrap, seed, serve, worker and status commands.
+   Restrict both connection modes to the dedicated database and verified Azure TLS.
+   Bootstrap checks its runtime grant target, installs both schemas and provisions the
+   reviewer. Seed exactly one invented case through the normal enrollment store.
+2. At the app factory, keep local origin validation by default. For the hosted caller
+   require a bare HTTPS domain, exact Origin and Host, and secure cookies. Retain CSRF
+   and session verification on mutations. Verify startup permissions through the runtime
+   connection. Separate liveness from an actual read using runtime grants for readiness.
+3. Build with the existing pinned bases and locked CFPB web extra. Run the image as a
+   non-root user and pin deployments by image digest. Configure one IP-restricted
+   evaluation app and a separate logical PostgreSQL database through the Bicep templates.
+   See [the operator sequence](docs/cfpb-azure-exercise.md).
+4. Exercise the protected routes with an invented login, unhealthy database, and
+   real PostgreSQL bootstrap, seed, queue state and review receipt where available.
+   Record the status of the local image and cloud preview separately.
+
+### What went wrong
+
+The first implementation inferred the hostname's nullability through separate
+boolean checks. Mypy still saw a possible null for TrustedHostMiddleware.
+An explicit hostname check made the same invariant visible to the type checker.
+The installed Docker engine was off initially. Starting it made a local Linux build
+and disposable PostgreSQL checks possible. Azure runtime verification requires an
+authenticated subscription and is separate from those local checks.
