@@ -21,6 +21,41 @@ does not trigger another model; scope disagreement waits. Default thresholds1.01
 automatic classification/unrelated response. Exactness is independently checked; semantic
 relevance still needs applicable reference evidence. Tests use invented gateways, not models.
 
+## Follow the invented Nemotron smoke check
+
+[`nemotron_smoke.py`](../projects/cfpb-triage/src/cfpb_triage/nemotron_smoke.py)
+builds one request from a fixed invented narrative and a one-pair taxonomy. The
+smoke entry point reads a process-scoped key and creates a fresh private receipt
+directory. `SmokeGateway.generate` compares the whole request against the fixed
+fixture, reserves it before the network call and verifies the response came from
+the NVIDIA Free route at reported zero cost. A repeated invocation against the
+reserved directory has no model access.
+
+`route_v2` still parses the output, checks exact evidence and applies the review
+policy. The smoke receipt distinguishes transport usage from an accepted route
+and records stage timings without returning the model's raw answer. The first live
+attempt ended in review after `invalid_response`. The separately approved second
+attempt passed scope, quotation and urgency checks at USD 0 reported cost. The smoke runner has no serving
+desk, Azure credentials, archive importer or qualification-study mode.
+
+## Follow the hosted evaluation boundary
+
+[`hosted_demo.py`](../projects/cfpb-triage/src/cfpb_triage/hosted_demo.py)
+accepts a TLS-verified DSN for the dedicated Azure database and role. Bootstrap
+pin-checks the review and evaluation schemas and provisions an invented-case account
+in one transaction. The trusted seed command and no-provider worker run separately
+with the restricted DSN. The web process loads neither migration credentials nor
+the provider secret. An HTTPS origin expressly opts into secure session cookies
+while the local desk continues to accept only loopback HTTP. The readiness probe
+checks the two schemas through the runtime login. The private status command
+returns queue counts and oldest age without identities or text.
+
+The current successful hosted desk result still has to pass
+`EvaluationStore.finish_evaluation`, which checks model identity against the existing
+comparator. The local Nemotron receipt does not bypass that database fence. See the
+[Azure exercise order](cfpb-azure-exercise.md) and
+[qualification study preparation](cfpb-nemotron-evaluation-preparation.md).
+
 ## Follow a human work receipt
 
 `evaluation_store.setup_evaluation` SHA-pins additive `cfpb_eval` DDL without changing v1.

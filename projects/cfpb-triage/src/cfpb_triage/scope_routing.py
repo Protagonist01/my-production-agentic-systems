@@ -1,6 +1,7 @@
 """Opt-in v2 scope-aware routing. No business tools, live CLI or retry loop."""
 
 import json
+from collections.abc import Callable
 from typing import Annotated, Literal, Self
 
 from agent_harness.contracts import (
@@ -137,6 +138,7 @@ def _attempt(
     taxonomy: Taxonomy,
     choice: Route,
     profiler: Profiler,
+    prepare_request: Callable[[ModelRequest], ModelRequest] | None,
 ) -> ScopeAttempt:
     request = ModelRequest(
         provider="google-gemini-developer-api",
@@ -149,9 +151,11 @@ def _attempt(
         parameters={"temperature": 0.0, "max_output_tokens": 1024, "thinking_level": "LOW"},
         output_schema=ScopeOutput.model_json_schema(),
     )
+    if prepare_request is not None:
+        request = prepare_request(request)
     with profiler.span("cheap_request" if choice == "cheap" else "strong_request"):
         response = gateway.generate(context, request)
-    base = {"route": choice, "model": MODELS[choice], "usage": response.usage}
+    base = {"route": choice, "model": request.model, "usage": response.usage}
     if response.failure:
         return ScopeAttempt(**base, failure=response.failure.code)  # type: ignore[arg-type]
     if response.provider != request.provider or response.model != request.model:
@@ -188,6 +192,7 @@ def route_v2(
     *,
     mode: Literal["cheap_first", "cheap_only", "strong_only"] | None = None,
     profiler: Profiler | None = None,
+    prepare_request: Callable[[ModelRequest], ModelRequest] | None = None,
 ) -> ScopeDecision:
     profiler = profiler or Profiler()
     with profiler.span("input_validation"):
@@ -221,7 +226,7 @@ def route_v2(
         else ("cheap", "strong")
     )
     for choice in choices:
-        attempt = _attempt(gateway, context, complaint, taxonomy, choice, profiler)
+        attempt = _attempt(gateway, context, complaint, taxonomy, choice, profiler, prepare_request)
         attempts.append(attempt)
         with profiler.span("routing"):
             if attempt.failure or attempt.output is None:

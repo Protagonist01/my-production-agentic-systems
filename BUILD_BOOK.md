@@ -2,6 +2,8 @@
 A journal of the real reasoning behind this build: decisions, options rejected, and things that broke along the way.
 
 ## Index
+- [Entry 130 — Package the CFPB evaluation desk for Azure](#entry-130--package-the-cfpb-evaluation-desk-for-azure)
+- [Entry 129 — Exercise CFPB scope routing on Nemotron Free](#entry-129--exercise-cfpb-scope-routing-on-nemotron-free)
 - [Entry 125 — Bootstrap Olist from inside the private network](#entry-125--bootstrap-olist-from-inside-the-private-network)
 - [Entry 124 — Match Azure resources to the trial offer](#entry-124--match-azure-resources-to-the-trial-offer)
 - [Entry 123 — Package the SIM workflow for Azure](#entry-123--package-the-sim-workflow-for-azure)
@@ -8907,3 +8909,113 @@ because an interrupted caller may have reached the provider.
 Pin the free route and check provider, model, finish status and cost
 before reading the proposal. Route failures to review. Keep policy
 and customer confirmation in the existing workflow.
+
+
+## Entry 129 — Exercise CFPB scope routing on Nemotron Free
+
+**Files touched:** `projects/cfpb-triage/src/cfpb_triage/nemotron_smoke.py`,
+`projects/cfpb-triage/src/cfpb_triage/scope_routing.py`,
+`tests/test_cfpb_nemotron_smoke.py`
+
+### Context
+
+The owner selected the NVIDIA Nemotron route already used by Revenue. CFPB's v2 desk
+defaults to review-required with no provider call. The first check used an invented
+complaint that describes active unauthorized access and should remain in review.
+
+### Before you read on
+
+If an HTTP response confirms the free route and reports usage, which application
+observations do you still need before calling the integration healthy?
+
+### Options considered
+
+- Point the previous CFPB Gemini worker at a different hostname. Its v1 contract and
+  request format do not exercise the v2 scope classifier.
+- Reuse the Revenue assessment entry point. Its input allowlist, answer schema and
+  quota are scoped to invented contracts.
+- Add a CFPB-specific smoke entry point and keep the v2 decision and evidence checks.
+  Use the same NVIDIA-only, zero-price OpenRouter routing parameters as Revenue.
+
+### How to build it
+
+1. Leave the existing v2 request as the default. Give the local smoke caller an
+   explicit request adapter. Record the model from the actual request in the attempt.
+2. Define the invented narrative, a one-pair taxonomy and a review-only single-stage
+   policy in the smoke module. Build the sole accepted request from those bytes.
+   Reject changes to its messages, options or schema before accessing the network.
+3. Put the OpenRouter key in a process environment variable via a private launcher.
+   Create a new receipt directory and reserve the request hash before sending. Reuse
+   the same directory when verifying duplicate refusal. Never send a second request
+   because the first one timed out or returned unusable output.
+4. Validate the reported NVIDIA provider, model identity and zero cost. Pass the
+   structured output to `route_v2` for quote and taxonomy checks. Confirm the expected
+   elevated priority and human-review decision. Keep only outcome, usage and stage
+   timings in the result receipt.
+5. Use the fake HTTPS test to verify reservation ordering, exact evidence checks and
+   one-call behavior. The original live receipt is retained separately.
+
+### What went wrong
+
+The first request received a response from the pinned model with 379 input tokens,
+39 output tokens and USD 0 reported cost. CFPB recorded `invalid_response` and
+`review_required`. The receipt did not capture the failing stage, so the exact defect
+is unknown. Inspection found the wire schema allowed top-level classification and quote
+fields to be omitted even though the v2 validator needs them for an in-scope answer.
+The revised candidate requires explicit fields, clarifies the nested response and
+records failed timing stages. A fresh live check is needed to determine whether
+that addresses the observed failure. The first attempt remains consumed.
+
+
+## Entry 130 — Package the CFPB evaluation desk for Azure
+
+**Files touched:** `projects/cfpb-triage/src/cfpb_triage/hosted_demo.py`,
+`projects/cfpb-triage/src/cfpb_triage/desk_api.py`, `containers/cfpb-azure/`,
+`deploy/cfpb-azure/`, `.github/workflows/cfpb-azure-image.yml`
+
+### Context
+
+The revised one-attempt Nemotron smoke verified the expected urgent review route.
+The desk itself still pins successful publication to the existing Gemini comparator.
+The owner authorized starting the hosted exercise and evaluation preparation.
+
+### Before you read on
+
+Which credentials and permissions does a desk process need to serve review requests,
+and which ones belong in a separate migration or evaluation job?
+
+### Options considered
+
+- Reuse the local desk CLI as the public process. It expects a disposable Workspace
+  service and only accepts a loopback origin.
+- Extend the same app factory with a trusted HTTPS opt-in. Keep the installed schema
+  and trusted provisioning logic and supply an Azure database factory at the host boundary.
+- Attach the smoke key to the app. This would conflate a spent single-case grant with
+  the hosted worker and would not satisfy the store's pinned comparator.
+
+### How to build it
+
+1. Add a host entry point with separate bootstrap, seed, serve, worker and status commands.
+   Restrict both connection modes to the dedicated database and verified Azure TLS.
+   Bootstrap checks its runtime grant target, installs both schemas and provisions the
+   reviewer. Seed exactly one invented case through the normal enrollment store.
+2. At the app factory, keep local origin validation by default. For the hosted caller
+   require a bare HTTPS domain, exact Origin and Host, and secure cookies. Retain CSRF
+   and session verification on mutations. Verify startup permissions through the runtime
+   connection. Separate liveness from an actual read using runtime grants for readiness.
+3. Build with the existing pinned bases and locked CFPB web extra. Run the image as a
+   non-root user and pin deployments by image digest. Configure one IP-restricted
+   evaluation app and a separate logical PostgreSQL database through the Bicep templates.
+   See [the operator sequence](docs/cfpb-azure-exercise.md).
+4. Exercise the protected routes with an invented login, unhealthy database, and
+   real PostgreSQL bootstrap, seed, queue state and review receipt where available.
+   Record the status of the local image and cloud preview separately.
+
+### What went wrong
+
+The first implementation inferred the hostname's nullability through separate
+boolean checks. Mypy still saw a possible null for TrustedHostMiddleware.
+An explicit hostname check made the same invariant visible to the type checker.
+The installed Docker engine was off initially. Starting it made a local Linux build
+and disposable PostgreSQL checks possible. Azure runtime verification requires an
+authenticated subscription and is separate from those local checks.
