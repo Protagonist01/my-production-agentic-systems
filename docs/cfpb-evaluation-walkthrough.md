@@ -21,6 +21,23 @@ does not trigger another model; scope disagreement waits. Default thresholds1.01
 automatic classification/unrelated response. Exactness is independently checked; semantic
 relevance still needs applicable reference evidence. Tests use invented gateways, not models.
 
+## Follow the invented Nemotron smoke check
+
+[`nemotron_smoke.py`](../projects/cfpb-triage/src/cfpb_triage/nemotron_smoke.py)
+builds one request from a fixed invented narrative and a one-pair taxonomy. The
+smoke entry point reads a process-scoped key and creates a fresh private receipt
+directory. `SmokeGateway.generate` compares the whole request against the fixed
+fixture, reserves it before the network call and verifies the response came from
+the NVIDIA Free route at reported zero cost. A repeated invocation against the
+reserved directory has no model access.
+
+`route_v2` still parses the output, checks exact evidence and applies the review
+policy. The smoke receipt distinguishes transport usage from an accepted route
+and records stage timings without returning the model's raw answer. The live
+attempt consumed one request and ended in review after `invalid_response`. The
+revised schema is covered by fake HTTPS tests. The smoke runner has no serving
+desk, Azure credentials, archive importer or qualification-study mode.
+
 ## Follow a human work receipt
 
 `evaluation_store.setup_evaluation` SHA-pins additive `cfpb_eval` DDL without changing v1.

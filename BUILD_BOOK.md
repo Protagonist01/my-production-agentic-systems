@@ -2,6 +2,7 @@
 A journal of the real reasoning behind this build: decisions, options rejected, and things that broke along the way.
 
 ## Index
+- [Entry 129 — Exercise CFPB scope routing on Nemotron Free](#entry-129--exercise-cfpb-scope-routing-on-nemotron-free)
 - [Entry 125 — Bootstrap Olist from inside the private network](#entry-125--bootstrap-olist-from-inside-the-private-network)
 - [Entry 124 — Match Azure resources to the trial offer](#entry-124--match-azure-resources-to-the-trial-offer)
 - [Entry 123 — Package the SIM workflow for Azure](#entry-123--package-the-sim-workflow-for-azure)
@@ -8907,3 +8908,59 @@ because an interrupted caller may have reached the provider.
 Pin the free route and check provider, model, finish status and cost
 before reading the proposal. Route failures to review. Keep policy
 and customer confirmation in the existing workflow.
+
+
+## Entry 129 — Exercise CFPB scope routing on Nemotron Free
+
+**Files touched:** `projects/cfpb-triage/src/cfpb_triage/nemotron_smoke.py`,
+`projects/cfpb-triage/src/cfpb_triage/scope_routing.py`,
+`tests/test_cfpb_nemotron_smoke.py`
+
+### Context
+
+The owner selected the NVIDIA Nemotron route already used by Revenue. CFPB's v2 desk
+defaults to review-required with no provider call. The first check used an invented
+complaint that describes active unauthorized access and should remain in review.
+
+### Before you read on
+
+If an HTTP response confirms the free route and reports usage, which application
+observations do you still need before calling the integration healthy?
+
+### Options considered
+
+- Point the previous CFPB Gemini worker at a different hostname. Its v1 contract and
+  request format do not exercise the v2 scope classifier.
+- Reuse the Revenue assessment entry point. Its input allowlist, answer schema and
+  quota are scoped to invented contracts.
+- Add a CFPB-specific smoke entry point and keep the v2 decision and evidence checks.
+  Use the same NVIDIA-only, zero-price OpenRouter routing parameters as Revenue.
+
+### How to build it
+
+1. Leave the existing v2 request as the default. Give the local smoke caller an
+   explicit request adapter. Record the model from the actual request in the attempt.
+2. Define the invented narrative, a one-pair taxonomy and a review-only single-stage
+   policy in the smoke module. Build the sole accepted request from those bytes.
+   Reject changes to its messages, options or schema before accessing the network.
+3. Put the OpenRouter key in a process environment variable via a private launcher.
+   Create a new receipt directory and reserve the request hash before sending. Reuse
+   the same directory when verifying duplicate refusal. Never send a second request
+   because the first one timed out or returned unusable output.
+4. Validate the reported NVIDIA provider, model identity and zero cost. Pass the
+   structured output to `route_v2` for quote and taxonomy checks. Confirm the expected
+   elevated priority and human-review decision. Keep only outcome, usage and stage
+   timings in the result receipt.
+5. Use the fake HTTPS test to verify reservation ordering, exact evidence checks and
+   one-call behavior. The original live receipt is retained separately.
+
+### What went wrong
+
+The first request received a response from the pinned model with 379 input tokens,
+39 output tokens and USD 0 reported cost. CFPB recorded `invalid_response` and
+`review_required`. The receipt did not capture the failing stage, so the exact defect
+is unknown. Inspection found the wire schema allowed top-level classification and quote
+fields to be omitted even though the v2 validator needs them for an in-scope answer.
+The revised candidate requires explicit fields, clarifies the nested response and
+records failed timing stages. A fresh live check is needed to determine whether
+that addresses the observed failure. The first attempt remains consumed.
