@@ -4,9 +4,8 @@ param location string
 param appName string
 @description('CFPB image with a verified linux/amd64 digest.')
 param image string
-@description('CIDR for the evaluation reviewers. Keep restricted to the approved network.')
-@minLength(9)
-param reviewerNetwork string
+@description('Optional reviewer CIDR. Empty permits access to the HTTPS sign-in page from any network.')
+param reviewerNetwork string = ''
 @secure()
 @description('Restricted CFPB runtime DSN with sslmode=verify-full.')
 param runtimeDsn string
@@ -33,7 +32,7 @@ resource app 'Microsoft.App/containerApps@2025-01-01' = {
         allowInsecure: false
         targetPort: 8080
         transport: 'auto'
-        ipSecurityRestrictions: [
+        ipSecurityRestrictions: empty(reviewerNetwork) ? [] : [
           {
             name: 'evaluation-reviewers'
             ipAddressRange: reviewerNetwork

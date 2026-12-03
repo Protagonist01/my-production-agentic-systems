@@ -22,8 +22,10 @@ binding that both the worker and publication fence enforce.
 3. Run Azure Resource Manager what-if separately for
    [database.bicep](../deploy/cfpb-azure/database.bicep) and
    [demo.bicep](../deploy/cfpb-azure/demo.bicep). Pass the runtime DSN via a private
-   parameter file outside Git. The app must list the approved reviewer network as its
-   only ingress allow rule. Review the preview before applying.
+   parameter file outside Git. The owner chose HTTPS access without an IP restriction
+   for the initial exercise. Leave `reviewerNetwork` empty. Reviewer accounts and
+   case authorization remain required. Use only invented cases on this deployment.
+   Supply one approved CIDR to restrict ingress later. Review the preview before applying.
 4. Provision `cfpb_demo_runtime` as a separate login with a budget of at most four
    connections and no administrative roles. Revoke database CONNECT and TEMPORARY from
    PUBLIC on `cfpb_demo`. Grant CONNECT to the named runtime and migration roles.
