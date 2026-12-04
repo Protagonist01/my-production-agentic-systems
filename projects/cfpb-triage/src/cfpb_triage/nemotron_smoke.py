@@ -23,6 +23,7 @@ from agent_harness.gateway import failed_response
 from pydantic import JsonValue
 
 from cfpb_triage.scope_routing import (
+    NEMOTRON_MODEL,
     PROMPT,
     SCOPE_PROMPT,
     ScopeDecision,
@@ -33,7 +34,7 @@ from cfpb_triage.scope_routing import (
 from cfpb_triage.source_contracts import ComplaintInput
 from cfpb_triage.triage_contracts import Taxonomy, digest_text
 
-MODEL = "nvidia/nemotron-3.5-super-vl:free"
+MODEL = NEMOTRON_MODEL
 REVISION = "nvidia/nemotron-3.5-super-vl-20261015:free"
 HOST = "openrouter.ai"
 NARRATIVE = (
@@ -77,7 +78,7 @@ FIXTURE_INSTRUCTION = (
 )
 
 
-def smoke_request() -> ModelRequest:
+def nemotron_request(narrative: str) -> ModelRequest:
     schema = ScopeOutput.model_json_schema()
     required_schema(schema)
     return ModelRequest(
@@ -89,11 +90,15 @@ def smoke_request() -> ModelRequest:
                 role="system",
                 content=PROMPT + SCOPE_PROMPT + FIXTURE_INSTRUCTION + json.dumps(TAXONOMY.pairs),
             ),
-            ModelMessage(role="user", content=json.dumps({"narrative": NARRATIVE})),
+            ModelMessage(role="user", content=json.dumps({"narrative": narrative})),
         ),
         parameters={"temperature": 0, "max_tokens": 1024, "reasoning": {"enabled": False}},
         output_schema=schema,
     )
+
+
+def smoke_request() -> ModelRequest:
+    return nemotron_request(NARRATIVE)
 
 
 @dataclass(frozen=True)
@@ -118,88 +123,90 @@ class SmokeGateway:
                 request, "budget_exhausted", "Smoke attempt consumed", dispatched=False
             )
 
-        connection = HTTPSConnection(HOST, timeout=20)
-        try:
-            payload: dict[str, object] = {
-                "model": MODEL,
-                "messages": [
-                    {"role": msg.role, "content": msg.content} for msg in request.messages
-                ],
-                **request.parameters,
-                "stream": False,
-                "provider": {
-                    "only": ["nvidia"],
-                    "allow_fallbacks": False,
-                    "require_parameters": True,
-                    "max_price": {"prompt": 0, "completion": 0, "request": 0},
+        return complete(self.key, request)
+
+
+def complete(key: str, request: ModelRequest) -> ModelResponse:
+    connection = HTTPSConnection(HOST, timeout=20)
+    try:
+        payload: dict[str, object] = {
+            "model": MODEL,
+            "messages": [{"role": msg.role, "content": msg.content} for msg in request.messages],
+            **request.parameters,
+            "stream": False,
+            "provider": {
+                "only": ["nvidia"],
+                "allow_fallbacks": False,
+                "require_parameters": True,
+                "max_price": {"prompt": 0, "completion": 0, "request": 0},
+            },
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "cfpb_scope",
+                    "strict": True,
+                    "schema": request.output_schema,
                 },
-                "response_format": {
-                    "type": "json_schema",
-                    "json_schema": {
-                        "name": "cfpb_scope",
-                        "strict": True,
-                        "schema": request.output_schema,
-                    },
-                },
-            }
-            connection.request(
-                "POST",
-                "/api/v1/chat/completions",
-                body=json.dumps(payload).encode("utf-8"),
-                headers={"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"},
-            )
-            response = connection.getresponse()
-            if response.status != 200:
-                failure: FailureCode = "rate_limited" if response.status == 429 else "unavailable"
-                return failed_response(
-                    request, failure, f"OpenRouter HTTP {response.status}", dispatched=True
-                )
-            raw = response.read(65537)
-            if len(raw) > 65536:
-                raise ValueError("Oversized response")
-            body = json.loads(raw, parse_float=Decimal)
-            (choice,) = body["choices"]
-            message = choice["message"]
-            usage = body["usage"]
-            if (
-                body["model"] not in (MODEL, REVISION, MODEL.removesuffix(":free"))
-                or body["provider"].casefold() != "nvidia"
-                or choice["finish_reason"] != "stop"
-                or body.get("error")
-                or message["role"] != "assistant"
-                or message.get("tool_calls")
-                or message.get("function_call")
-                or message.get("refusal")
-                or type(usage["cost"]) not in (Decimal, int)
-                or usage["cost"] != 0
-            ):
-                raise ValueError("Unverified free response")
-            return ModelResponse(
-                provider=request.provider,
-                model=request.model,
-                model_revision=body["model"],
-                output=ModelMessage(role="assistant", content=message["content"]),
-                finish_reason="stop",
-                usage=Usage(
-                    model_calls=1,
-                    input_tokens=usage["prompt_tokens"],
-                    output_tokens=usage["completion_tokens"],
-                    cost=Decimal(0),
-                    cost_currency="USD",
-                ),
-            )
-        except TimeoutError:
-            return failed_response(request, "timeout", "OpenRouter timed out", dispatched=True)
-        except (OSError, HTTPException):
+            },
+        }
+        connection.request(
+            "POST",
+            "/api/v1/chat/completions",
+            body=json.dumps(payload).encode("utf-8"),
+            headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+        )
+        response = connection.getresponse()
+        if response.status != 200:
+            failure: FailureCode = "rate_limited" if response.status == 429 else "unavailable"
             return failed_response(
-                request, "unavailable", "OpenRouter transport failed", dispatched=True
+                request, failure, f"OpenRouter HTTP {response.status}", dispatched=True
             )
-        except (ValueError, KeyError, TypeError, AttributeError):
-            return failed_response(
-                request, "invalid_response", "Unverified free response", dispatched=True
-            )
-        finally:
-            connection.close()
+        raw = response.read(65537)
+        if len(raw) > 65536:
+            raise ValueError("Oversized response")
+        body = json.loads(raw, parse_float=Decimal)
+        (choice,) = body["choices"]
+        message = choice["message"]
+        usage = body["usage"]
+        if (
+            body["model"] not in (MODEL, REVISION, MODEL.removesuffix(":free"))
+            or body["provider"].casefold() != "nvidia"
+            or choice["finish_reason"] != "stop"
+            or body.get("error")
+            or message["role"] != "assistant"
+            or message.get("tool_calls")
+            or message.get("function_call")
+            or message.get("refusal")
+            or type(usage["cost"]) not in (Decimal, int)
+            or usage["cost"] != 0
+        ):
+            raise ValueError("Unverified free response")
+        return ModelResponse(
+            provider=request.provider,
+            model=request.model,
+            model_revision=body["model"],
+            output=ModelMessage(role="assistant", content=message["content"]),
+            finish_reason="stop",
+            usage=Usage(
+                model_calls=1,
+                input_tokens=usage["prompt_tokens"],
+                output_tokens=usage["completion_tokens"],
+                cost=Decimal(0),
+                cost_currency="USD",
+            ),
+        )
+    except TimeoutError:
+        return failed_response(request, "timeout", "OpenRouter timed out", dispatched=True)
+    except (OSError, HTTPException):
+        return failed_response(
+            request, "unavailable", "OpenRouter transport failed", dispatched=True
+        )
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return failed_response(
+            request, "invalid_response", "Unverified free response", dispatched=True
+        )
+    finally:
+        connection.close()
 
 
 def assess(gateway: SmokeGateway) -> ScopeDecision:

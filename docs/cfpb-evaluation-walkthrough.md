@@ -52,7 +52,13 @@ returns queue counts and oldest age without identities or text.
 
 The current successful hosted desk result still has to pass
 `EvaluationStore.finish_evaluation`, which checks model identity against the existing
-comparator. The local Nemotron receipt does not bypass that database fence. See the
+comparator. The hosted Nemotron binding selects only registered invented cases.
+[`hosted_nemotron.py`](../projects/cfpb-triage/src/cfpb_triage/hosted_nemotron.py)
+checks the fixture and exact request, then commits a case-and-lease reservation
+before the HTTPS call. The publication path checks the reservation and verified
+free usage. Reviewers see the evidence-checked classification or failure and
+retain responsibility for the final disposition. The model job has no privileges
+to alter a complaint or act on a consumer account. See the
 [Azure exercise order](cfpb-azure-exercise.md) and
 [qualification study preparation](cfpb-nemotron-evaluation-preparation.md).
 

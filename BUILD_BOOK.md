@@ -2,6 +2,7 @@
 A journal of the real reasoning behind this build: decisions, options rejected, and things that broke along the way.
 
 ## Index
+- [Entry 131 — Run the CFPB model in a hosted worker](#entry-131--run-the-cfpb-model-in-a-hosted-worker)
 - [Entry 130 — Package the CFPB evaluation desk for Azure](#entry-130--package-the-cfpb-evaluation-desk-for-azure)
 - [Entry 129 — Exercise CFPB scope routing on Nemotron Free](#entry-129--exercise-cfpb-scope-routing-on-nemotron-free)
 - [Entry 125 — Bootstrap Olist from inside the private network](#entry-125--bootstrap-olist-from-inside-the-private-network)
@@ -9019,3 +9020,36 @@ An explicit hostname check made the same invariant visible to the type checker.
 The installed Docker engine was off initially. Starting it made a local Linux build
 and disposable PostgreSQL checks possible. Azure runtime verification requires an
 authenticated subscription and is separate from those local checks.
+
+
+## Entry 131 — Run the CFPB model in a hosted worker
+
+The PostgreSQL desk previously sent its invented case straight to review, and the
+developer's laptop exercised Nemotron separately. We wanted the same job that
+claims the case to produce the model result the reviewer sees. Adding the key
+to the serving app would give a public-facing process provider access. Use a
+separate manual worker job and the runtime database login.
+
+1. Add an optional model binding to the policy and omit it from existing
+   serialized policies. A historical policy hash still verifies. In
+   `claim_evaluation`, filter by the binding so a regular worker cannot take
+   the model exercise cases. Pin the thresholds above the confidence range
+   so the result always goes to review.
+2. Add `enable-model` and `seed-model`. The former creates a ledger with
+   the two allowed case keys and grants only insert and read. Run it with the
+   migration login. Seed twice with the runtime login and confirm the existing
+   case state survives. This keeps setup retryable without extending the
+   provider allowance.
+3. Reuse the Nemotron smoke transport. Before calling it, compare the narrative
+   and wire request with the registered fixture. Insert the request hash using
+   the current case version, lease and initial claim. Exit the transaction
+   before sending the request. The unique key blocks concurrent or restarted
+   workers from spending a second attempt.
+4. Use the existing evidence checks and require a matching reservation and
+   verified USD 0 for publication of a model success. Use `model-status`
+   to count reserved attempts and verify the published outcome without printing
+   a narrative or credential.
+5. In `test_cfpb_operations_exercise.py`, use a separate database connection
+   inside the fake transport to witness the committed reservation. Verify both
+   responses reach the protected desk and the third worker step finds no work.
+   Follow the Azure exercise runbook for the separate hosted provider check.
