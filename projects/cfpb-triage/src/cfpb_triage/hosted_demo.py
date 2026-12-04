@@ -12,6 +12,7 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from psycopg.conninfo import conninfo_to_dict
 
+from cfpb_triage import hosted_nemotron
 from cfpb_triage.desk_api import create_app
 from cfpb_triage.desk_auth import AuthStore, ConnectionFactory, provision, setup_review
 from cfpb_triage.desk_contracts import Principal
@@ -19,6 +20,7 @@ from cfpb_triage.desk_store import DeskStore
 from cfpb_triage.evaluation_store import EvaluationStore, provision_participant, setup_evaluation
 from cfpb_triage.evaluation_worker import step_evaluation
 from cfpb_triage.nemotron_smoke import COMPLAINT, POLICY, TAXONOMY
+from cfpb_triage.scope_routing import NEMOTRON_MODEL
 
 DATABASE = "cfpb_demo"
 RUNTIME_ROLE = "cfpb_demo_runtime"
@@ -166,13 +168,32 @@ def application(connect: ConnectionFactory, hostname: str) -> FastAPI:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("bootstrap", "seed", "serve", "worker", "status"))
+    parser.add_argument(
+        "mode",
+        choices=(
+            "bootstrap",
+            "seed",
+            "serve",
+            "worker",
+            "status",
+            "enable-model",
+            "seed-model",
+            "model-worker",
+            "model-status",
+        ),
+    )
     args = parser.parse_args()
     try:
         if args.mode == "bootstrap":
             bootstrap(
                 connection_factory(os.environ["CFPB_DEMO_ADMIN_DSN"], migration=True),
                 os.environ["CFPB_DEMO_REVIEWER_PASSWORD"],
+            )
+        elif args.mode == "enable-model":
+            hosted_nemotron.setup(
+                connection_factory(os.environ["CFPB_DEMO_ADMIN_DSN"], migration=True),
+                REVIEWER,
+                RUNTIME_ROLE,
             )
         else:
             connect = connection_factory(os.environ["CFPB_DEMO_RUNTIME_DSN"])
@@ -181,6 +202,23 @@ def main() -> int:
                 print(json.dumps(queue_status(connect)))
             elif args.mode == "seed":
                 seed(connect)
+            elif args.mode == "seed-model":
+                hosted_nemotron.seed(EvaluationStore(connect), REVIEWER)
+            elif args.mode == "model-status":
+                print(json.dumps(hosted_nemotron.status(connect, REVIEWER)))
+            elif args.mode == "model-worker":
+                key = os.environ["CFPB_OPENROUTER_API_KEY"].strip()
+                if not key:
+                    raise ValueError("OpenRouter key missing")
+                print(
+                    json.dumps(
+                        step_evaluation(
+                            EvaluationStore(connect),
+                            lambda claim: hosted_nemotron.assess(claim, connect, key),
+                            model_binding=NEMOTRON_MODEL,
+                        )
+                    )
+                )
             elif args.mode == "worker":
                 print(json.dumps(step_evaluation(EvaluationStore(connect))))
             else:

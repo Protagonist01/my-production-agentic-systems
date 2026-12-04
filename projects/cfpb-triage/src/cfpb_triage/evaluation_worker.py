@@ -32,13 +32,16 @@ def unavailable(claim: dict[str, Any]) -> ScopeDecision:
 
 
 def step_evaluation(
-    store: EvaluationStore, assess: Callable[[dict[str, Any]], ScopeDecision] = unavailable
+    store: EvaluationStore,
+    assess: Callable[[dict[str, Any]], ScopeDecision] = unavailable,
+    *,
+    model_binding: str | None = None,
 ) -> dict[str, bool]:
     profiler = Profiler()
     token = CURRENT.set(profiler)
     try:
         with profiler.span("claim"):
-            claim = store.claim_evaluation()
+            claim = store.claim_evaluation(model_binding=model_binding)
         if claim is None:
             return {"claimed": False, "published": False}
         # An expired claim may already have consumed a request. Do not redispatch it.

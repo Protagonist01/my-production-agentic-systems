@@ -6,8 +6,8 @@ source archive, this workstation's smoke receipts, and the OpenRouter key outsid
 serving image and app configuration. The bootstrap registers one invented complaint and
 one reviewer. The hosted worker can put the case into review without dispatching a model.
 The separately executed Nemotron smoke confirms local model connectivity and application
-validation. Publishing Nemotron decisions through the desk requires a versioned model
-binding that both the worker and publication fence enforce.
+validation. The separate Nemotron job uses a versioned model binding enforced by the worker
+and the PostgreSQL publication path.
 
 ## Preview and deploy
 
@@ -41,6 +41,29 @@ binding that both the worker and publication fence enforce.
    using the reviewer's private password. Run the image once with `worker` and the
    runtime DSN. Verify the case reaches review without a provider attempt. Accept
    the disposition, then replay the same command and verify one resulting receipt.
+
+## Run the hosted Nemotron exercise
+
+1. Publish one CI-verified image and use its digest for the job and desk. Run
+   `enable-model` once with the CFPB migration DSN in a separate private job.
+   It adds the attempt ledger and extends only the existing invented reviewer's
+   case assignments. Repeating the migration preserves both assignments and receipts.
+   Remove the migration credential from the one-time job after the run.
+2. Run `seed-model` with the restricted runtime DSN. It registers the invented
+   urgent transfer and unrelated-request fixtures once. Repeating it preserves
+   their state. The regular worker skips these cases.
+3. Use a manual, single-replica job with zero platform retries. Pass the runtime
+   DSN and `CFPB_OPENROUTER_API_KEY` as Azure secret references to the model job.
+   Invoke `model-worker` once per registered case. The job commits a PostgreSQL
+   reservation before making the NVIDIA Nemotron Free request. Only the exact
+   registered text can be sent. A timeout, malformed result or crash consumes
+   a reserved attempt. Each case has one slot and there are two slots in total.
+4. Run `model-status` with the runtime DSN to reconcile reservations and stored
+   results. For a successful exercise, inspect both case outcomes, verified
+   token usage and USD 0. Sign in to the desk and check both outcomes are
+   waiting for a reviewer. Compare the scopes to the scenario expectations
+   and retain any failures. These two checks are connectivity and workflow
+   evidence. Qualification requires its own frozen evaluation.
 
 ## Exercise evidence still to collect
 
