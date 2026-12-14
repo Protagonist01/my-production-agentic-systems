@@ -1,4 +1,4 @@
-"""Loopback-only CFPB reviewer API; browser inputs never carry authority."""
+"""Origin-bound CFPB reviewer API; browser inputs never carry authority."""
 
 import hashlib
 import json
@@ -68,24 +68,33 @@ def create_app(
     origin: str,
     trial_id: str,
     evaluation: EvaluationStore | None = None,
+    hosted_demo: bool = False,
 ) -> FastAPI:
     parsed = urlsplit(origin)
+    hostname = parsed.hostname
+    local = parsed.scheme == "http" and hostname in ("127.0.0.1", "localhost")
+    hosted = (
+        parsed.scheme == "https"
+        and bool(hostname)
+        and parsed.port is None
+        and parsed.netloc == hostname
+    )
     if (
-        parsed.scheme != "http"
-        or parsed.hostname not in ("127.0.0.1", "localhost")
+        hostname is None
+        or not (hosted if hosted_demo else local)
         or parsed.username
         or parsed.password
         or parsed.query
         or parsed.fragment
         or parsed.path not in ("", "/")
     ):
-        raise ValueError("explicit loopback origin required")
+        raise ValueError("explicit loopback or hosted HTTPS origin required")
     origin = origin.rstrip("/")
     suffix = hashlib.sha256(trial_id.encode()).hexdigest()[:12]
     cookie, csrf_cookie = "cfpb_triage_session_" + suffix, "cfpb_triage_csrf_" + suffix
     app = FastAPI(title="CFPB evidence desk", docs_url=None, redoc_url=None, openapi_url=None)
     app.add_middleware(BodyLimit)
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=[parsed.hostname])
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=[hostname])
 
     def same_origin(request: Request) -> None:
         if (
@@ -180,10 +189,22 @@ def create_app(
             {"username": user.username, "role": user.role, "tenant_id": user.tenant_id}
         )
         response.set_cookie(
-            cookie, token, httponly=True, samesite="strict", max_age=SESSION_SECONDS, path="/"
+            cookie,
+            token,
+            httponly=True,
+            secure=hosted_demo,
+            samesite="strict",
+            max_age=SESSION_SECONDS,
+            path="/",
         )
         response.set_cookie(
-            csrf_cookie, csrf, httponly=False, samesite="strict", max_age=SESSION_SECONDS, path="/"
+            csrf_cookie,
+            csrf,
+            httponly=False,
+            secure=hosted_demo,
+            samesite="strict",
+            max_age=SESSION_SECONDS,
+            path="/",
         )
         return response
 
@@ -192,8 +213,8 @@ def create_app(
         principal(request, mutation=True)
         auth.logout(request.cookies.get(cookie, ""))
         response = JSONResponse({"signed_out": True})
-        response.delete_cookie(cookie)
-        response.delete_cookie(csrf_cookie)
+        response.delete_cookie(cookie, secure=hosted_demo, httponly=True, samesite="strict")
+        response.delete_cookie(csrf_cookie, secure=hosted_demo, samesite="strict")
         return response
 
     @app.get("/api/session")

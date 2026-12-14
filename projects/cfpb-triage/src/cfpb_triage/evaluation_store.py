@@ -314,17 +314,18 @@ class EvaluationStore(DeskStore):
             )
             return version
 
-    def claim_evaluation(self) -> dict[str, Any] | None:
+    def claim_evaluation(self, *, model_binding: str | None = None) -> dict[str, Any] | None:
         with self.transaction() as c:
             now = self.clock()
             job = _query(
                 c,
                 "SELECT j.* FROM cfpb_eval.jobs j JOIN cfpb_eval.cases c "
                 "USING(tenant_id,case_id) WHERE c.accepted_at IS NULL "
-                "AND c.final_result IS NULL AND "
+                "AND c.final_result IS NULL "
+                "AND c.policy->>'model_binding' IS NOT DISTINCT FROM %s AND "
                 "(j.state='pending' OR (j.state='leased' AND j.lease_until<=%s)) "
                 "ORDER BY j.case_id FOR UPDATE OF c SKIP LOCKED LIMIT 1",
-                (now,),
+                (model_binding, now),
             ).fetchone()
             if job is None:
                 return None
@@ -420,7 +421,7 @@ class EvaluationStore(DeskStore):
             ):
                 raise ValueError("attempts differ from pinned comparator")
             for a in decision.attempts:
-                if a.failure is None and a.model != MODELS[a.route]:
+                if a.failure is None and a.model != (policy.model_binding or MODELS[a.route]):
                     raise ValueError("attempt model differs from pinned comparator")
                 if a.output:
                     expected = (
@@ -432,6 +433,22 @@ class EvaluationStore(DeskStore):
                         raise ValueError("attempt output differs from checked prediction")
                     if any(not unique_quote(complaint.narrative, q) for q in a.output.quotes):
                         raise ValueError("scope quote mismatch")
+            if policy.model_binding and last.failure is None:
+                usage = last.usage
+                if (
+                    usage is None
+                    or usage.model_calls != 1
+                    or usage.cost != 0
+                    or usage.cost_currency != "USD"
+                    or _query(
+                        c,
+                        "SELECT 1 FROM cfpb_eval.nemotron_attempts "
+                        "WHERE tenant_id=%s AND case_id=%s AND lease=%s",
+                        (claim["tenant_id"], decision.case_id, claim["lease"]),
+                    ).fetchone()
+                    is None
+                ):
+                    raise ValueError("bound model publication requires a reserved free attempt")
             if len(decision.attempts) > 1:
                 first = decision.attempts[0]
                 if (
