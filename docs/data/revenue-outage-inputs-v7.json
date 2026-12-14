@@ -1,0 +1,430 @@
+[
+  {
+    "id": "S1",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 8,
+      "issued_minor": 160000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "two hundred fifty dollars ($250) per hour"
+        }
+      ]
+    }
+  },
+  {
+    "id": "S2",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 8,
+      "issued_minor": 200000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "two hundred fifty dollars ($250) per hour"
+        }
+      ]
+    }
+  },
+  {
+    "id": "S3",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 8,
+      "issued_minor": 200000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "T1",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 7,
+      "issued_minor": 231000,
+      "observations": {
+        "active_users": 99
+      },
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "at the rate of $300 per hour (to include travel time)."
+        },
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "change",
+          "start": 2,
+          "signed": true,
+          "excerpt": "Fee USD 400 per hour.",
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "T2",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 7,
+      "issued_minor": 210000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "at the rate of $300 per hour (to include travel time)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "T3",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 7,
+      "issued_minor": 210000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "at the rate of $300 per hour (to include travel time)."
+        },
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "change",
+          "start": 2,
+          "signed": true,
+          "excerpt": "Fee USD 400 per hour.",
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "U1",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 4,
+      "issued_minor": 144000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "at a rate of Four Hundred Fifty Dollars ($450) per hour"
+        }
+      ]
+    }
+  },
+  {
+    "id": "U2",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 4,
+      "issued_minor": 180000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "at a rate of Four Hundred Fifty Dollars ($450) per hour"
+        }
+      ]
+    }
+  },
+  {
+    "id": "U3",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 4,
+      "issued_minor": 180000,
+      "observations": {
+        "active_users": 100
+      },
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "at a rate of Four Hundred Fifty Dollars ($450) per hour"
+        },
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "change",
+          "start": 2,
+          "signed": true,
+          "excerpt": "Fee USD 550 per hour.",
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        },
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "alternative",
+          "start": 2,
+          "signed": true,
+          "excerpt": "Fee USD 610 per hour.",
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "V1",
+    "packet": {
+      "line": "consulting",
+      "unit": "month",
+      "period": 2,
+      "quantity": 1,
+      "issued_minor": 660000,
+      "observations": {
+        "active_users": 99
+      },
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "The Consultant shall be paid at a rate of US$6,000 per month."
+        },
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "change",
+          "start": 2,
+          "signed": true,
+          "excerpt": "Fee USD 6100 per month.",
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "V2",
+    "packet": {
+      "line": "consulting",
+      "unit": "month",
+      "period": 2,
+      "quantity": 1,
+      "issued_minor": 600000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "The Consultant shall be paid at a rate of US$6,000 per month."
+        }
+      ]
+    }
+  },
+  {
+    "id": "W1",
+    "packet": {
+      "line": "consulting",
+      "unit": "month",
+      "period": 2,
+      "quantity": 1,
+      "issued_minor": 1200000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "at the rate of fifteen thousand dollars ($15,000) per month."
+        }
+      ]
+    }
+  },
+  {
+    "id": "W2",
+    "packet": {
+      "line": "consulting",
+      "unit": "month",
+      "period": 2,
+      "quantity": 1,
+      "issued_minor": 1500000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "at the rate of fifteen thousand dollars ($15,000) per month."
+        }
+      ]
+    }
+  },
+  {
+    "id": "X1",
+    "packet": {
+      "line": "consulting",
+      "unit": "month",
+      "period": 2,
+      "quantity": 1,
+      "issued_minor": 660000,
+      "observations": {
+        "active_users": 99
+      },
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "a stipend of $6,000 per month."
+        },
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "change",
+          "start": 2,
+          "signed": true,
+          "excerpt": "Fee USD 6100 per month.",
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "X2",
+    "packet": {
+      "line": "consulting",
+      "unit": "month",
+      "period": 2,
+      "quantity": 1,
+      "issued_minor": 600000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "a stipend of $6,000 per month."
+        }
+      ]
+    }
+  },
+  {
+    "id": "Y1",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 3,
+      "issued_minor": 135000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "a fee of $450 per hour, subject to a minimum aggregate fee of $16,200"
+        }
+      ]
+    }
+  }
+]

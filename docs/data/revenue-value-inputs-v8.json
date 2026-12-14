@@ -1,0 +1,367 @@
+[
+  {
+    "id": "A1",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 43,
+      "issued_minor": 60000,
+      "observations": {},
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Above 35 hours in a month, Consultant may bill incremental fees at a rate of $100.00 per hour not to exceed $2,500",
+          "start": 1,
+          "signed": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "A2",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 68,
+      "issued_minor": 330000,
+      "observations": {},
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Above 35 hours in a month, Consultant may bill incremental fees at a rate of $100.00 per hour not to exceed $2,500",
+          "start": 1,
+          "signed": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "A3",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 35,
+      "issued_minor": 0,
+      "observations": {},
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Above 35 hours in a month, Consultant may bill incremental fees at a rate of $100.00 per hour not to exceed $2,500",
+          "start": 1,
+          "signed": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "B1",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 12,
+      "issued_minor": 210000,
+      "observations": {
+        "days_worked": 1
+      },
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "$175 per hour, not to exceed one thousand four hundred Dollars ($1,400) per day and fourteen thousand Dollars ($14,000) per month",
+          "start": 1,
+          "signed": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "B2",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 90,
+      "issued_minor": 1260000,
+      "observations": {
+        "days_worked": 15,
+        "hours_each_day": 6
+      },
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "$175 per hour, not to exceed one thousand four hundred Dollars ($1,400) per day and fourteen thousand Dollars ($14,000) per month",
+          "start": 1,
+          "signed": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "B3",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 15,
+      "issued_minor": 262500,
+      "observations": {
+        "days_worked": 2
+      },
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "$175 per hour, not to exceed one thousand four hundred Dollars ($1,400) per day and fourteen thousand Dollars ($14,000) per month",
+          "start": 1,
+          "signed": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "C1",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 5,
+      "issued_minor": 300000,
+      "observations": {
+        "renewed": 0
+      },
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Consultant will be paid Six Hundred Forty US Dollars ($640 USD) per hour for approved services performed",
+          "start": 1,
+          "signed": true
+        },
+        {
+          "document": "change0",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Consultant will be paid Six Hundred Forty US Dollars ($670 USD) per hour for approved services performed",
+          "start": 2,
+          "signed": true,
+          "replaces": "base",
+          "when": {
+            "fact": "renewed",
+            "operator": "equal",
+            "threshold": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "C2",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 5,
+      "issued_minor": 335000,
+      "observations": {
+        "renewed": 1
+      },
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Consultant will be paid Six Hundred Forty US Dollars ($640 USD) per hour for approved services performed",
+          "start": 1,
+          "signed": true
+        },
+        {
+          "document": "change0",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Consultant will be paid Six Hundred Forty US Dollars ($670 USD) per hour for approved services performed",
+          "start": 2,
+          "signed": true,
+          "replaces": "base",
+          "when": {
+            "fact": "renewed",
+            "operator": "equal",
+            "threshold": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "C3",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 5,
+      "issued_minor": 320000,
+      "observations": {},
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Consultant will be paid Six Hundred Forty US Dollars ($640 USD) per hour for approved services performed",
+          "start": 1,
+          "signed": true
+        },
+        {
+          "document": "change0",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Consultant will be paid Six Hundred Forty US Dollars ($670 USD) per hour for approved services performed",
+          "start": 2,
+          "signed": true,
+          "replaces": "base",
+          "when": {
+            "fact": "renewed",
+            "operator": "equal",
+            "threshold": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "D1",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 8,
+      "issued_minor": 180000,
+      "observations": {
+        "detailed_invoice_submitted": 1,
+        "tier": 1
+      },
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "at a rate of $225 per hour (for any time actually spent performing duties) following submission of detailed invoices",
+          "start": 1,
+          "signed": true
+        },
+        {
+          "document": "change0",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Fee USD 250 per hour.",
+          "start": 2,
+          "signed": true,
+          "replaces": "base",
+          "when": {
+            "fact": "tier",
+            "operator": "at_least",
+            "threshold": 2
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "D2",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 8,
+      "issued_minor": 180000,
+      "observations": {
+        "detailed_invoice_submitted": 1,
+        "tier": 2
+      },
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "at a rate of $225 per hour (for any time actually spent performing duties) following submission of detailed invoices",
+          "start": 1,
+          "signed": true
+        },
+        {
+          "document": "change0",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Fee USD 250 per hour.",
+          "start": 2,
+          "signed": true,
+          "replaces": "base",
+          "when": {
+            "fact": "tier",
+            "operator": "at_least",
+            "threshold": 2
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "D3",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 8,
+      "issued_minor": 180000,
+      "observations": {
+        "detailed_invoice_submitted": 1,
+        "tier": 2
+      },
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "at a rate of $225 per hour (for any time actually spent performing duties) following submission of detailed invoices",
+          "start": 1,
+          "signed": true
+        },
+        {
+          "document": "change0",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Fee USD 250 per hour.",
+          "start": 2,
+          "signed": true,
+          "replaces": "base",
+          "when": {
+            "fact": "tier",
+            "operator": "at_least",
+            "threshold": 2
+          }
+        },
+        {
+          "document": "change1",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Fee USD 290 per hour.",
+          "start": 2,
+          "signed": true,
+          "replaces": "base"
+        }
+      ]
+    }
+  }
+]

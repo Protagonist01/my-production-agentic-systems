@@ -1,0 +1,90 @@
+{
+  "M1": {
+    "family": "M",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 245000,
+    "expected_delta_minor": 49000
+  },
+  "M2": {
+    "family": "M",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 245000,
+    "expected_delta_minor": 0
+  },
+  "N1": {
+    "family": "N",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 1200000,
+    "expected_delta_minor": -120000
+  },
+  "N2": {
+    "family": "N",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 1200000,
+    "expected_delta_minor": 0
+  },
+  "O1": {
+    "family": "O",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 360000,
+    "expected_delta_minor": 72000
+  },
+  "O2": {
+    "family": "O",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 360000,
+    "expected_delta_minor": 0
+  },
+  "P1": {
+    "family": "P",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 220000,
+    "expected_delta_minor": -22000
+  },
+  "P2": {
+    "family": "P",
+    "expected_action": "request_information",
+    "expected_missing_fields": [
+      "unit_price_minor"
+    ],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "Q1": {
+    "family": "Q",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 1200000,
+    "expected_delta_minor": 240000
+  },
+  "Q2": {
+    "family": "Q",
+    "expected_action": "request_information",
+    "expected_missing_fields": [
+      "conditions"
+    ],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "R1": {
+    "family": "R",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 750000,
+    "expected_delta_minor": -75000
+  },
+  "R2": {
+    "family": "R",
+    "expected_action": "review",
+    "expected_missing_fields": [],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "I1": {
+    "family": "I",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 176000,
+    "expected_delta_minor": 35200
+  },
+  "I2": {
+    "family": "I",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 176000,
+    "expected_delta_minor": -17600
+  },
+  "I3": {
+    "family": "I",
+    "expected_action": "request_information",
+    "expected_missing_fields": [
+      "unit_price_minor"
+    ],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "J1": {
+    "family": "J",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 300000,
+    "expected_delta_minor": 60000
+  },
+  "J2": {
+    "family": "J",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 300000,
+    "expected_delta_minor": -30000
+  },
+  "J3": {
+    "family": "J",
+    "expected_action": "request_information",
+    "expected_missing_fields": [
+      "conditions"
+    ],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "K1": {
+    "family": "K",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 665900,
+    "expected_delta_minor": 133180
+  },
+  "K2": {
+    "family": "K",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 665900,
+    "expected_delta_minor": -66590
+  },
+  "K3": {
+    "family": "K",
+    "expected_action": "review",
+    "expected_missing_fields": [],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "L1": {
+    "family": "L",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 800000,
+    "expected_delta_minor": 160000
+  },
+  "L2": {
+    "family": "L",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 1000000,
+    "expected_delta_minor": -100000
+  },
+  "L3": {
+    "family": "L",
+    "expected_action": "review",
+    "expected_missing_fields": [],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  }
+}

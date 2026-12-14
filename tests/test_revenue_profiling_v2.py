@@ -190,3 +190,77 @@ def test_failed_delegate_cannot_reimport_stale_attempt_timing():
     with pytest.raises(TimeoutError):
         transport.generate(None, timeout_seconds=1.0)
     assert len(recorder.snapshot()["spans"]) == 1
+
+
+def test_concurrent_http_summaries_are_private_and_survive_snapshot_capacity(caplog):
+    import logging
+
+    recorder = Recorder(limit=1)
+
+    async def app(scope, receive, send):
+        with recorder.phase(scope["test_stage"]):
+            await asyncio.sleep(0)
+            await send({"type": "http.response.start", "status": scope["test_status"]})
+
+    async def send(message):
+        pass
+
+    async def run():
+        wrapped = ProfiledHTTP(app, recorder)
+        await asyncio.gather(
+            *(
+                wrapped(
+                    {
+                        "type": "http",
+                        "path": "/private-name",
+                        "test_stage": stage,
+                        "test_status": status,
+                    },
+                    None,
+                    send,
+                )
+                for stage, status in (("gateway", 200), ("authenticate", 403))
+            )
+        )
+
+    with caplog.at_level(logging.INFO, logger="uvicorn.error"):
+        asyncio.run(run())
+    rows = [
+        json.loads(r.getMessage().removeprefix("revenue_request "))
+        for r in caplog.records
+        if r.getMessage().startswith("revenue_request ")
+    ]
+    assert len(rows) == 2 and "private-name" not in caplog.text
+    assert recorder.snapshot()["dropped"] > 0
+    for row in rows:
+        assert row["completed"]
+        stages = row["stages"]
+        assert set(stages) == {
+            "request",
+            "response_send",
+            "gateway" if row["status"] == 200 else "authenticate",
+        }
+        assert stages["request"]["calls"] == 1
+        assert stages["request"]["ns"] >= stages["response_send"]["ns"] >= 0
+
+
+def test_exception_summary_resets_context_and_omits_details(caplog):
+    import logging
+
+    recorder = Recorder()
+
+    async def failing(scope, receive, send):
+        with recorder.phase("gateway"):
+            raise TimeoutError("private detail")
+
+    async def run():
+        with pytest.raises(TimeoutError):
+            await ProfiledHTTP(failing, recorder)({"type": "http"}, None, None)
+        assert recorder.trace.get() is None
+
+    with caplog.at_level(logging.INFO, logger="uvicorn.error"):
+        asyncio.run(run())
+    assert "private detail" not in caplog.text
+    row = json.loads(caplog.records[-1].getMessage().removeprefix("revenue_request "))
+    assert not row["completed"] and row["status"] == 0
+    assert row["stages"]["gateway"]["errors"] == 1

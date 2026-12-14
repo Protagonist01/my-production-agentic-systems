@@ -2,7 +2,7 @@
 
 [Watch the recorded walkthrough](revenue-browser-walkthrough.gif). A fictional agreement sets the invoice at 30.00 SIM. The operator spots a charge of 35.00, a second person approves the exact correction, and the ledger records it once even after duplicate delivery.
 
-The interactive walkthrough uses a deterministic parser and PostgreSQL. The separate [model comparison](#recorded-walkthrough-and-model-comparison) measures how Gemini routes requests before billing checks.
+The local CLI uses a deterministic parser and PostgreSQL. The model-enabled Azure demo adds a required Nemotron evidence check for eligible findings. Both use registered fictional agreements. The GIF below documents the earlier local path. Start with the [execution guide](code-study-revenue-end-to-end.md) for the hosted path and the [evaluation report](revenue-evaluation-report.md) for measured results. The separate [model comparison](#recorded-walkthrough-and-model-comparison) measures how Gemini routes requests before billing checks.
 
 ## What you can demonstrate
 

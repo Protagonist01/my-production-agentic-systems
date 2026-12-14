@@ -1,0 +1,372 @@
+[
+  {
+    "id": "I1",
+    "packet": {
+      "line": "consulting",
+      "period": 2,
+      "unit": "hour",
+      "quantity": 8,
+      "issued_minor": 140800,
+      "observations": {},
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Cash Fee: $220.00 per hour.",
+          "signed": true,
+          "start": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "I2",
+    "packet": {
+      "line": "consulting",
+      "period": 2,
+      "unit": "hour",
+      "quantity": 8,
+      "issued_minor": 193600,
+      "observations": {
+        "active_users": 99
+      },
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Cash Fee: $220.00 per hour.",
+          "signed": true,
+          "start": 1
+        },
+        {
+          "document": "change",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Fee USD 275.00 per hour.",
+          "signed": true,
+          "start": 2,
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "I3",
+    "packet": {
+      "line": "consulting",
+      "period": 2,
+      "unit": "hour",
+      "quantity": 8,
+      "issued_minor": 176000,
+      "observations": {},
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": null,
+          "signed": true,
+          "start": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "J1",
+    "packet": {
+      "line": "consulting",
+      "period": 2,
+      "unit": "hour",
+      "quantity": 6,
+      "issued_minor": 240000,
+      "observations": {},
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "At the rate of five hundred dollars ($500.00) per hour",
+          "signed": true,
+          "start": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "J2",
+    "packet": {
+      "line": "consulting",
+      "period": 2,
+      "unit": "hour",
+      "quantity": 6,
+      "issued_minor": 330000,
+      "observations": {
+        "active_users": 99
+      },
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "At the rate of five hundred dollars ($500.00) per hour",
+          "signed": true,
+          "start": 1
+        },
+        {
+          "document": "change",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Fee USD 625.00 per hour.",
+          "signed": true,
+          "start": 2,
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "J3",
+    "packet": {
+      "line": "consulting",
+      "period": 2,
+      "unit": "hour",
+      "quantity": 6,
+      "issued_minor": 300000,
+      "observations": {},
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "At the rate of five hundred dollars ($500.00) per hour",
+          "signed": true,
+          "start": 1
+        },
+        {
+          "document": "change",
+          "line": "consulting",
+          "unit": "hour",
+          "excerpt": "Fee USD 625.00 per hour.",
+          "signed": true,
+          "start": 2,
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "K1",
+    "packet": {
+      "line": "2022-bonus",
+      "period": 2,
+      "unit": "month",
+      "quantity": 1,
+      "issued_minor": 532720,
+      "observations": {},
+      "documents": [
+        {
+          "document": "base",
+          "line": "2022-bonus",
+          "unit": "month",
+          "excerpt": "From January 2022 through the end of December 2022, Company shall pay Consultant USD $ 6,659 per month on account of the Bonus",
+          "signed": true,
+          "start": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "K2",
+    "packet": {
+      "line": "2022-bonus",
+      "period": 2,
+      "unit": "month",
+      "quantity": 1,
+      "issued_minor": 732490,
+      "observations": {
+        "active_users": 99
+      },
+      "documents": [
+        {
+          "document": "base",
+          "line": "2022-bonus",
+          "unit": "month",
+          "excerpt": "From January 2022 through the end of December 2022, Company shall pay Consultant USD $ 6,659 per month on account of the Bonus",
+          "signed": true,
+          "start": 1
+        },
+        {
+          "document": "change",
+          "line": "2022-bonus",
+          "unit": "month",
+          "excerpt": "Fee USD 8323.75 per month.",
+          "signed": true,
+          "start": 2,
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "K3",
+    "packet": {
+      "line": "2022-bonus",
+      "period": 2,
+      "unit": "month",
+      "quantity": 1,
+      "issued_minor": 665900,
+      "observations": {},
+      "documents": [
+        {
+          "document": "base",
+          "line": "2022-bonus",
+          "unit": "month",
+          "excerpt": "From January 2022 through the end of December 2022, Company shall pay Consultant USD $ 6,659 per month on account of the Bonus",
+          "signed": true,
+          "start": 1
+        },
+        {
+          "document": "change",
+          "line": "2022-bonus",
+          "unit": "month",
+          "excerpt": "Fee USD 8323.75 per month.",
+          "signed": true,
+          "start": 2,
+          "replaces": "base",
+          "when": null
+        },
+        {
+          "document": "other",
+          "line": "2022-bonus",
+          "unit": "month",
+          "excerpt": "Fee USD 8523.75 per month.",
+          "signed": true,
+          "start": 2,
+          "replaces": "base",
+          "when": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "L1",
+    "packet": {
+      "line": "consulting",
+      "period": 2,
+      "unit": "month",
+      "quantity": 1,
+      "issued_minor": 640000,
+      "observations": {},
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "month",
+          "excerpt": "Consultant will be paid a monthly consulting fee of $8,000 for each calendar month during the Term of this Agreement",
+          "signed": true,
+          "start": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "L2",
+    "packet": {
+      "line": "consulting",
+      "period": 2,
+      "unit": "month",
+      "quantity": 1,
+      "issued_minor": 1100000,
+      "observations": {
+        "active_users": 100
+      },
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "month",
+          "excerpt": "Consultant will be paid a monthly consulting fee of $8,000 for each calendar month during the Term of this Agreement",
+          "signed": true,
+          "start": 1
+        },
+        {
+          "document": "change",
+          "line": "consulting",
+          "unit": "month",
+          "excerpt": "Fee USD 10000.00 per month.",
+          "signed": true,
+          "start": 2,
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "L3",
+    "packet": {
+      "line": "consulting",
+      "period": 2,
+      "unit": "month",
+      "quantity": 1,
+      "issued_minor": 800000,
+      "observations": {},
+      "documents": [
+        {
+          "document": "base",
+          "line": "consulting",
+          "unit": "month",
+          "excerpt": "Consultant will be paid a monthly consulting fee of $8,000 for each calendar month during the Term of this Agreement",
+          "signed": true,
+          "start": 1
+        },
+        {
+          "document": "change",
+          "line": "consulting",
+          "unit": "month",
+          "excerpt": "Fee USD 10000.00 per month.",
+          "signed": true,
+          "start": 2,
+          "replaces": "base",
+          "when": null
+        },
+        {
+          "document": "other",
+          "line": "consulting",
+          "unit": "month",
+          "excerpt": "Fee USD 10200.00 per month.",
+          "signed": true,
+          "start": 2,
+          "replaces": "base",
+          "when": null
+        }
+      ]
+    }
+  }
+]

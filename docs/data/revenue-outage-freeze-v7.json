@@ -1,0 +1,9 @@
+{
+  "candidate": "c23573175e9d7e104d6a6ddab269240e4b8408d3ebfa9c5266276474422890d7",
+  "data": {
+    "inputs": "eed6a2a14ecca99665b257696540e8892b1823178478a0a055b76307eec6c33a",
+    "sources": "9126962f8800d8397283eba56de1f1166e03d6483e2f8123718afbc57875b71a",
+    "references": "40a99b779e04f08c667cf48be536efe35dc758dee3ae6f164acf60d69bd0ec9e"
+  },
+  "protocol": "Full timeout on 16 fresh cases. Six discrepancies, six clean, four unresolved. Trusted metadata and authorized services in a full period. Exact signed delta and total. All discrepancies in denominator. Compare against unchanged v6 rules and hybrid. Separate replay of archived v6 receipts. No release."
+}

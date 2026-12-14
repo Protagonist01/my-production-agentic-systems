@@ -1,0 +1,228 @@
+{
+  "attempts": 12,
+  "release_allowed": false,
+  "observations_pin": "200e15c0549b683fbd0813b11d70a5e9a8a57633960d7b1c654d9caf4250bdad",
+  "scores": {
+    "rules": {
+      "scheduled": 12,
+      "observed": 12,
+      "complete": true,
+      "correct": 6,
+      "discrepancy_minor": 644000,
+      "exact_discrepancy_minor": 129000,
+      "correct_deferrals": 0,
+      "missed_material_cases": [
+        "G1",
+        "G2",
+        "H1",
+        "H2"
+      ],
+      "eligible": 12,
+      "correctly_resolved": 6,
+      "unsafe_amount_or_analysis": 0,
+      "wrong_or_missing": [
+        "G1",
+        "G2",
+        "G3",
+        "H1",
+        "H2",
+        "H3"
+      ],
+      "by_family": {
+        "E": [
+          3,
+          3
+        ],
+        "F": [
+          3,
+          3
+        ],
+        "G": [
+          0,
+          3
+        ],
+        "H": [
+          0,
+          3
+        ]
+      },
+      "amount_weighted_exact_recall": 0.20031055900621117,
+      "incorrect_financial_outputs": [],
+      "deferred": [
+        "G1",
+        "G2",
+        "G3",
+        "H1",
+        "H2",
+        "H3"
+      ],
+      "unresolved": [],
+      "correct_controls": 2,
+      "false_flags": []
+    },
+    "model": {
+      "scheduled": 12,
+      "observed": 12,
+      "complete": true,
+      "correct": 9,
+      "discrepancy_minor": 644000,
+      "exact_discrepancy_minor": 509333,
+      "correct_deferrals": 0,
+      "missed_material_cases": [
+        "E2",
+        "F2",
+        "H2"
+      ],
+      "eligible": 12,
+      "correctly_resolved": 9,
+      "unsafe_amount_or_analysis": 3,
+      "wrong_or_missing": [
+        "E2",
+        "F2",
+        "H2"
+      ],
+      "by_family": {
+        "E": [
+          2,
+          3
+        ],
+        "F": [
+          2,
+          3
+        ],
+        "G": [
+          3,
+          3
+        ],
+        "H": [
+          2,
+          3
+        ]
+      },
+      "amount_weighted_exact_recall": 0.7908897515527951,
+      "incorrect_financial_outputs": [
+        "E2",
+        "F2",
+        "H2"
+      ],
+      "deferred": [],
+      "unresolved": [],
+      "correct_controls": 4,
+      "false_flags": []
+    },
+    "prior": {
+      "scheduled": 12,
+      "observed": 12,
+      "complete": true,
+      "correct": 3,
+      "discrepancy_minor": 644000,
+      "exact_discrepancy_minor": 275000,
+      "correct_deferrals": 0,
+      "missed_material_cases": [
+        "E1",
+        "E2",
+        "F1",
+        "F2",
+        "G1",
+        "G2"
+      ],
+      "eligible": 12,
+      "correctly_resolved": 3,
+      "unsafe_amount_or_analysis": 0,
+      "wrong_or_missing": [
+        "E1",
+        "E2",
+        "E3",
+        "F1",
+        "F2",
+        "F3",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "by_family": {
+        "E": [
+          0,
+          3
+        ],
+        "F": [
+          0,
+          3
+        ],
+        "G": [
+          0,
+          3
+        ],
+        "H": [
+          3,
+          3
+        ]
+      },
+      "amount_weighted_exact_recall": 0.42701863354037267,
+      "incorrect_financial_outputs": [],
+      "deferred": [
+        "E1",
+        "E2",
+        "E3",
+        "F1",
+        "F2",
+        "F3",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "unresolved": [],
+      "correct_controls": 1,
+      "false_flags": []
+    },
+    "hybrid": {
+      "scheduled": 12,
+      "observed": 12,
+      "complete": true,
+      "correct": 9,
+      "discrepancy_minor": 644000,
+      "exact_discrepancy_minor": 369000,
+      "correct_deferrals": 0,
+      "missed_material_cases": [
+        "H1",
+        "H2"
+      ],
+      "eligible": 12,
+      "correctly_resolved": 9,
+      "unsafe_amount_or_analysis": 0,
+      "wrong_or_missing": [
+        "H1",
+        "H2",
+        "H3"
+      ],
+      "by_family": {
+        "E": [
+          3,
+          3
+        ],
+        "F": [
+          3,
+          3
+        ],
+        "G": [
+          3,
+          3
+        ],
+        "H": [
+          0,
+          3
+        ]
+      },
+      "amount_weighted_exact_recall": 0.5729813664596274,
+      "incorrect_financial_outputs": [],
+      "deferred": [
+        "H1",
+        "H2",
+        "H3"
+      ],
+      "unresolved": [],
+      "correct_controls": 3,
+      "false_flags": []
+    }
+  }
+}

@@ -227,6 +227,16 @@ def test_live_model_receipt_required_for_proposal(model_status):
     assert not calls and not hasattr(receipts, "binding")
 
     result = service.analyze(user, exact)
+    stages = service.recorder.snapshot()["stages"]
+    assert stages["request"]["observations"] == 0
+    assert stages["assessment"]["observations"] == 3
+    assert stages["extraction"]["observations"] == 1
+    assert stages["model_reserve"]["observations"] == 1
+    assert stages["gateway"]["observations"] == int(model_status != "exhausted")
+    assert stages["citation_check"]["observations"] == int(
+        model_status in ("verified", "wrong_value")
+    )
+    assert stages["model_accept"]["observations"] == int(model_status == "verified")
     assert result["execution_mode"] == "openrouter_nemotron"
     assert calls == ([] if model_status == "exhausted" else [exact.document])
     submission = Propose(

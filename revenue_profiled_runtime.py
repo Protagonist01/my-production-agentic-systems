@@ -1,5 +1,7 @@
 """Opt-in Revenue console/SQL adapters; source APIs and authorization stay unchanged."""
 
+import json
+import logging
 from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any, Self
@@ -182,13 +184,37 @@ class ProfiledHTTP:
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
-        with self.recorder.phase("request"):
+        path = scope.get("path", "")
+        if path in ("/health/live", "/health/ready", "/walkthrough-api/timing") or path.startswith(
+            "/walkthrough-assets/"
+        ):
+            await self.app(scope, receive, send)
+            return
+        stages: dict[str, dict[str, int]] = {}
+        token = self.recorder.trace.set(stages)
+        status = 0
+        completed = False
 
-            async def timed_send(message: Message) -> None:
-                with self.recorder.phase("response_send"):
-                    await send(message)
+        async def timed_send(message: Message) -> None:
+            nonlocal status
+            if message["type"] == "http.response.start":
+                status = message["status"]
+            with self.recorder.phase("response_send"):
+                await send(message)
 
-            await self.app(scope, receive, timed_send)
+        try:
+            with self.recorder.phase("request"):
+                await self.app(scope, receive, timed_send)
+            completed = True
+        finally:
+            self.recorder.trace.reset(token)
+            logging.getLogger("uvicorn.error").info(
+                "revenue_request %s",
+                json.dumps(
+                    {"status": status, "completed": completed, "stages": stages},
+                    separators=(",", ":"),
+                ),
+            )
 
 
 def application(

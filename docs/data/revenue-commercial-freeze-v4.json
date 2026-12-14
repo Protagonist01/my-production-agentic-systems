@@ -1,0 +1,12 @@
+{
+  "files": {
+    "revenue_commercial": "be4eed23ab2aade61b0b1f72bff764a52cb63a5765176ef2f4dae235c33921fc",
+    "revenue_terms": "52e21ee502659e999065f3158980cab38f919620b0fc0acc40f0bf7cc9d61a59",
+    "revenue_benchmark": "2cb1b8ba096403434a7cc14f4f097b19ffc2b2418b5ebdea7fc5e3a5ad9df38d",
+    "revenue_challenge_run": "42cd9fa9993623d33a8acbcfc266f0f67e3ab0eb3c378a2c256b6f274120050b",
+    "revenue_demo_model": "0868d93df499a9922726c940b10007a9f8e317faaa82d21c8f7e0b92a0ffa462",
+    "revenue_authority": "967fda72fceabbac39378c8523453c8017e6ba51482c57c3e1502972db12b5cb",
+    "revenue_pricing": "9d34acc116a4bf96a0390ae1bd0106bf19ff8a497648aa94e73544e22ae3053d"
+  },
+  "protocol": "Four previously unused SEC exhibit families with explicit monthly or hourly USD fees. Select two hourly and two monthly including a conditional change if available. One active line, ten hours or one month. Three invoices per family: 20% under, 10% over, correct. Use nearest cent. Order facts are trusted and supplied visibly. Count every missed or wrong signed amount against absolute reference value. Preserve all failures. Compare v3 and v4 hybrid with same answers. Keep any incorrect financial output blocking."
+}

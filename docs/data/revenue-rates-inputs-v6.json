@@ -1,0 +1,346 @@
+[
+  {
+    "id": "M1",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 7,
+      "issued_minor": 196000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "a consulting fee of three hundred and fifty U.S. Dollars (US$350) per hour for each hour devoted to consulting"
+        }
+      ]
+    }
+  },
+  {
+    "id": "M2",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 7,
+      "issued_minor": 245000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "a consulting fee of three hundred and fifty U.S. Dollars (US$350) per hour for each hour devoted to consulting"
+        }
+      ]
+    }
+  },
+  {
+    "id": "N1",
+    "packet": {
+      "line": "consulting",
+      "unit": "month",
+      "period": 2,
+      "quantity": 1,
+      "issued_minor": 1320000,
+      "observations": {
+        "active_users": 99
+      },
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "a consulting fee in the amount of twelve thousand dollars ($12,000) per month"
+        },
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "change",
+          "start": 2,
+          "signed": true,
+          "excerpt": "Fee USD 12100 per month.",
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "N2",
+    "packet": {
+      "line": "consulting",
+      "unit": "month",
+      "period": 2,
+      "quantity": 1,
+      "issued_minor": 1200000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "a consulting fee in the amount of twelve thousand dollars ($12,000) per month"
+        }
+      ]
+    }
+  },
+  {
+    "id": "O1",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 9,
+      "issued_minor": 288000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "at the rate of Four Hundred Dollars ($400) per hour for Services performed"
+        }
+      ]
+    }
+  },
+  {
+    "id": "O2",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 9,
+      "issued_minor": 360000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "at the rate of Four Hundred Dollars ($400) per hour for Services performed"
+        }
+      ]
+    }
+  },
+  {
+    "id": "P1",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 8,
+      "issued_minor": 242000,
+      "observations": {
+        "active_users": 99
+      },
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "a consulting fee of $275 per hour worked"
+        },
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "change",
+          "start": 2,
+          "signed": true,
+          "excerpt": "Fee USD 375 per hour.",
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "P2",
+    "packet": {
+      "line": "consulting",
+      "unit": "hour",
+      "period": 2,
+      "quantity": 8,
+      "issued_minor": 220000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "hour",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q1",
+    "packet": {
+      "line": "consulting",
+      "unit": "month",
+      "period": 2,
+      "quantity": 1,
+      "issued_minor": 960000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "$12,000 per month from June 1, 2014 to May 31, 2015"
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q2",
+    "packet": {
+      "line": "consulting",
+      "unit": "month",
+      "period": 2,
+      "quantity": 1,
+      "issued_minor": 1200000,
+      "observations": {},
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "$12,000 per month from June 1, 2014 to May 31, 2015"
+        },
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "change",
+          "start": 2,
+          "signed": true,
+          "excerpt": "Fee USD 12100 per month.",
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "R1",
+    "packet": {
+      "line": "consulting",
+      "unit": "month",
+      "period": 2,
+      "quantity": 1,
+      "issued_minor": 825000,
+      "observations": {
+        "active_users": 99
+      },
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "Consultant shall receive seven thousand five hundred dollars ($7,500) (\"the Cash compensation\") per month."
+        },
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "change",
+          "start": 2,
+          "signed": true,
+          "excerpt": "Fee USD 7600 per month.",
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "R2",
+    "packet": {
+      "line": "consulting",
+      "unit": "month",
+      "period": 2,
+      "quantity": 1,
+      "issued_minor": 750000,
+      "observations": {
+        "active_users": 100
+      },
+      "documents": [
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "base",
+          "start": 1,
+          "signed": true,
+          "excerpt": "Consultant shall receive seven thousand five hundred dollars ($7,500) (\"the Cash compensation\") per month."
+        },
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "change",
+          "start": 2,
+          "signed": true,
+          "excerpt": "Fee USD 7600 per month.",
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        },
+        {
+          "line": "consulting",
+          "unit": "month",
+          "document": "alternative",
+          "start": 2,
+          "signed": true,
+          "excerpt": "Fee USD 8100 per month.",
+          "replaces": "base",
+          "when": {
+            "fact": "active_users",
+            "operator": "at_least",
+            "threshold": 100
+          }
+        }
+      ]
+    }
+  }
+]

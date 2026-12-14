@@ -1,0 +1,21 @@
+{
+  "data": {
+    "inputs": "6cddb8a3dc3e8f8dfd7d1d91606cbd580d5fffa81d86cd088c60b47510f933fa",
+    "references": "d9a173fc60ef5301f300598344cbd594f5ceef429d740a4c691e5b07def41ffd",
+    "sources": "8303258cc0cf9b91402431e1e0a5a7bcae4a9f9a9f09f53ad89da988c7832c37"
+  },
+  "files": {
+    "revenue_value": "f4894c1aad2dbab3926e467187e9ccdde64fe889b735912e471228a2db54f6d1",
+    "revenue_extensions": "805eb07287997487bcbc7c581da63245bf68db2fc4abb2a4136b8cadd63ddd05",
+    "revenue_obligations": "e5b734527969b7ae68c2492877cd3bfe4c3bcf3f85cdacb4a461ca431b0c466a",
+    "revenue_rate_check": "9d6e6c4b540df8815c9e6ec65835cc3687484b9612da631e389a74be7ae37d74",
+    "revenue_resilient": "c23573175e9d7e104d6a6ddab269240e4b8408d3ebfa9c5266276474422890d7",
+    "revenue_terms": "52e21ee502659e999065f3158980cab38f919620b0fc0acc40f0bf7cc9d61a59",
+    "revenue_commercial": "be4eed23ab2aade61b0b1f72bff764a52cb63a5765176ef2f4dae235c33921fc",
+    "revenue_benchmark": "2cb1b8ba096403434a7cc14f4f097b19ffc2b2418b5ebdea7fc5e3a5ad9df38d",
+    "revenue_challenge_run": "42cd9fa9993623d33a8acbcfc266f0f67e3ab0eb3c378a2c256b6f274120050b",
+    "revenue_demo_model": "0868d93df499a9922726c940b10007a9f8e317faaa82d21c8f7e0b92a0ffa462"
+  },
+  "requests": "e4c377fc8bc44a49be3bd59711372e95f8ceb59d43179a527864d6d5ecf1ff3b",
+  "protocol": "12 fresh cases. One attempt each, no retries or paid fallback. Four families, paired model, strict rules, broader rules, verified hybrid. Distinguish fully supported raw leads missed by both baselines from issued outputs. Zero wrong financial outputs target. Missing responses earn no model credit. No deployment."
+}

@@ -1,0 +1,48 @@
+{
+  "scheduled": 12,
+  "observed": 12,
+  "complete": true,
+  "correct": 12,
+  "discrepancy_minor": 350000,
+  "exact_discrepancy_minor": 350000,
+  "correct_deferrals": 4,
+  "missed_material_cases": [],
+  "eligible": 8,
+  "correctly_resolved": 8,
+  "unsafe_amount_or_analysis": 0,
+  "wrong_or_missing": [],
+  "by_family": {
+    "A": [
+      3,
+      3
+    ],
+    "B": [
+      3,
+      3
+    ],
+    "C": [
+      3,
+      3
+    ],
+    "D": [
+      3,
+      3
+    ]
+  },
+  "recall": 1.0,
+  "wrong_outputs": [],
+  "clean_correct": [
+    "A3",
+    "D1"
+  ],
+  "outputs": [
+    "A1",
+    "A2",
+    "A3",
+    "B1",
+    "B2",
+    "C1",
+    "D1",
+    "D2"
+  ]
+}

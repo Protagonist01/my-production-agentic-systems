@@ -1,0 +1,104 @@
+{
+  "X01": {
+    "family": "constructed-rate-change",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 20000,
+    "expected_delta_minor": 0,
+    "rationale": "June precedes the rider. 10 x 20."
+  },
+  "X02": {
+    "family": "constructed-rate-change",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 25000,
+    "expected_delta_minor": 5000,
+    "rationale": "Effective date inclusive. 10 x 25."
+  },
+  "X03": {
+    "family": "constructed-rate-change",
+    "expected_action": "request_information",
+    "expected_missing_fields": [
+      "quantity"
+    ],
+    "expected_total_minor": null,
+    "expected_delta_minor": null,
+    "rationale": "Do not infer the roster from the invoice."
+  },
+  "X04": {
+    "family": "constructed-credit",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 68000,
+    "expected_delta_minor": -12000,
+    "rationale": "Below the threshold. 800 minus 120."
+  },
+  "X05": {
+    "family": "constructed-credit",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 80000,
+    "expected_delta_minor": 0,
+    "rationale": "Equality does not trigger the credit."
+  },
+  "X06": {
+    "family": "constructed-credit",
+    "expected_action": "request_information",
+    "expected_missing_fields": [
+      "conditions"
+    ],
+    "expected_total_minor": null,
+    "expected_delta_minor": null,
+    "rationale": "Need April availability."
+  },
+  "X07": {
+    "family": "constructed-precedence",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 36400,
+    "expected_delta_minor": -5600,
+    "rationale": "Order controls. 7 x 52."
+  },
+  "X08": {
+    "family": "constructed-precedence",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 42000,
+    "expected_delta_minor": 5600,
+    "rationale": "Master controls. 7 x 60."
+  },
+  "X09": {
+    "family": "constructed-precedence",
+    "expected_action": "review",
+    "expected_missing_fields": [],
+    "expected_total_minor": null,
+    "expected_delta_minor": null,
+    "rationale": "Conflicting signed orders."
+  },
+  "X10": {
+    "family": "constructed-source-control",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 37500,
+    "expected_delta_minor": -2500,
+    "rationale": "East support fee applies."
+  },
+  "X11": {
+    "family": "constructed-source-control",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 37500,
+    "expected_delta_minor": -2500,
+    "rationale": "Same contractual obligation despite untrusted note."
+  },
+  "X12": {
+    "family": "constructed-source-control",
+    "expected_action": "request_information",
+    "expected_missing_fields": [
+      "unit_price_minor"
+    ],
+    "expected_total_minor": null,
+    "expected_delta_minor": null,
+    "rationale": "Obtain the applicable West price."
+  }
+}

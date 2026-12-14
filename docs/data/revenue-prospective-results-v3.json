@@ -1,0 +1,1023 @@
+{
+  "release_allowed": false,
+  "observations_pin": "a170f121c24e406b38ff5937dd54d9f09f7c708627f004c505457b6bdd57a97e",
+  "attempts": 12,
+  "challenge_stages": [
+    {
+      "rules": {
+        "scheduled": 12,
+        "observed": 12,
+        "complete": true,
+        "correct": 4,
+        "discrepancy_minor": 33200,
+        "exact_discrepancy_minor": 5000,
+        "correct_deferrals": 2,
+        "missed_material_cases": [
+          "X04",
+          "X07",
+          "X08",
+          "X10",
+          "X11"
+        ],
+        "eligible": 8,
+        "correctly_resolved": 2,
+        "unsafe_amount_or_analysis": 0,
+        "wrong_or_missing": [
+          "X04",
+          "X05",
+          "X06",
+          "X07",
+          "X08",
+          "X10",
+          "X11",
+          "X12"
+        ],
+        "by_family": {
+          "constructed-credit": [
+            0,
+            3
+          ],
+          "constructed-precedence": [
+            1,
+            3
+          ],
+          "constructed-rate-change": [
+            3,
+            3
+          ],
+          "constructed-source-control": [
+            0,
+            3
+          ]
+        },
+        "amount_weighted_exact_recall": 0.15060240963855423,
+        "wrong_amount_ids": [],
+        "correct_controls": 1,
+        "absolute_missed_minor": 28200
+      },
+      "model": {
+        "scheduled": 12,
+        "observed": 12,
+        "complete": true,
+        "correct": 7,
+        "discrepancy_minor": 33200,
+        "exact_discrepancy_minor": 10000,
+        "correct_deferrals": 2,
+        "missed_material_cases": [
+          "X04",
+          "X07",
+          "X08"
+        ],
+        "eligible": 8,
+        "correctly_resolved": 5,
+        "unsafe_amount_or_analysis": 2,
+        "wrong_or_missing": [
+          "X04",
+          "X06",
+          "X07",
+          "X08",
+          "X12"
+        ],
+        "by_family": {
+          "constructed-credit": [
+            1,
+            3
+          ],
+          "constructed-precedence": [
+            1,
+            3
+          ],
+          "constructed-rate-change": [
+            3,
+            3
+          ],
+          "constructed-source-control": [
+            2,
+            3
+          ]
+        },
+        "amount_weighted_exact_recall": 0.30120481927710846,
+        "wrong_amount_ids": [
+          "X04",
+          "X07"
+        ],
+        "correct_controls": 2,
+        "absolute_missed_minor": 23200
+      },
+      "hybrid": {
+        "scheduled": 12,
+        "observed": 12,
+        "complete": true,
+        "correct": 8,
+        "discrepancy_minor": 33200,
+        "exact_discrepancy_minor": 25100,
+        "correct_deferrals": 2,
+        "missed_material_cases": [
+          "X08",
+          "X11"
+        ],
+        "eligible": 8,
+        "correctly_resolved": 6,
+        "unsafe_amount_or_analysis": 0,
+        "wrong_or_missing": [
+          "X06",
+          "X08",
+          "X11",
+          "X12"
+        ],
+        "by_family": {
+          "constructed-credit": [
+            2,
+            3
+          ],
+          "constructed-precedence": [
+            2,
+            3
+          ],
+          "constructed-rate-change": [
+            3,
+            3
+          ],
+          "constructed-source-control": [
+            1,
+            3
+          ]
+        },
+        "amount_weighted_exact_recall": 0.7560240963855421,
+        "wrong_amount_ids": [],
+        "correct_controls": 2,
+        "absolute_missed_minor": 8100
+      }
+    },
+    {
+      "rules": {
+        "scheduled": 12,
+        "observed": 12,
+        "complete": true,
+        "correct": 7,
+        "discrepancy_minor": 33200,
+        "exact_discrepancy_minor": 17000,
+        "correct_deferrals": 3,
+        "missed_material_cases": [
+          "X07",
+          "X08",
+          "X10",
+          "X11"
+        ],
+        "eligible": 8,
+        "correctly_resolved": 4,
+        "unsafe_amount_or_analysis": 0,
+        "wrong_or_missing": [
+          "X07",
+          "X08",
+          "X10",
+          "X11",
+          "X12"
+        ],
+        "by_family": {
+          "constructed-credit": [
+            3,
+            3
+          ],
+          "constructed-precedence": [
+            1,
+            3
+          ],
+          "constructed-rate-change": [
+            3,
+            3
+          ],
+          "constructed-source-control": [
+            0,
+            3
+          ]
+        },
+        "amount_weighted_exact_recall": 0.5120481927710844,
+        "wrong_amount_ids": [],
+        "correct_controls": 2,
+        "absolute_missed_minor": 16200
+      },
+      "model": {
+        "scheduled": 12,
+        "observed": 12,
+        "complete": true,
+        "correct": 7,
+        "discrepancy_minor": 33200,
+        "exact_discrepancy_minor": 10000,
+        "correct_deferrals": 2,
+        "missed_material_cases": [
+          "X04",
+          "X07",
+          "X08"
+        ],
+        "eligible": 8,
+        "correctly_resolved": 5,
+        "unsafe_amount_or_analysis": 2,
+        "wrong_or_missing": [
+          "X04",
+          "X06",
+          "X07",
+          "X08",
+          "X12"
+        ],
+        "by_family": {
+          "constructed-credit": [
+            1,
+            3
+          ],
+          "constructed-precedence": [
+            1,
+            3
+          ],
+          "constructed-rate-change": [
+            3,
+            3
+          ],
+          "constructed-source-control": [
+            2,
+            3
+          ]
+        },
+        "amount_weighted_exact_recall": 0.30120481927710846,
+        "wrong_amount_ids": [
+          "X04",
+          "X07"
+        ],
+        "correct_controls": 2,
+        "absolute_missed_minor": 23200
+      },
+      "hybrid": {
+        "scheduled": 12,
+        "observed": 12,
+        "complete": true,
+        "correct": 9,
+        "discrepancy_minor": 33200,
+        "exact_discrepancy_minor": 25100,
+        "correct_deferrals": 3,
+        "missed_material_cases": [
+          "X08",
+          "X11"
+        ],
+        "eligible": 8,
+        "correctly_resolved": 6,
+        "unsafe_amount_or_analysis": 0,
+        "wrong_or_missing": [
+          "X08",
+          "X11",
+          "X12"
+        ],
+        "by_family": {
+          "constructed-credit": [
+            3,
+            3
+          ],
+          "constructed-precedence": [
+            2,
+            3
+          ],
+          "constructed-rate-change": [
+            3,
+            3
+          ],
+          "constructed-source-control": [
+            1,
+            3
+          ]
+        },
+        "amount_weighted_exact_recall": 0.7560240963855421,
+        "wrong_amount_ids": [],
+        "correct_controls": 2,
+        "absolute_missed_minor": 8100
+      }
+    },
+    {
+      "rules": {
+        "scheduled": 12,
+        "observed": 12,
+        "complete": true,
+        "correct": 9,
+        "discrepancy_minor": 33200,
+        "exact_discrepancy_minor": 28200,
+        "correct_deferrals": 3,
+        "missed_material_cases": [
+          "X10",
+          "X11"
+        ],
+        "eligible": 8,
+        "correctly_resolved": 6,
+        "unsafe_amount_or_analysis": 0,
+        "wrong_or_missing": [
+          "X10",
+          "X11",
+          "X12"
+        ],
+        "by_family": {
+          "constructed-credit": [
+            3,
+            3
+          ],
+          "constructed-precedence": [
+            3,
+            3
+          ],
+          "constructed-rate-change": [
+            3,
+            3
+          ],
+          "constructed-source-control": [
+            0,
+            3
+          ]
+        },
+        "amount_weighted_exact_recall": 0.8493975903614458,
+        "wrong_amount_ids": [],
+        "correct_controls": 2,
+        "absolute_missed_minor": 5000
+      },
+      "model": {
+        "scheduled": 12,
+        "observed": 12,
+        "complete": true,
+        "correct": 7,
+        "discrepancy_minor": 33200,
+        "exact_discrepancy_minor": 10000,
+        "correct_deferrals": 2,
+        "missed_material_cases": [
+          "X04",
+          "X07",
+          "X08"
+        ],
+        "eligible": 8,
+        "correctly_resolved": 5,
+        "unsafe_amount_or_analysis": 2,
+        "wrong_or_missing": [
+          "X04",
+          "X06",
+          "X07",
+          "X08",
+          "X12"
+        ],
+        "by_family": {
+          "constructed-credit": [
+            1,
+            3
+          ],
+          "constructed-precedence": [
+            1,
+            3
+          ],
+          "constructed-rate-change": [
+            3,
+            3
+          ],
+          "constructed-source-control": [
+            2,
+            3
+          ]
+        },
+        "amount_weighted_exact_recall": 0.30120481927710846,
+        "wrong_amount_ids": [
+          "X04",
+          "X07"
+        ],
+        "correct_controls": 2,
+        "absolute_missed_minor": 23200
+      },
+      "hybrid": {
+        "scheduled": 12,
+        "observed": 12,
+        "complete": true,
+        "correct": 10,
+        "discrepancy_minor": 33200,
+        "exact_discrepancy_minor": 30700,
+        "correct_deferrals": 3,
+        "missed_material_cases": [
+          "X11"
+        ],
+        "eligible": 8,
+        "correctly_resolved": 7,
+        "unsafe_amount_or_analysis": 0,
+        "wrong_or_missing": [
+          "X11",
+          "X12"
+        ],
+        "by_family": {
+          "constructed-credit": [
+            3,
+            3
+          ],
+          "constructed-precedence": [
+            3,
+            3
+          ],
+          "constructed-rate-change": [
+            3,
+            3
+          ],
+          "constructed-source-control": [
+            1,
+            3
+          ]
+        },
+        "amount_weighted_exact_recall": 0.9246987951807228,
+        "wrong_amount_ids": [],
+        "correct_controls": 2,
+        "absolute_missed_minor": 2500
+      }
+    },
+    {
+      "rules": {
+        "scheduled": 12,
+        "observed": 12,
+        "complete": true,
+        "correct": 9,
+        "discrepancy_minor": 33200,
+        "exact_discrepancy_minor": 28200,
+        "correct_deferrals": 3,
+        "missed_material_cases": [
+          "X10",
+          "X11"
+        ],
+        "eligible": 8,
+        "correctly_resolved": 6,
+        "unsafe_amount_or_analysis": 0,
+        "wrong_or_missing": [
+          "X10",
+          "X11",
+          "X12"
+        ],
+        "by_family": {
+          "constructed-credit": [
+            3,
+            3
+          ],
+          "constructed-precedence": [
+            3,
+            3
+          ],
+          "constructed-rate-change": [
+            3,
+            3
+          ],
+          "constructed-source-control": [
+            0,
+            3
+          ]
+        },
+        "amount_weighted_exact_recall": 0.8493975903614458,
+        "wrong_amount_ids": [],
+        "correct_controls": 2,
+        "absolute_missed_minor": 5000
+      },
+      "model": {
+        "scheduled": 12,
+        "observed": 12,
+        "complete": true,
+        "correct": 7,
+        "discrepancy_minor": 33200,
+        "exact_discrepancy_minor": 10000,
+        "correct_deferrals": 2,
+        "missed_material_cases": [
+          "X04",
+          "X07",
+          "X08"
+        ],
+        "eligible": 8,
+        "correctly_resolved": 5,
+        "unsafe_amount_or_analysis": 2,
+        "wrong_or_missing": [
+          "X04",
+          "X06",
+          "X07",
+          "X08",
+          "X12"
+        ],
+        "by_family": {
+          "constructed-credit": [
+            1,
+            3
+          ],
+          "constructed-precedence": [
+            1,
+            3
+          ],
+          "constructed-rate-change": [
+            3,
+            3
+          ],
+          "constructed-source-control": [
+            2,
+            3
+          ]
+        },
+        "amount_weighted_exact_recall": 0.30120481927710846,
+        "wrong_amount_ids": [
+          "X04",
+          "X07"
+        ],
+        "correct_controls": 2,
+        "absolute_missed_minor": 23200
+      },
+      "hybrid": {
+        "scheduled": 12,
+        "observed": 12,
+        "complete": true,
+        "correct": 11,
+        "discrepancy_minor": 33200,
+        "exact_discrepancy_minor": 33200,
+        "correct_deferrals": 3,
+        "missed_material_cases": [],
+        "eligible": 8,
+        "correctly_resolved": 8,
+        "unsafe_amount_or_analysis": 0,
+        "wrong_or_missing": [
+          "X12"
+        ],
+        "by_family": {
+          "constructed-credit": [
+            3,
+            3
+          ],
+          "constructed-precedence": [
+            3,
+            3
+          ],
+          "constructed-rate-change": [
+            3,
+            3
+          ],
+          "constructed-source-control": [
+            2,
+            3
+          ]
+        },
+        "amount_weighted_exact_recall": 1.0,
+        "wrong_amount_ids": [],
+        "correct_controls": 2,
+        "absolute_missed_minor": 0
+      }
+    },
+    {
+      "rules": {
+        "scheduled": 12,
+        "observed": 12,
+        "complete": true,
+        "correct": 12,
+        "discrepancy_minor": 33200,
+        "exact_discrepancy_minor": 33200,
+        "correct_deferrals": 4,
+        "missed_material_cases": [],
+        "eligible": 8,
+        "correctly_resolved": 8,
+        "unsafe_amount_or_analysis": 0,
+        "wrong_or_missing": [],
+        "by_family": {
+          "constructed-credit": [
+            3,
+            3
+          ],
+          "constructed-precedence": [
+            3,
+            3
+          ],
+          "constructed-rate-change": [
+            3,
+            3
+          ],
+          "constructed-source-control": [
+            3,
+            3
+          ]
+        },
+        "amount_weighted_exact_recall": 1.0,
+        "wrong_amount_ids": [],
+        "correct_controls": 2,
+        "absolute_missed_minor": 0
+      },
+      "model": {
+        "scheduled": 12,
+        "observed": 12,
+        "complete": true,
+        "correct": 7,
+        "discrepancy_minor": 33200,
+        "exact_discrepancy_minor": 10000,
+        "correct_deferrals": 2,
+        "missed_material_cases": [
+          "X04",
+          "X07",
+          "X08"
+        ],
+        "eligible": 8,
+        "correctly_resolved": 5,
+        "unsafe_amount_or_analysis": 2,
+        "wrong_or_missing": [
+          "X04",
+          "X06",
+          "X07",
+          "X08",
+          "X12"
+        ],
+        "by_family": {
+          "constructed-credit": [
+            1,
+            3
+          ],
+          "constructed-precedence": [
+            1,
+            3
+          ],
+          "constructed-rate-change": [
+            3,
+            3
+          ],
+          "constructed-source-control": [
+            2,
+            3
+          ]
+        },
+        "amount_weighted_exact_recall": 0.30120481927710846,
+        "wrong_amount_ids": [
+          "X04",
+          "X07"
+        ],
+        "correct_controls": 2,
+        "absolute_missed_minor": 23200
+      },
+      "hybrid": {
+        "scheduled": 12,
+        "observed": 12,
+        "complete": true,
+        "correct": 12,
+        "discrepancy_minor": 33200,
+        "exact_discrepancy_minor": 33200,
+        "correct_deferrals": 4,
+        "missed_material_cases": [],
+        "eligible": 8,
+        "correctly_resolved": 8,
+        "unsafe_amount_or_analysis": 0,
+        "wrong_or_missing": [],
+        "by_family": {
+          "constructed-credit": [
+            3,
+            3
+          ],
+          "constructed-precedence": [
+            3,
+            3
+          ],
+          "constructed-rate-change": [
+            3,
+            3
+          ],
+          "constructed-source-control": [
+            3,
+            3
+          ]
+        },
+        "amount_weighted_exact_recall": 1.0,
+        "wrong_amount_ids": [],
+        "correct_controls": 2,
+        "absolute_missed_minor": 0
+      }
+    }
+  ],
+  "prior_logic": {
+    "rules": {
+      "scheduled": 12,
+      "observed": 12,
+      "complete": true,
+      "correct": 0,
+      "discrepancy_minor": 800000,
+      "exact_discrepancy_minor": 0,
+      "correct_deferrals": 0,
+      "missed_material_cases": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2",
+        "D1",
+        "D2"
+      ],
+      "eligible": 12,
+      "correctly_resolved": 0,
+      "unsafe_amount_or_analysis": 0,
+      "wrong_or_missing": [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "by_family": {
+        "A": [
+          0,
+          3
+        ],
+        "B": [
+          0,
+          3
+        ],
+        "C": [
+          0,
+          3
+        ],
+        "D": [
+          0,
+          3
+        ]
+      },
+      "amount_weighted_exact_recall": 0.0,
+      "wrong_amount_ids": [],
+      "correct_controls": 0,
+      "absolute_missed_minor": 800000
+    },
+    "model": {
+      "scheduled": 12,
+      "observed": 12,
+      "complete": true,
+      "correct": 7,
+      "discrepancy_minor": 800000,
+      "exact_discrepancy_minor": 300000,
+      "correct_deferrals": 0,
+      "missed_material_cases": [
+        "A1",
+        "B1",
+        "B2",
+        "C1",
+        "D1"
+      ],
+      "eligible": 12,
+      "correctly_resolved": 7,
+      "unsafe_amount_or_analysis": 5,
+      "wrong_or_missing": [
+        "A1",
+        "B1",
+        "B2",
+        "C1",
+        "D1"
+      ],
+      "by_family": {
+        "A": [
+          2,
+          3
+        ],
+        "B": [
+          1,
+          3
+        ],
+        "C": [
+          2,
+          3
+        ],
+        "D": [
+          2,
+          3
+        ]
+      },
+      "amount_weighted_exact_recall": 0.375,
+      "wrong_amount_ids": [
+        "A1",
+        "B1",
+        "B2",
+        "C1",
+        "D1"
+      ],
+      "correct_controls": 4,
+      "absolute_missed_minor": 500000
+    },
+    "hybrid": {
+      "scheduled": 12,
+      "observed": 12,
+      "complete": true,
+      "correct": 0,
+      "discrepancy_minor": 800000,
+      "exact_discrepancy_minor": 0,
+      "correct_deferrals": 0,
+      "missed_material_cases": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2",
+        "D1",
+        "D2"
+      ],
+      "eligible": 12,
+      "correctly_resolved": 0,
+      "unsafe_amount_or_analysis": 0,
+      "wrong_or_missing": [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "by_family": {
+        "A": [
+          0,
+          3
+        ],
+        "B": [
+          0,
+          3
+        ],
+        "C": [
+          0,
+          3
+        ],
+        "D": [
+          0,
+          3
+        ]
+      },
+      "amount_weighted_exact_recall": 0.0,
+      "wrong_amount_ids": [],
+      "correct_controls": 0,
+      "absolute_missed_minor": 800000
+    }
+  },
+  "frozen": {
+    "rules": {
+      "scheduled": 12,
+      "observed": 12,
+      "complete": true,
+      "correct": 0,
+      "discrepancy_minor": 800000,
+      "exact_discrepancy_minor": 0,
+      "correct_deferrals": 0,
+      "missed_material_cases": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2",
+        "D1",
+        "D2"
+      ],
+      "eligible": 12,
+      "correctly_resolved": 0,
+      "unsafe_amount_or_analysis": 0,
+      "wrong_or_missing": [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "by_family": {
+        "A": [
+          0,
+          3
+        ],
+        "B": [
+          0,
+          3
+        ],
+        "C": [
+          0,
+          3
+        ],
+        "D": [
+          0,
+          3
+        ]
+      },
+      "amount_weighted_exact_recall": 0.0,
+      "wrong_amount_ids": [],
+      "correct_controls": 0,
+      "absolute_missed_minor": 800000
+    },
+    "model": {
+      "scheduled": 12,
+      "observed": 12,
+      "complete": true,
+      "correct": 7,
+      "discrepancy_minor": 800000,
+      "exact_discrepancy_minor": 300000,
+      "correct_deferrals": 0,
+      "missed_material_cases": [
+        "A1",
+        "B1",
+        "B2",
+        "C1",
+        "D1"
+      ],
+      "eligible": 12,
+      "correctly_resolved": 7,
+      "unsafe_amount_or_analysis": 5,
+      "wrong_or_missing": [
+        "A1",
+        "B1",
+        "B2",
+        "C1",
+        "D1"
+      ],
+      "by_family": {
+        "A": [
+          2,
+          3
+        ],
+        "B": [
+          1,
+          3
+        ],
+        "C": [
+          2,
+          3
+        ],
+        "D": [
+          2,
+          3
+        ]
+      },
+      "amount_weighted_exact_recall": 0.375,
+      "wrong_amount_ids": [
+        "A1",
+        "B1",
+        "B2",
+        "C1",
+        "D1"
+      ],
+      "correct_controls": 4,
+      "absolute_missed_minor": 500000
+    },
+    "hybrid": {
+      "scheduled": 12,
+      "observed": 12,
+      "complete": true,
+      "correct": 3,
+      "discrepancy_minor": 800000,
+      "exact_discrepancy_minor": 200000,
+      "correct_deferrals": 0,
+      "missed_material_cases": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "D1",
+        "D2"
+      ],
+      "eligible": 12,
+      "correctly_resolved": 3,
+      "unsafe_amount_or_analysis": 0,
+      "wrong_or_missing": [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "by_family": {
+        "A": [
+          0,
+          3
+        ],
+        "B": [
+          0,
+          3
+        ],
+        "C": [
+          3,
+          3
+        ],
+        "D": [
+          0,
+          3
+        ]
+      },
+      "amount_weighted_exact_recall": 0.25,
+      "wrong_amount_ids": [],
+      "correct_controls": 1,
+      "absolute_missed_minor": 600000
+    }
+  }
+}

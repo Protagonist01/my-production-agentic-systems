@@ -83,6 +83,8 @@ An always-review baseline matched the route on 3/10 and withheld amounts on all 
 
 OpenRouter reported zero cost on all 11 attempts. The longest domain call took 2.17 seconds. Gemini returned HTTP 503 on the invented canary, so all ten Gemini domain slots were left unrun. All 12 provider results matched the corresponding ledger settlements. The ten unused Gemini slots remain dedicated to this scope. There is no model ranking from this run.
 
-## Recording status
+## Historical recording status at the time of this study
+
+The [hosted walkthrough](code-study-revenue-end-to-end.md) subsequently shipped. The following status belongs to the earlier experiment.
 
 Thirteen local Python tests passed, including the authenticated walkthrough with real Docker PostgreSQL, and the browser session test passed. The demo uses constructed agreements and a separate SIM ledger. The remote app still needs an Azure target, HTTPS and a hosted identity and session configuration that preserves operator/reviewer separation. This evaluation provides evidence for a demo walkthrough. The issue #45 release evidence remains pending.

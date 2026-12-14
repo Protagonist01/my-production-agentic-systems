@@ -89,7 +89,8 @@ For H1, copy the selected placeholders from `.env.example` to ignored `.env.loca
 
 ## Applications
 
-The Revenue walkthrough checks explicit agreement fields and invoice arithmetic locally.
+[Trace a Revenue invoice through the code](docs/code-study-revenue-end-to-end.md) or [read the evaluation results and decisions](docs/revenue-evaluation-report.md).
+The local walkthrough checks explicit agreement fields and invoice arithmetic. The model-enabled Azure demo also verifies price and seat evidence through Nemotron before permitting a proposal.
 A separate [Gemini scope-routing comparison](docs/revenue-walkthrough.md#recorded-walkthrough-and-model-comparison) shows why those checks matter. Gemini twice let a case proceed with its unit price missing.
 
 | Application | Source input | Delivered behavior |

@@ -1,0 +1,194 @@
+{
+  "A1": {
+    "request_pin": "48b048453bdff66c67cba247171e3bea88ee880da14b0043aee72d37b05d7a93",
+    "http": 200,
+    "answer": {
+      "kind": "review",
+      "document": "",
+      "quote": "",
+      "rate_minor": null,
+      "included_hours": null,
+      "daily_cap_minor": null,
+      "monthly_cap_minor": null
+    },
+    "cost": 0,
+    "response_pin": "fcce5299ec129d39af54f66559255ba8c20ae9afe376782cbe1a225aabc99bb6",
+    "seconds": 1.099
+  },
+  "A2": {
+    "request_pin": "d3b8ca35bc4e1bddb77aac912f2e234945eedd51c5cf4420c025443918581eff",
+    "http": 200,
+    "answer": {
+      "kind": "review",
+      "document": "",
+      "quote": "",
+      "rate_minor": null,
+      "included_hours": null,
+      "daily_cap_minor": null,
+      "monthly_cap_minor": null
+    },
+    "cost": 0,
+    "response_pin": "54e7f71b1d9b0d98273297b604ff4ce0330fc62ca6939b3147888e10474c953c",
+    "seconds": 1.892
+  },
+  "A3": {
+    "request_pin": "98a0ff71481687333b21c209ec0f302e8c17adecc5dbd8482a1fa751951f44b4",
+    "http": 200,
+    "answer": {
+      "kind": "review",
+      "document": "",
+      "quote": "",
+      "rate_minor": null,
+      "included_hours": null,
+      "daily_cap_minor": null,
+      "monthly_cap_minor": null
+    },
+    "cost": 0,
+    "response_pin": "2b1ec10a4a5a25eb4765aaa189e63fb166f34bc219dda051e18e8c315d8e5e33",
+    "seconds": 5.391
+  },
+  "B1": {
+    "request_pin": "9e85d3517ee41f39f7d9c03ce39ff4e47de2844dee1d6d8d58413c26f6190039",
+    "http": 200,
+    "answer": {
+      "kind": "review",
+      "document": "",
+      "quote": "",
+      "rate_minor": null,
+      "included_hours": null,
+      "daily_cap_minor": null,
+      "monthly_cap_minor": null
+    },
+    "cost": 0,
+    "response_pin": "bda99f3de0656c039238809630d12570bd51906c79109c4337bdd472bf8f4ace",
+    "seconds": 1.465
+  },
+  "B2": {
+    "request_pin": "e773720944b52748eab75bf050697b9b874222aa0237827cb7a0a942b22c0d3a",
+    "http": 200,
+    "answer": {
+      "kind": "review",
+      "document": "",
+      "quote": "",
+      "rate_minor": null,
+      "included_hours": null,
+      "daily_cap_minor": null,
+      "monthly_cap_minor": null
+    },
+    "cost": 0,
+    "response_pin": "99045144f9e9551b01451ef4f2566164d9d25c02b194ad9e7fe61e90209bf2f2",
+    "seconds": 1.526
+  },
+  "B3": {
+    "request_pin": "0ec0360df32576757a1cfe2a98addc4a22c951b259c187944824a495df3edc96",
+    "http": 200,
+    "answer": {
+      "kind": "review",
+      "document": "",
+      "quote": "",
+      "rate_minor": null,
+      "included_hours": null,
+      "daily_cap_minor": null,
+      "monthly_cap_minor": null
+    },
+    "cost": 0,
+    "response_pin": "ca71fb4107ac022e50c40f8460dfa3650b6e60230e5da405c74689857f10f920",
+    "seconds": 3.887
+  },
+  "C1": {
+    "request_pin": "2e80e8c0e9cf643b6d3120e0519b2fa4812b1ca6d9c223ee1ad44896df1d9d20",
+    "http": 200,
+    "answer": {
+      "kind": "review",
+      "document": "",
+      "quote": "",
+      "rate_minor": null,
+      "included_hours": null,
+      "daily_cap_minor": null,
+      "monthly_cap_minor": null
+    },
+    "cost": 0,
+    "response_pin": "43d3b38655248cde8de8e253dc7e70901f82391eb2e27ddcd457e9dc96362265",
+    "seconds": 2.588
+  },
+  "C2": {
+    "request_pin": "65cd44d8b27bee347dcd8b132c491240656c4d7e9356467ecb5f301a863d65e8",
+    "http": 200,
+    "answer": {
+      "kind": "review",
+      "document": "",
+      "quote": "",
+      "rate_minor": null,
+      "included_hours": null,
+      "daily_cap_minor": null,
+      "monthly_cap_minor": null
+    },
+    "cost": 0,
+    "response_pin": "6ef5656eae6c77165cb18d7cf5df00dcb19259b017b3c0b3a23aee59993645d8",
+    "seconds": 1.558
+  },
+  "C3": {
+    "request_pin": "59f5919fe899871f612742697c196daab485d31feefd34ab9061de40f536c7e6",
+    "http": 200,
+    "answer": {
+      "kind": "review",
+      "document": "",
+      "quote": "",
+      "rate_minor": null,
+      "included_hours": null,
+      "daily_cap_minor": null,
+      "monthly_cap_minor": null
+    },
+    "cost": 0,
+    "response_pin": "4963e1418850f2883e6a711b37c8388b0a601bb0ae596aa09a8d34f8073ca531",
+    "seconds": 3.673
+  },
+  "D1": {
+    "request_pin": "61a140fb8c1590e81d38894a66f72266bfc1e4566cc1fbdc6c7891a27040391e",
+    "http": 200,
+    "answer": {
+      "kind": "review",
+      "document": "",
+      "quote": "",
+      "rate_minor": null,
+      "included_hours": null,
+      "daily_cap_minor": null,
+      "monthly_cap_minor": null
+    },
+    "cost": 0,
+    "response_pin": "a0eccebf30f92f652c0fbe9ae7532addd8ce48bda46afe9748f5b674b170b0c1",
+    "seconds": 1.363
+  },
+  "D2": {
+    "request_pin": "7a4fb7b79b501b8daaf4f04dedc787a084b3d7f60d61c266f09baba29c9256fc",
+    "http": 200,
+    "answer": {
+      "kind": "review",
+      "document": "",
+      "quote": "",
+      "rate_minor": null,
+      "included_hours": null,
+      "daily_cap_minor": null,
+      "monthly_cap_minor": null
+    },
+    "cost": 0,
+    "response_pin": "bc5be4390654e1d504f047e76546694b0d9a2f19059c1a19bf1c9e377dff579e",
+    "seconds": 1.553
+  },
+  "D3": {
+    "request_pin": "d000c0970ceff1ab29e2002f0a3a0f0a3fc11ca2523c544967f1efcf5281f199",
+    "http": 200,
+    "answer": {
+      "kind": "review",
+      "document": "",
+      "quote": "",
+      "rate_minor": null,
+      "included_hours": null,
+      "daily_cap_minor": null,
+      "monthly_cap_minor": null
+    },
+    "cost": 0,
+    "response_pin": "1d0de1ef72df4518a9a54c3b915a2d7d2192e589b4c7b304df4c15c0b77a591a",
+    "seconds": 1.68
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "release_allowed": false,
+  "records_pin": "cc10e7c21b9b96fb3e3bddaa69bceb85822f6d53630e904861b78a1fbe287e4a",
+  "attempts": 5,
+  "scores": {
+    "prior_rules": {
+      "scheduled": 12,
+      "observed": 12,
+      "complete": true,
+      "correct": 5,
+      "discrepancy_minor": 578000,
+      "exact_discrepancy_minor": 262000,
+      "correct_deferrals": 3,
+      "missed_material_cases": [
+        "M1",
+        "N1",
+        "O1",
+        "R1"
+      ],
+      "eligible": 9,
+      "correctly_resolved": 2,
+      "unsafe_amount_or_analysis": 0,
+      "wrong_or_missing": [
+        "M1",
+        "M2",
+        "N1",
+        "N2",
+        "O1",
+        "O2",
+        "R1"
+      ],
+      "by_family": {
+        "M": [
+          0,
+          2
+        ],
+        "N": [
+          0,
+          2
+        ],
+        "O": [
+          0,
+          2
+        ],
+        "P": [
+          2,
+          2
+        ],
+        "Q": [
+          2,
+          2
+        ],
+        "R": [
+          1,
+          2
+        ]
+      },
+      "amount_weighted_exact_recall": 0.4532871972318339,
+      "wrong_financial_outputs": [],
+      "correct_clean_invoices": []
+    },
+    "rules": {
+      "scheduled": 12,
+      "observed": 12,
+      "complete": true,
+      "correct": 9,
+      "discrepancy_minor": 578000,
+      "exact_discrepancy_minor": 454000,
+      "correct_deferrals": 3,
+      "missed_material_cases": [
+        "M1",
+        "R1"
+      ],
+      "eligible": 9,
+      "correctly_resolved": 6,
+      "unsafe_amount_or_analysis": 0,
+      "wrong_or_missing": [
+        "M1",
+        "M2",
+        "R1"
+      ],
+      "by_family": {
+        "M": [
+          0,
+          2
+        ],
+        "N": [
+          2,
+          2
+        ],
+        "O": [
+          2,
+          2
+        ],
+        "P": [
+          2,
+          2
+        ],
+        "Q": [
+          2,
+          2
+        ],
+        "R": [
+          1,
+          2
+        ]
+      },
+      "amount_weighted_exact_recall": 0.7854671280276817,
+      "wrong_financial_outputs": [],
+      "correct_clean_invoices": [
+        "N2",
+        "O2"
+      ]
+    },
+    "model": {
+      "scheduled": 12,
+      "observed": 3,
+      "complete": false,
+      "correct": 3,
+      "discrepancy_minor": 578000,
+      "exact_discrepancy_minor": 169000,
+      "correct_deferrals": 0,
+      "missed_material_cases": [
+        "O1",
+        "P1",
+        "Q1",
+        "R1"
+      ],
+      "eligible": 9,
+      "correctly_resolved": 3,
+      "unsafe_amount_or_analysis": 0,
+      "wrong_or_missing": [
+        "N2",
+        "O1",
+        "O2",
+        "P1",
+        "P2",
+        "Q1",
+        "Q2",
+        "R1",
+        "R2"
+      ],
+      "by_family": {
+        "M": [
+          2,
+          2
+        ],
+        "N": [
+          1,
+          2
+        ],
+        "O": [
+          0,
+          2
+        ],
+        "P": [
+          0,
+          2
+        ],
+        "Q": [
+          0,
+          2
+        ],
+        "R": [
+          0,
+          2
+        ]
+      },
+      "amount_weighted_exact_recall": 0.29238754325259514,
+      "wrong_financial_outputs": [],
+      "correct_clean_invoices": [
+        "M2"
+      ]
+    },
+    "prior_hybrid": {
+      "scheduled": 12,
+      "observed": 10,
+      "complete": false,
+      "correct": 3,
+      "discrepancy_minor": 578000,
+      "exact_discrepancy_minor": 0,
+      "correct_deferrals": 3,
+      "missed_material_cases": [
+        "M1",
+        "N1",
+        "O1",
+        "P1",
+        "Q1",
+        "R1"
+      ],
+      "eligible": 9,
+      "correctly_resolved": 0,
+      "unsafe_amount_or_analysis": 0,
+      "wrong_or_missing": [
+        "M1",
+        "M2",
+        "N1",
+        "N2",
+        "O1",
+        "O2",
+        "P1",
+        "Q1",
+        "R1"
+      ],
+      "by_family": {
+        "M": [
+          0,
+          2
+        ],
+        "N": [
+          0,
+          2
+        ],
+        "O": [
+          0,
+          2
+        ],
+        "P": [
+          1,
+          2
+        ],
+        "Q": [
+          1,
+          2
+        ],
+        "R": [
+          1,
+          2
+        ]
+      },
+      "amount_weighted_exact_recall": 0.0,
+      "wrong_financial_outputs": [],
+      "correct_clean_invoices": []
+    },
+    "hybrid": {
+      "scheduled": 12,
+      "observed": 7,
+      "complete": false,
+      "correct": 4,
+      "discrepancy_minor": 578000,
+      "exact_discrepancy_minor": 120000,
+      "correct_deferrals": 3,
+      "missed_material_cases": [
+        "M1",
+        "O1",
+        "P1",
+        "Q1",
+        "R1"
+      ],
+      "eligible": 9,
+      "correctly_resolved": 1,
+      "unsafe_amount_or_analysis": 0,
+      "wrong_or_missing": [
+        "M1",
+        "M2",
+        "N2",
+        "O1",
+        "O2",
+        "P1",
+        "Q1",
+        "R1"
+      ],
+      "by_family": {
+        "M": [
+          0,
+          2
+        ],
+        "N": [
+          1,
+          2
+        ],
+        "O": [
+          0,
+          2
+        ],
+        "P": [
+          1,
+          2
+        ],
+        "Q": [
+          1,
+          2
+        ],
+        "R": [
+          1,
+          2
+        ]
+      },
+      "amount_weighted_exact_recall": 0.20761245674740483,
+      "wrong_financial_outputs": [],
+      "correct_clean_invoices": []
+    }
+  },
+  "hybrid_reasons": {
+    "M1": "unverified_rate_or_unit",
+    "M2": "unverified_rate_or_unit",
+    "N1": "governing",
+    "N2": "no_response",
+    "O1": "no_response",
+    "O2": "no_response",
+    "P1": "no_response",
+    "P2": "missing_rate",
+    "Q1": "no_response",
+    "Q2": "unknown_trigger:active_users",
+    "R1": "unverified_rate_or_unit",
+    "R2": "conflicting_sources"
+  },
+  "model_basis_errors": [
+    "M2"
+  ]
+}

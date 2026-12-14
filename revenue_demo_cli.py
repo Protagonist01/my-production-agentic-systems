@@ -9,12 +9,12 @@ from pathlib import Path
 import psycopg
 import uvicorn
 from agent_harness.local_services import Workspace, private_json
-from revenue_integrity.console_auth import AuthStore, provision, setup_console
+from revenue_integrity.console_auth import provision, setup_console
 from revenue_integrity.operations import OperationStore, enroll, setup
 
 from revenue_demo import DemoService, principal, provisioned_records
 from revenue_demo_web import application
-from revenue_profiled_runtime import connection_factory
+from revenue_profiled_runtime import ProfiledAuth, connection_factory
 from revenue_profiling import Recorder
 
 
@@ -121,7 +121,7 @@ def main() -> None:
         for user in (principal("operator"), principal("reviewer")):
             for case in service.catalog.values():
                 service._record(user, case)
-        auth = AuthStore(connect)
+        auth = ProfiledAuth(connect, recorder)
         for role in ("operator", "reviewer"):
             actual = auth.principal_for("revenue-demo", "demo-" + role)
             if actual != principal(role):
@@ -148,7 +148,7 @@ def main() -> None:
             limit_concurrency=16,
             timeout_keep_alive=5,
             timeout_graceful_shutdown=30,
-            log_level="warning",
+            log_level="info",
         )
     except (ValueError, OSError, psycopg.Error, subprocess.SubprocessError):
         parser.error(

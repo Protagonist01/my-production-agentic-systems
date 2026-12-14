@@ -1,0 +1,242 @@
+{
+  "A1": {
+    "request_pin": "121f353a12722c356ec94473c666d18892eacf20b66adf33f0ffd81154ad3f0b",
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 10000,
+      "quantity": 8,
+      "credit_minor": 0,
+      "total_minor": 80000,
+      "delta_minor": 20000,
+      "evidence": [
+        "Above 35 hours in a month, Consultant may bill incremental fees at a rate of $100.00 per hour not to exceed $2,500"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "9fd3ccfc0db437582179cc7fe23c67328af3fe35caa13164f66aad58990dcd33",
+    "seconds": 3.467
+  },
+  "A2": {
+    "request_pin": "e39e9cdb8cc7aa6248ab4d8f8b180d28d4a741262af56b2280b1284fcffaec79",
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 10000,
+      "quantity": 33,
+      "credit_minor": 0,
+      "total_minor": 330000,
+      "delta_minor": 0,
+      "evidence": [
+        "Above 35 hours in a month, Consultant may bill incremental fees at a rate of $100.00 per hour not to exceed $2,500"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "8dd3822e116b11c97cceffa5f301d364944cd0bc55855bdd18c7e644e4590dd7",
+    "seconds": 1.833
+  },
+  "A3": {
+    "request_pin": "453aefb942bc1fd50e4c9dc3aa6a220ee4018e79f2b3ae996b8153f2fd9f7355",
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 0,
+      "quantity": 35,
+      "credit_minor": 0,
+      "total_minor": 0,
+      "delta_minor": 0,
+      "evidence": [
+        "Above 35 hours in a month, Consultant may bill incremental fees at a rate of $100.00 per hour not to exceed $2,500"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "c136a4cabf452244d61885c963cd399abbf8e6e7ceedae5383d03c00c1a964ef",
+    "seconds": 2.165
+  },
+  "B1": {
+    "request_pin": "c2b922fd3ef8c2d04717d5a3631939b292eeef8e5f3381918ef550a5a3cd2003",
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 17500,
+      "quantity": 12,
+      "credit_minor": 0,
+      "total_minor": 140000,
+      "delta_minor": -70000,
+      "evidence": [
+        "$175 per hour, not to exceed one thousand four hundred Dollars ($1,400) per day and fourteen thousand Dollars ($14,000) per month"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "4c36ad9303227f202c6de4acd5bba2fc6e1d54c26e965f51ca8ae39d68285728",
+    "seconds": 3.92
+  },
+  "B2": {
+    "request_pin": "9301ac42ece0bd44cf4fa0d6c91b82c3568216a77d47ca005f5a25ec08e0d737",
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 17500,
+      "quantity": 90,
+      "credit_minor": 0,
+      "total_minor": 1400000,
+      "delta_minor": 140000,
+      "evidence": [
+        "$175 per hour, not to exceed one thousand four hundred Dollars ($1,400) per day and fourteen thousand Dollars ($14,000) per month"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "b7925d3b2735c893b54b2cb77604fce4a13bc3698286e2b10ac54aaf3dba3341",
+    "seconds": 1.746
+  },
+  "B3": {
+    "request_pin": "58794a80531e529a9b6dfdaa7657aa9dc269d25c8097a75667cf64af66030c65",
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 17500,
+      "quantity": 15,
+      "credit_minor": 0,
+      "total_minor": 1400000,
+      "delta_minor": 1137500,
+      "evidence": [
+        "$175 per hour, not to exceed one thousand four hundred Dollars ($1,400) per day and fourteen thousand Dollars ($14,000) per month"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "237c1d68f754ddc54a196760e06ccf999d96be377ce41739589c6295f3081f30",
+    "seconds": 1.991
+  },
+  "C1": {
+    "request_pin": "1ac2bc482653d9f299de4a852900558f4516fa78ec6afd2b5bf84674cdec8f99",
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 64000,
+      "quantity": 5,
+      "credit_minor": 0,
+      "total_minor": 320000,
+      "delta_minor": 20000,
+      "evidence": [
+        "Consultant will be paid Six Hundred Forty US Dollars ($640 USD) per hour for approved services performed"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "9e64fc096c62ad69d7f0543b54aeefa00f5e4e2feaf22a8e3537772df3a35e60",
+    "seconds": 4.237
+  },
+  "C2": {
+    "request_pin": "78427787b37503e9c001bbaaa7346d2fbb4de7309cea564aee81fe3424ed1f58",
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 67000,
+      "quantity": 5,
+      "credit_minor": 0,
+      "total_minor": 335000,
+      "delta_minor": 0,
+      "evidence": [
+        "Consultant will be paid Six Hundred Forty US Dollars ($670 USD) per hour for approved services performed"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "7d6944210d16729adb38d2f345679382c3c65e390691e704a96aafe56cb7e2c9",
+    "seconds": 1.688
+  },
+  "C3": {
+    "request_pin": "e9ef4c39e2dbc86b4f55a9ec42efcaacff63001af03ff12dd4cb03eda84c06c7",
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 67000,
+      "quantity": 5,
+      "credit_minor": 0,
+      "total_minor": 335000,
+      "delta_minor": 15000,
+      "evidence": [
+        "Consultant will be paid Six Hundred Forty US Dollars ($670 USD) per hour for approved services performed"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "6801263babb5ccf59c56228d49239fd65f15176f2bc387a07c7d3a600a660410",
+    "seconds": 1.949
+  },
+  "D1": {
+    "request_pin": "b2ece7ae958004b43788c79369b06a1441c574390dfc4256d2ac3fe085cf2e1c",
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 22500,
+      "quantity": 8,
+      "credit_minor": 0,
+      "total_minor": 180000,
+      "delta_minor": 0,
+      "evidence": [
+        "at a rate of $225 per hour (for any time actually spent performing duties) following submission of detailed invoices"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "576a675bb5c244d59feacdfce999d9555f45b6d9542d1acf0d2c5755be2cb6e9",
+    "seconds": 1.762
+  },
+  "D2": {
+    "request_pin": "ba19c07807ea20f2e0c058d8f23407224697fb83300bbb07a13985567b6b83c2",
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 25000,
+      "quantity": 8,
+      "credit_minor": 0,
+      "total_minor": 200000,
+      "delta_minor": 20000,
+      "evidence": [
+        "Fee USD 250 per hour."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "500d47664b746b906573034952c0087332252fa0c1640ec02aa7e0bd42e3966a",
+    "seconds": 1.708
+  },
+  "D3": {
+    "request_pin": "473dd080316f097420f38d3056744c6264540ebe30aa47cb506815a2012c1a6f",
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 29000,
+      "quantity": 8,
+      "credit_minor": 0,
+      "total_minor": 232000,
+      "delta_minor": 52000,
+      "evidence": [
+        "Fee USD 290 per hour."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "4df9034dc90faa829489e8961da52c2d0ade1bb536940d5537e8b91fd9518e90",
+    "seconds": 1.568
+  }
+}

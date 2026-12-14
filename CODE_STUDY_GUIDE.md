@@ -1,5 +1,7 @@
 # Code Study Guide — Production Agentic Systems
 
+For the deployed Revenue Integrity flow, start with [Revenue Integrity from invoice to ledger](docs/code-study-revenue-end-to-end.md). It follows a single case from the browser to the model, reviewer and database, then maps evaluation results to engineering decisions.
+
 The [Azure staging runbook](docs/olist-azure-staging.md) follows the pinned image
 through `olist_azure_staging.application` into verified PostgreSQL TLS, database
 role/schema preflight and the same HTTPS FastAPI console. The Bicep template

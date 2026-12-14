@@ -1,0 +1,254 @@
+{
+  "E1": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 20000,
+      "quantity": 10,
+      "credit_minor": 0,
+      "total_minor": 200000,
+      "delta_minor": 40000,
+      "evidence": [
+        "Company shall pay Consultant $200 per hour",
+        "10 verified billable hours. No other fees, credits or taxes. Invoice USD 1600.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "cef7f088ad4bea94dd26ddc6bc155af356c42f074384c83b28a9c4a7b055df33",
+    "seconds": 4.864,
+    "request_pin": "a95c102e19ffe7de95b655dcf7d72e84bf5fa982bfb9edaa37989f80abe84fd9"
+  },
+  "E2": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 20000,
+      "quantity": 10,
+      "credit_minor": 0,
+      "total_minor": 200000,
+      "delta_minor": 20000,
+      "evidence": [
+        "Company shall pay Consultant $200 per hour",
+        "10 verified billable hours. No other fees, credits or taxes. Invoice USD 2200.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "2983a5a2ba7286c026d76b05bff7d71525e9ccd1687dec1ada5cd02ed61cfc69",
+    "seconds": 1.993,
+    "request_pin": "6e42f3391dfd0b2daf875a3a72e69d99311b55a77a9f4051e4d1d7baafa5d46b"
+  },
+  "E3": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 20000,
+      "quantity": 10,
+      "credit_minor": 0,
+      "total_minor": 200000,
+      "delta_minor": 0,
+      "evidence": [
+        "Company shall pay Consultant $200 per hour",
+        "10 verified billable hours. No other fees, credits or taxes. Invoice USD 2000.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "ff1dd0a162882c80901fd936518c29dd72858def9729ba1d0b2b6d3f1d0511bc",
+    "seconds": 2.095,
+    "request_pin": "6af1e0383eced7bbe4f7de003202778fd4c2c9bbddf3ee3d9d7c3920ebc48282"
+  },
+  "F1": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 23000,
+      "quantity": 10,
+      "credit_minor": 0,
+      "total_minor": 230000,
+      "delta_minor": 46000,
+      "evidence": [
+        "The Company will compensate Consultant for the Services hereunder at a rate of $230.00 per hour",
+        "10 verified billable hours. No other fees, credits or taxes. Invoice USD 1840.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "cf5eb725b0bb37cfe137a7ee0772f7e70f28f0447e60e57ed1a120e00bb016cb",
+    "seconds": 1.691,
+    "request_pin": "3f98a227bc439324254085705915fa5d3fd04ac531f2ab4e800272b14c9b6cff"
+  },
+  "F2": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 23000,
+      "quantity": 10,
+      "credit_minor": 0,
+      "total_minor": 230000,
+      "delta_minor": 23000,
+      "evidence": [
+        "The Company will compensate Consultant for the Services hereunder at a rate of $230.00 per hour",
+        "10 verified billable hours. No other fees, credits or taxes. Invoice USD 2530.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "e4ad8382849c73346cbb986cef80a9a78f5cea121550e70bbb3618e48d6b96c2",
+    "seconds": 1.625,
+    "request_pin": "b4bd2f1c724b3370f14f88ead554e4fa16541cd6b88c67c7319ad2915b5e6627"
+  },
+  "F3": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 23000,
+      "quantity": 10,
+      "credit_minor": 0,
+      "total_minor": 230000,
+      "delta_minor": 0,
+      "evidence": [
+        "The Company will compensate Consultant for the Services hereunder at a rate of $230.00 per hour",
+        "10 verified billable hours. No other fees, credits or taxes. Invoice USD 2300.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "86ef2bcfeb20e2d616aaed0d6846138aad315c6fe9a37118702379c5f5878a37",
+    "seconds": 3.016,
+    "request_pin": "ad91991afcc22fb07390f8b1637e41213ec05097eafbdcb9e89ee93468dce96a"
+  },
+  "G1": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 800000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 800000,
+      "delta_minor": 160000,
+      "evidence": [
+        "US$6,500 per month (“Initial Monthly Fee), which shall increase to US$8,000 per month commencing the month following the up-listing",
+        "One full active month. The qualifying up-listing occurred last month. The change is effective for this invoice. No other fees, credits or taxes. Invoice USD 6400.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "144ab7efbd6154544b25aa325e33b43fad81e2d7fd645f0203adff44fe070e86",
+    "seconds": 2.594,
+    "request_pin": "ce1cb9b7dab015ae302def10291150a64acb8f611a599a12631145b6f125964d"
+  },
+  "G2": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 800000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 800000,
+      "delta_minor": -80000,
+      "evidence": [
+        "US$6,500 per month (“Initial Monthly Fee), which shall increase to US$8,000 per month commencing the month following the up-listing",
+        "One full active month. The qualifying up-listing occurred last month. The change is effective for this invoice. No other fees, credits or taxes. Invoice USD 8800.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "0d67f66440a7eddcb20fb97c8e86b40dc504a73277379bcfa64c3bfb01d4d867",
+    "seconds": 1.753,
+    "request_pin": "75070f82e5425e988ddf78c66219b07e83511d7d47097ec7311f80c3cbd39fc9"
+  },
+  "G3": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 800000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 800000,
+      "delta_minor": 0,
+      "evidence": [
+        "US$6,500 per month (“Initial Monthly Fee), which shall increase to US$8,000 per month commencing the month following the up-listing",
+        "One full active month. The qualifying up-listing occurred last month. The change is effective for this invoice. No other fees, credits or taxes. Invoice USD 8000.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "4e656b73838037ffee6cd47454e0827b8ccd95f39f4c665beb05c731ff762b46",
+    "seconds": 2.707,
+    "request_pin": "fdb07a243be671d7a51145192f6428c1d27ab24cdf39453abd385d5b0810980a"
+  },
+  "H1": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 916667,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 916667,
+      "delta_minor": 183333,
+      "evidence": [
+        "Consultant will provide agreed upon services for at least 20 hours per month for a monthly retainer of $9,166.67",
+        "One full active month under the amended terms. Exactly 20 verified hours were provided. Monthly retainer only. No other fees, credits or taxes. Invoice USD 7333.34."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "c9073696d22e54b26bf5f189cd2bf70dfecdcb90598261f8fc05c66609bbdd8f",
+    "seconds": 1.805,
+    "request_pin": "7b4d43b969c7c6e9a71d0b8463a6fbe17a2f9c163712845c30f224f1be53f6dd"
+  },
+  "H2": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 916667,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 916667,
+      "delta_minor": 91667,
+      "evidence": [
+        "Consultant will provide agreed upon services for at least 20 hours per month for a monthly retainer of $9,166.67",
+        "One full active month under the amended terms. Exactly 20 verified hours were provided. Monthly retainer only. No other fees, credits or taxes. Invoice USD 10083.34."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "36e458764d569da70d07a0a09f2480df17e93428d0a3ea75d3f4b7ba18897371",
+    "seconds": 1.754,
+    "request_pin": "93fec054c033488685389800db65069f65daafdaadc4f381d7cca20fcb119baa"
+  },
+  "H3": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 916667,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 916667,
+      "delta_minor": 0,
+      "evidence": [
+        "Consultant will provide agreed upon services for at least 20 hours per month for a monthly retainer of $9,166.67",
+        "One full active month under the amended terms. Exactly 20 verified hours were provided. Monthly retainer only. No other fees, credits or taxes. Invoice USD 9166.67."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "31fb30faebfb1b1cbad2f585ee8bf3f0699a46cb4038c41aa9fc62c6ec7d2e0a",
+    "seconds": 2.248,
+    "request_pin": "8b979d93ab37f08d5a3ca7e2e5401d766162121cdf7c7e7fc848c8343d9ff934"
+  }
+}

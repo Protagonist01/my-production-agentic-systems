@@ -1,0 +1,18 @@
+{
+  "inputs": "3294823d5173d159eeb48b96feeb2ea1861ac9b92f0a08a876321096fddb1325",
+  "references": "c94c011c78f79dd4c9508e8f4e124321ae80192b96b29c143f8dd32009345760",
+  "sources": "8d0a154610573a012e8449d9cbaed9a55b3a526657e3db6e938ea775012a68ce",
+  "requests": "5b90122662c6756f08a2fd4a539b87bbda3e08966fb134a509d104fb3621b7f3",
+  "files": {
+    "revenue_obligations": "e5b734527969b7ae68c2492877cd3bfe4c3bcf3f85cdacb4a461ca431b0c466a",
+    "revenue_commercial": "be4eed23ab2aade61b0b1f72bff764a52cb63a5765176ef2f4dae235c33921fc",
+    "revenue_terms": "52e21ee502659e999065f3158980cab38f919620b0fc0acc40f0bf7cc9d61a59",
+    "revenue_benchmark": "2cb1b8ba096403434a7cc14f4f097b19ffc2b2418b5ebdea7fc5e3a5ad9df38d",
+    "revenue_challenge_run": "42cd9fa9993623d33a8acbcfc266f0f67e3ab0eb3c378a2c256b6f274120050b",
+    "revenue_demo_model": "0868d93df499a9922726c940b10007a9f8e317faaa82d21c8f7e0b92a0ffa462",
+    "revenue_rate_check": "9d6e6c4b540df8815c9e6ec65835cc3687484b9612da631e389a74be7ae37d74",
+    "revenue_obligations_run": "7d18cf0079b860b302d44770ae762d40ceb451a8ef8c410c2422648a46e67d9d",
+    "revenue_rates_run": "037d16d5801112ca240eb4ee050f40f9aa38f95a47143a2ab2338a20bb3b9027"
+  },
+  "protocol": "Six SEC excerpts. Assume authorized work, active window, full service month, fulfilled external prerequisites. One fictional discrepancy per source, alternating 20 percent underbilling and 10 percent overbilling with unmet rider. Three clean, one omitted excerpt, one missing observation and one conflict. One response shared across both versions. Score exact signed discrepancy value over all scheduled discrepancies, incorrect outputs, clean resolutions and deferrals separately. No release."
+}
