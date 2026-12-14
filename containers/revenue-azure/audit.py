@@ -102,6 +102,7 @@ def scan_image(image):
         "aquasec/trivy@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa"
     )
     with tempfile.TemporaryDirectory() as directory:
+        owner = Path(directory).stat()
         archive = Path(directory) / "runtime.tar"
         subprocess.run(["docker", "save", "--output", str(archive), image], check=True)
         subprocess.run(
@@ -111,12 +112,18 @@ def scan_image(image):
                 "--rm",
                 "--cap-drop",
                 "ALL",
+                "--user",
+                f"{owner.st_uid}:{owner.st_gid}",
+                "--env",
+                "HOME=/tmp",
                 "--volume",
                 f"{directory}:/scan:ro",
                 scanner,
                 "image",
                 "--input",
                 "/scan/runtime.tar",
+                "--cache-dir",
+                "/tmp/trivy-cache",
                 "--scanners",
                 "vuln",
                 "--severity",

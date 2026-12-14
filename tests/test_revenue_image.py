@@ -65,6 +65,12 @@ def test_full_image_scan_blocks_on_failure(monkeypatch):
         assert check
         calls.append(command)
         if command[1] == "run":
+            mount = command[command.index("--volume") + 1]
+            assert mount.endswith(":/scan:ro")
+            owner = Path(mount.removesuffix(":/scan:ro")).stat()
+            assert command[command.index("--user") + 1] == f"{owner.st_uid}:{owner.st_gid}"
+            assert command[command.index("--cap-drop") + 1] == "ALL"
+            assert command[command.index("--cache-dir") + 1].startswith("/tmp/")
             raise subprocess.CalledProcessError(1, command)
 
     monkeypatch.setattr(subprocess, "run", checked)
