@@ -176,3 +176,11 @@ OpenTelemetry security maintenance (2026-11-15): the active invented fixture is 
 pinned to the patched lock (API/SDK1.45.2). All six canonical requests/responses
 match v16. Historical v1–v16 remain unchanged and refuse the new lock. This is
 offline wiring evidence only; real provider captures retain their old environments.
+
+## Filelock maintenance (2026-12-14)
+
+Version 18 uses the filelock 4.5.3 lock at commit `a11ef909e1be606c0e52a4f01f5a25392c1f809f`.
+Its SHA-256 digest is `d7f6daa66e289b83dd765226f5e7c800b3bb4111a9959f5152463e0b864793a2`.
+All six invented requests and responses match v17, including the two timeouts.
+Versions 1–17 retain their original bytes and reject the new lock.
+This offline check makes zero model calls.
