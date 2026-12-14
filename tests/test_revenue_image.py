@@ -1,6 +1,7 @@
 """Regression tests for isolated Revenue publishing."""
 
 import runpy
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -55,3 +56,23 @@ def test_independent_gates_and_publish_order():
     assert (
         commands.index("audit.py") < commands.index("docker login") < commands.index("docker push")
     )
+
+
+def test_full_image_scan_blocks_on_failure(monkeypatch):
+    calls = []
+
+    def checked(command, *, check):
+        assert check
+        calls.append(command)
+        if command[1] == "run":
+            raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", checked)
+    with pytest.raises(subprocess.CalledProcessError):
+        runpy.run_path(str(ROOT / "containers/revenue-azure/audit.py"))["scan_image"]("test:sha")
+    save, scan = calls
+    assert save[-1] == "test:sha"
+    assert scan[scan.index("--severity") + 1] == "HIGH,CRITICAL"
+    assert scan[scan.index("--exit-code") + 1] == "1"
+    assert "--ignore-unfixed" not in scan and "--skip-db-update" not in scan
+    assert "docker.sock" not in " ".join(scan)

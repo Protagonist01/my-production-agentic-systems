@@ -18,7 +18,10 @@ The shared CI gate remains mandatory for merges. Both workspace audits still cov
 all agents and development groups. The independent Revenue image gate requires
 the quality matrix, PostgreSQL isolation, secret scan and applicable PR checks.
 It compares the Linux runtime inventory with the locked Revenue web export,
-then audits that export with strict hash checking. An unexpected package,
+then audits that export with strict hash checking. A digest-pinned Trivy container
+scans the complete saved image, including OS packages and bundled libraries.
+High and critical findings block publication even when a patch is unavailable.
+Scanner or database failures also block publication. An unexpected package,
 version drift, missing package, or incomplete audit blocks publication.
 
 Dispatch the publisher on main with its current full SHA. It verifies the Revenue

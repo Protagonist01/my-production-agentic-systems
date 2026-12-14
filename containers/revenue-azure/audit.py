@@ -96,5 +96,39 @@ def audit(image):
         )
 
 
+def scan_image(image):
+    """Scan the saved image without sharing the host Docker socket or credentials."""
+    scanner = (
+        "aquasec/trivy@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa"
+    )
+    with tempfile.TemporaryDirectory() as directory:
+        archive = Path(directory) / "runtime.tar"
+        subprocess.run(["docker", "save", "--output", str(archive), image], check=True)
+        subprocess.run(
+            [
+                "docker",
+                "run",
+                "--rm",
+                "--cap-drop",
+                "ALL",
+                "--volume",
+                f"{directory}:/scan:ro",
+                scanner,
+                "image",
+                "--input",
+                "/scan/runtime.tar",
+                "--scanners",
+                "vuln",
+                "--severity",
+                "HIGH,CRITICAL",
+                "--exit-code",
+                "1",
+                "--no-progress",
+            ],
+            check=True,
+        )
+
+
 if __name__ == "__main__":
     audit(sys.argv[1])
+    scan_image(sys.argv[1])
