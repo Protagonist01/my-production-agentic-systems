@@ -1,0 +1,57 @@
+"""Regression tests for isolated Revenue publishing."""
+
+import runpy
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+VERIFY = runpy.run_path(str(ROOT / "containers/revenue-azure/audit.py"))["verify"]
+LOCK = "fastapi==1\nuvicorn==2\ntyping-extensions==3"
+IMAGE = [
+    ("production-agent-harness", "0.1.0"),
+    ("production-agent-revenue-integrity", "0.1.0"),
+    ("FastAPI", "1"),
+    ("uvicorn", "2"),
+    ("typing_extensions", "3"),
+]
+
+
+def test_exact_runtime_inventory():
+    VERIFY(LOCK, IMAGE)
+
+
+@pytest.mark.parametrize(
+    ("lock", "installed"),
+    [
+        (LOCK, IMAGE[1:]),
+        (LOCK, IMAGE[:-1]),
+        (LOCK, IMAGE + [("other", "1")]),
+        (LOCK, IMAGE + [("fastapi", "1")]),
+        (LOCK.replace("==2", "==5"), IMAGE),
+        (LOCK + "\norjson==1", IMAGE + [("orjson", "1")]),
+        ("", []),
+    ],
+)
+def test_drift_blocks_publication(lock, installed):
+    with pytest.raises(ValueError):
+        VERIFY(lock, installed)
+
+
+def test_independent_gates_and_publish_order():
+    workflows = ROOT / ".github/workflows"
+    jobs = yaml.safe_load((workflows / "ci.yml").read_text())["jobs"]
+    assert set(jobs["gate"]["needs"]) == {"quality", "postgres", "dependencies", "secrets", "pr"}
+    assert set(jobs["revenue"]["needs"]) == {"quality", "postgres", "secrets", "pr"}
+    assert jobs["revenue"]["permissions"] == {"contents": "read"}
+    publisher = yaml.safe_load((workflows / "revenue-azure-image.yml").read_text())["jobs"][
+        "publish"
+    ]
+    assert "refs/heads/main" in publisher["if"]
+    commands = "\n".join(step.get("run", "") for step in publisher["steps"])
+    assert 'test "$SOURCE_SHA" = "$GITHUB_SHA"' in commands
+    assert jobs["revenue"]["name"] in commands
+    assert (
+        commands.index("audit.py") < commands.index("docker login") < commands.index("docker push")
+    )
