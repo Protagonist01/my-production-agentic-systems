@@ -16,6 +16,10 @@ from pydantic import Field, model_validator
 
 STAGES = (
     "request",
+    "assessment",
+    "model_reserve",
+    "model_accept",
+    "model_receipt_check",
     "queue_wait",
     "startup",
     "document_load",
@@ -95,6 +99,9 @@ class Recorder:
         self.limit, self.clock, self.cpu_clock = limit, clock, cpu_clock
         self.origin = clock()
         self.parent: ContextVar[int | None] = ContextVar("revenue_profile_parent", default=None)
+        self.trace: ContextVar[dict[str, dict[str, int]] | None] = ContextVar(
+            "revenue_trace", default=None
+        )
         self.lock = threading.Lock()
         self.rows: list[Span] = []
         self.next = self.active = self.dropped = 0
@@ -137,6 +144,13 @@ class Recorder:
             self.parent.reset(token)
             with self.lock:
                 self.active -= 1
+                # Fixed vocabulary bounds each HTTP summary independently of snapshot capacity.
+                trace = self.trace.get()
+                if trace is not None:
+                    stats = trace.setdefault(stage, {"calls": 0, "ns": 0, "errors": 0})
+                    stats["calls"] += 1
+                    stats["ns"] += max(0, end - start)
+                    stats["errors"] += int(outcome != "ok" or end < start)
                 if end < start or start < self.origin or ended_cpu < cpu:
                     self.clock_anomalies += 1
                 elif admitted:

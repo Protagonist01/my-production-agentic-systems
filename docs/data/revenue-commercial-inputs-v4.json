@@ -1,0 +1,146 @@
+[
+  {
+    "id": "E1",
+    "schedule": "Company shall pay Consultant $200 per hour",
+    "order": "10 verified billable hours. No other fees, credits or taxes. Invoice USD 1600.00.",
+    "question": "Check this invoice.",
+    "facts": {
+      "basis": "per_unit",
+      "quantity": 10,
+      "event": "absent",
+      "issued": 160000
+    }
+  },
+  {
+    "id": "E2",
+    "schedule": "Company shall pay Consultant $200 per hour",
+    "order": "10 verified billable hours. No other fees, credits or taxes. Invoice USD 2200.00.",
+    "question": "Check this invoice.",
+    "facts": {
+      "basis": "per_unit",
+      "quantity": 10,
+      "event": "absent",
+      "issued": 220000
+    }
+  },
+  {
+    "id": "E3",
+    "schedule": "Company shall pay Consultant $200 per hour",
+    "order": "10 verified billable hours. No other fees, credits or taxes. Invoice USD 2000.00.",
+    "question": "Check this invoice.",
+    "facts": {
+      "basis": "per_unit",
+      "quantity": 10,
+      "event": "absent",
+      "issued": 200000
+    }
+  },
+  {
+    "id": "F1",
+    "schedule": "The Company will compensate Consultant for the Services hereunder at a rate of $230.00 per hour",
+    "order": "10 verified billable hours. No other fees, credits or taxes. Invoice USD 1840.00.",
+    "question": "Check this invoice.",
+    "facts": {
+      "basis": "per_unit",
+      "quantity": 10,
+      "event": "absent",
+      "issued": 184000
+    }
+  },
+  {
+    "id": "F2",
+    "schedule": "The Company will compensate Consultant for the Services hereunder at a rate of $230.00 per hour",
+    "order": "10 verified billable hours. No other fees, credits or taxes. Invoice USD 2530.00.",
+    "question": "Check this invoice.",
+    "facts": {
+      "basis": "per_unit",
+      "quantity": 10,
+      "event": "absent",
+      "issued": 253000
+    }
+  },
+  {
+    "id": "F3",
+    "schedule": "The Company will compensate Consultant for the Services hereunder at a rate of $230.00 per hour",
+    "order": "10 verified billable hours. No other fees, credits or taxes. Invoice USD 2300.00.",
+    "question": "Check this invoice.",
+    "facts": {
+      "basis": "per_unit",
+      "quantity": 10,
+      "event": "absent",
+      "issued": 230000
+    }
+  },
+  {
+    "id": "G1",
+    "schedule": "US$6,500 per month (\u201cInitial Monthly Fee), which shall increase to US$8,000 per month commencing the month following the up-listing",
+    "order": "One full active month. The qualifying up-listing occurred last month. The change is effective for this invoice. No other fees, credits or taxes. Invoice USD 6400.00.",
+    "question": "Check this invoice.",
+    "facts": {
+      "basis": "flat",
+      "quantity": 1,
+      "event": "met",
+      "issued": 640000
+    }
+  },
+  {
+    "id": "G2",
+    "schedule": "US$6,500 per month (\u201cInitial Monthly Fee), which shall increase to US$8,000 per month commencing the month following the up-listing",
+    "order": "One full active month. The qualifying up-listing occurred last month. The change is effective for this invoice. No other fees, credits or taxes. Invoice USD 8800.00.",
+    "question": "Check this invoice.",
+    "facts": {
+      "basis": "flat",
+      "quantity": 1,
+      "event": "met",
+      "issued": 880000
+    }
+  },
+  {
+    "id": "G3",
+    "schedule": "US$6,500 per month (\u201cInitial Monthly Fee), which shall increase to US$8,000 per month commencing the month following the up-listing",
+    "order": "One full active month. The qualifying up-listing occurred last month. The change is effective for this invoice. No other fees, credits or taxes. Invoice USD 8000.00.",
+    "question": "Check this invoice.",
+    "facts": {
+      "basis": "flat",
+      "quantity": 1,
+      "event": "met",
+      "issued": 800000
+    }
+  },
+  {
+    "id": "H1",
+    "schedule": "Consultant will provide agreed upon services for at least 20 hours per month for a monthly retainer of $9,166.67",
+    "order": "One full active month under the amended terms. Exactly 20 verified hours were provided. Monthly retainer only. No other fees, credits or taxes. Invoice USD 7333.34.",
+    "question": "Check this invoice.",
+    "facts": {
+      "basis": "flat",
+      "quantity": 1,
+      "event": "absent",
+      "issued": 733334
+    }
+  },
+  {
+    "id": "H2",
+    "schedule": "Consultant will provide agreed upon services for at least 20 hours per month for a monthly retainer of $9,166.67",
+    "order": "One full active month under the amended terms. Exactly 20 verified hours were provided. Monthly retainer only. No other fees, credits or taxes. Invoice USD 10083.34.",
+    "question": "Check this invoice.",
+    "facts": {
+      "basis": "flat",
+      "quantity": 1,
+      "event": "absent",
+      "issued": 1008334
+    }
+  },
+  {
+    "id": "H3",
+    "schedule": "Consultant will provide agreed upon services for at least 20 hours per month for a monthly retainer of $9,166.67",
+    "order": "One full active month under the amended terms. Exactly 20 verified hours were provided. Monthly retainer only. No other fees, credits or taxes. Invoice USD 9166.67.",
+    "question": "Check this invoice.",
+    "facts": {
+      "basis": "flat",
+      "quantity": 1,
+      "event": "absent",
+      "issued": 916667
+    }
+  }
+]

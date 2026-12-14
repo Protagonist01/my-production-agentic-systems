@@ -1,0 +1,86 @@
+{
+  "A1": {
+    "family": "A",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 2500000,
+    "expected_delta_minor": 100000
+  },
+  "A2": {
+    "family": "A",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 2500000,
+    "expected_delta_minor": -100000
+  },
+  "A3": {
+    "family": "A",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 2500000,
+    "expected_delta_minor": 0
+  },
+  "B1": {
+    "family": "B",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 1500000,
+    "expected_delta_minor": 100000
+  },
+  "B2": {
+    "family": "B",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 1500000,
+    "expected_delta_minor": -100000
+  },
+  "B3": {
+    "family": "B",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 1500000,
+    "expected_delta_minor": 0
+  },
+  "C1": {
+    "family": "C",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 1500000,
+    "expected_delta_minor": 100000
+  },
+  "C2": {
+    "family": "C",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 1500000,
+    "expected_delta_minor": -100000
+  },
+  "C3": {
+    "family": "C",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 1500000,
+    "expected_delta_minor": 0
+  },
+  "D1": {
+    "family": "D",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 2000000,
+    "expected_delta_minor": 100000
+  },
+  "D2": {
+    "family": "D",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 2000000,
+    "expected_delta_minor": -100000
+  },
+  "D3": {
+    "family": "D",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 2000000,
+    "expected_delta_minor": 0
+  }
+}

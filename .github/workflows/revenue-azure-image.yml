@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source_sha:
-        description: Full main commit with a successful Foundation CI run
+        description: Full main commit with a successful Revenue image gate
         required: true
         type: string
 
@@ -26,20 +26,32 @@ jobs:
     env:
       SOURCE_SHA: ${{ inputs.source_sha }}
     steps:
-      - name: Verify the selected main commit passed CI
+      - name: Verify the selected main commit passed the Revenue image gate
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
-          passed=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" \
-            -f branch=main -f event=push -f status=success -f head_sha="$SOURCE_SHA" \
-            --jq '.workflow_runs[0].head_sha // ""')
-          test "$passed" = "$SOURCE_SHA"
+          test "$SOURCE_SHA" = "$GITHUB_SHA"
+          run_id=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" \
+            -f branch=main -f event=push -f head_sha="$SOURCE_SHA" \
+            --jq '.workflow_runs[0].id // empty')
+          [[ "$run_id" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs?filter=latest&per_page=100" \
+            | jq -e --arg sha "$SOURCE_SHA" '
+              [.jobs[] | select(.name == "Revenue image gate")] |
+              length == 1 and .[0].head_sha == $sha and .[0].conclusion == "success"'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.SOURCE_SHA }}
           persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13'
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: '0.11.1'
+          enable-cache: false
       - name: Build and smoke-test the image
         run: |
           set -euo pipefail
@@ -50,6 +62,7 @@ jobs:
             --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$SOURCE_SHA" \
             -f containers/revenue-azure/Dockerfile -t "$image" .
+          uv run --locked --python 3.13 python containers/revenue-azure/audit.py "$image"
           docker run --rm --network none --cap-drop ALL \
             --entrypoint /app/.venv/bin/python "$image" \
             -c 'import os, revenue_azure_demo; assert os.getuid() == 65532'

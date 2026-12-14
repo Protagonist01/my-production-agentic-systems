@@ -1,0 +1,11 @@
+{
+  "files": {
+    "revenue_obligations": "e5b734527969b7ae68c2492877cd3bfe4c3bcf3f85cdacb4a461ca431b0c466a",
+    "revenue_commercial": "be4eed23ab2aade61b0b1f72bff764a52cb63a5765176ef2f4dae235c33921fc",
+    "revenue_terms": "52e21ee502659e999065f3158980cab38f919620b0fc0acc40f0bf7cc9d61a59",
+    "revenue_benchmark": "2cb1b8ba096403434a7cc14f4f097b19ffc2b2418b5ebdea7fc5e3a5ad9df38d",
+    "revenue_challenge_run": "42cd9fa9993623d33a8acbcfc266f0f67e3ab0eb3c378a2c256b6f274120050b",
+    "revenue_demo_model": "0868d93df499a9922726c940b10007a9f8e317faaa82d21c8f7e0b92a0ffa462"
+  },
+  "protocol": "4 new SEC pricing excerpts, one simple active monthly or hourly USD line each. Three fictional cases per family. Base underbilled 20%, rider overbilled 10% (unmet on first three, met on fourth), then omitted price, missing trigger, conflicting replacements twice. Nearest cent. Missing observations count against recall. Report exact signed amount, false amounts and control routing separately. Compare same raw answers with rules and verified hybrid. Do not deploy."
+}

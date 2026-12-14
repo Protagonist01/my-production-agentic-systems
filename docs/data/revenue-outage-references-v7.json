@@ -1,0 +1,118 @@
+{
+  "S1": {
+    "family": "S",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 200000,
+    "expected_delta_minor": 40000
+  },
+  "S2": {
+    "family": "S",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 200000,
+    "expected_delta_minor": 0
+  },
+  "S3": {
+    "family": "S",
+    "expected_action": "request_information",
+    "expected_missing_fields": [
+      "unit_price_minor"
+    ],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "T1": {
+    "family": "T",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 210000,
+    "expected_delta_minor": -21000
+  },
+  "T2": {
+    "family": "T",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 210000,
+    "expected_delta_minor": 0
+  },
+  "T3": {
+    "family": "T",
+    "expected_action": "request_information",
+    "expected_missing_fields": [
+      "conditions"
+    ],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "U1": {
+    "family": "U",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 180000,
+    "expected_delta_minor": 36000
+  },
+  "U2": {
+    "family": "U",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 180000,
+    "expected_delta_minor": 0
+  },
+  "U3": {
+    "family": "U",
+    "expected_action": "review",
+    "expected_missing_fields": [],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "V1": {
+    "family": "V",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 600000,
+    "expected_delta_minor": -60000
+  },
+  "V2": {
+    "family": "V",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 600000,
+    "expected_delta_minor": 0
+  },
+  "W1": {
+    "family": "W",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 1500000,
+    "expected_delta_minor": 300000
+  },
+  "W2": {
+    "family": "W",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 1500000,
+    "expected_delta_minor": 0
+  },
+  "X1": {
+    "family": "X",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 600000,
+    "expected_delta_minor": -60000
+  },
+  "X2": {
+    "family": "X",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 600000,
+    "expected_delta_minor": 0
+  },
+  "Y1": {
+    "family": "Y",
+    "expected_action": "review",
+    "expected_missing_fields": [],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  }
+}

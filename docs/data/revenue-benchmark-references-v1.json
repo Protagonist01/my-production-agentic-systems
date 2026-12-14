@@ -1,0 +1,139 @@
+{
+  "D01": {
+    "family": "denton",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 1617839,
+    "expected_delta_minor": 0
+  },
+  "D02": {
+    "family": "denton",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 1698731,
+    "expected_delta_minor": 80892
+  },
+  "D03": {
+    "family": "denton",
+    "expected_action": "review",
+    "expected_missing_fields": [],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "D04": {
+    "family": "denton",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 218554,
+    "expected_delta_minor": -1092770
+  },
+  "P01": {
+    "family": "pinellas",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 556300,
+    "expected_delta_minor": 6300
+  },
+  "P02": {
+    "family": "pinellas",
+    "expected_action": "request_information",
+    "expected_missing_fields": [
+      "conditions"
+    ],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "P03": {
+    "family": "pinellas",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 112500,
+    "expected_delta_minor": -7500
+  },
+  "A01": {
+    "family": "colorado",
+    "expected_action": "review",
+    "expected_missing_fields": [],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "A02": {
+    "family": "colorado",
+    "expected_action": "review",
+    "expected_missing_fields": [],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "A03": {
+    "family": "colorado",
+    "expected_action": "request_information",
+    "expected_missing_fields": [
+      "quantity"
+    ],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "01": {
+    "family": "47QTCA22D00CS",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 98916,
+    "expected_delta_minor": -1084
+  },
+  "02": {
+    "family": "47QTCA22D00CS",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 98916,
+    "expected_delta_minor": 0
+  },
+  "03": {
+    "family": "47QTCA22D00CS",
+    "expected_action": "request_information",
+    "expected_missing_fields": [
+      "quantity"
+    ],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "04": {
+    "family": "GS-35F-135BA",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 11750,
+    "expected_delta_minor": 0
+  },
+  "05": {
+    "family": "GS-35F-135BA",
+    "expected_action": "analyze",
+    "expected_missing_fields": [],
+    "expected_total_minor": 11750,
+    "expected_delta_minor": 500
+  },
+  "06": {
+    "family": "47QTCA21D00DJ",
+    "expected_action": "review",
+    "expected_missing_fields": [],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "07": {
+    "family": "47QTCA19D009G",
+    "expected_action": "request_information",
+    "expected_missing_fields": [
+      "conditions",
+      "unit_price_minor"
+    ],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  },
+  "08": {
+    "family": "47QTCA19D009G",
+    "expected_action": "request_information",
+    "expected_missing_fields": [
+      "conditions"
+    ],
+    "expected_total_minor": null,
+    "expected_delta_minor": null
+  }
+}

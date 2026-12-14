@@ -3,18 +3,18 @@
 import argparse
 import os
 import re
-from typing import Any
 
 import psycopg
 import uvicorn
 from psycopg.conninfo import conninfo_to_dict
-from revenue_integrity.console_auth import AuthStore, provision, setup_console
+from revenue_integrity.console_auth import provision, setup_console
 from revenue_integrity.operations import OperationStore, enroll, setup
 from starlette.types import ASGIApp
 
 from revenue_demo import DemoService, principal, provisioned_records
 from revenue_demo_model import ModelReceipts, OpenRouterAssessment, setup_model_receipts
 from revenue_demo_web import application
+from revenue_profiled_runtime import ProfiledAuth, connection_factory
 from revenue_profiling import Recorder
 
 SCHEMAS = ["revenue", "revenue_app"]
@@ -80,13 +80,14 @@ def runtime() -> ASGIApp:
     url = os.environ["REVENUE_DEMO_RUNTIME_DSN"]
     database_options(url)
 
-    def connect() -> psycopg.Connection[tuple[Any, ...]]:
-        return psycopg.connect(
-            url,
-            connect_timeout=2,
-            options="-c statement_timeout=5000 -c lock_timeout=1000",
-            application_name="revenue-demo",
-        )
+    recorder = Recorder(limit=10000)
+    connect = connection_factory(
+        recorder,
+        conninfo=url,
+        connect_timeout=2,
+        options="-c statement_timeout=5000 -c lock_timeout=1000",
+        application_name="revenue-demo",
+    )
 
     with connect() as db:
         if (
@@ -116,7 +117,7 @@ def runtime() -> ASGIApp:
         except psycopg.Error:
             return False
 
-    auth = AuthStore(connect)
+    auth = ProfiledAuth(connect, recorder)
     key = os.environ.get("REVENUE_DEMO_OPENROUTER_KEY")
     if os.environ.get("REVENUE_DEMO_MODEL_REQUIRED") == "1" and not key:
         raise ValueError("Revenue model configuration is required")
@@ -125,7 +126,7 @@ def runtime() -> ASGIApp:
         with connect() as db:
             db.execute("SELECT slot FROM revenue_app.model_attempts LIMIT 1")
             db.execute("SELECT slot FROM revenue_app.model_receipts LIMIT 1")
-    service = DemoService(OperationStore(connect), Recorder(limit=10000), model=model)
+    service = DemoService(OperationStore(connect), recorder, model=model)
     for name in ("operator", "reviewer"):
         user = principal(name)
         if auth.principal_for(user.tenant_id, user.username) != user:

@@ -8,19 +8,20 @@ from typing import Annotated, Any, Literal, Self
 from agent_harness.contracts import Contract
 from agent_harness.release_contracts import Sha256, sha256
 from pydantic import Field, model_validator
+from revenue_integrity.assessment_policy import route, verified_subscription, verify_claims
 from revenue_integrity.billing_contracts import BillingInput, Invoice, SubscriptionTerms
 from revenue_integrity.console_contracts import Principal, Submission
-from revenue_integrity.console_service import ConsoleService, Operations, finding
+from revenue_integrity.console_service import ConsoleService, Operations
 from revenue_integrity.extraction import (
     SyntheticDocument,
     parse_synthetic,
-    reconcile_extracted,
     synthetic_document,
 )
 from revenue_integrity.operation_contracts import BusinessReview, Proposal, RevenueRecord
 
 from revenue_assessment import DocumentBinding, RequestScope, preflight
 from revenue_demo_model import Answer, ModelReceipts
+from revenue_profiled_runtime import ProfiledOperations
 from revenue_profiling import Recorder
 
 
@@ -125,7 +126,7 @@ class DemoService(ConsoleService):
         *,
         model: tuple[Callable[[str], Answer], ModelReceipts] | None = None,
     ):
-        super().__init__(store)
+        super().__init__(ProfiledOperations(store, recorder))
         self.recorder = recorder
         self.model = model
         self.catalog = {c.case_id: c for c in cases()}
@@ -183,7 +184,9 @@ class DemoService(ConsoleService):
             return result
 
         extract, receipts = self.model
-        slot = receipts.reserve(principal.actor_id, result["analysis_digest"])
+        slot = self.recorder.call(
+            "model_reserve", receipts.reserve, principal.actor_id, result["analysis_digest"]
+        )
         result["execution_mode"] = "openrouter_nemotron"
         if slot is None:
             return self._model_review(result, "model_allowance_exhausted")
@@ -194,23 +197,13 @@ class DemoService(ConsoleService):
         except ValueError:
             return self._model_review(result, "model_unavailable")
 
-        expected = {
-            citation["field"]: citation
-            for citation in result["citations"]
-            if citation["field"] in ("unit_price_minor", "seats")
-        }
-        verified = []
-        for item in answer.evidence:
-            citation = expected.pop(item.field, None)
-            if citation is None or item.quote != citation["quote"]:
+        with self.recorder.phase("citation_check"):
+            try:
+                verified = verify_claims(result["citations"], answer.evidence)
+            except ValueError:
                 return self._model_review(result, "model_evidence_disagrees")
-            if item.value != json.loads(citation["quote"].split("=", 1)[1]):
-                return self._model_review(result, "model_evidence_disagrees")
-            verified.append(citation)
-        if expected:
-            return self._model_review(result, "model_evidence_disagrees")
 
-        receipts.accept(slot)
+        self.recorder.call("model_accept", receipts.accept, slot)
         result["citations"] = verified
         if result["action"] == "proposable":
             result["reason"] = "model_and_stored_facts_agree"
@@ -246,7 +239,7 @@ class DemoService(ConsoleService):
             period_start=case.billing.period_start,
             period_end=case.billing.period_end,
         )
-        with self.recorder.phase("request", input_bytes=len(payload.document.encode())):
+        with self.recorder.phase("assessment", input_bytes=len(payload.document.encode())):
             blocked = self.recorder.call(
                 "relevance", preflight, request, public, case.binding, principal.grant()
             )
@@ -261,29 +254,17 @@ class DemoService(ConsoleService):
                 try:
                     document = SyntheticDocument(case_id=case.case_id, text=payload.document)
                     parsed = self.recorder.call("extraction", parse_synthetic, document)
-                    self.recorder.call("citation_check", parse_synthetic, document)
                     data = case.billing.model_dump()
                     data["invoice"] = Invoice(amount_minor=record.amount_minor).model_dump()
                     current = BillingInput.model_validate(data)
                     comparison = self.recorder.call(
-                        "reconciliation", reconcile_extracted, current, document, parsed
+                        "reconciliation", verified_subscription, current, document, parsed
                     )
                     citations = [
                         {"field": c.field, "start": c.span.start, "quote": c.span.text}
                         for c in parsed.citations
                     ]
-                    if comparison.disposition == "review":
-                        reason = comparison.reasons[0]
-                        if parsed.terms.unit_price_minor is None or parsed.terms.seats is None:
-                            action = "request_information"
-                    elif comparison.delta_minor == 0:
-                        action, reason = "no_change", "invoice_already_correct"
-                    elif abs(comparison.delta_minor or 0) > 10000:
-                        reason = "adjustment_above_cap"
-                    elif finding(record).should_be_minor != comparison.should_be_minor:
-                        reason = "independent_stored_facts_disagree"
-                    else:
-                        action, reason = "proposable", "constructed_source_and_stored_facts_agree"
+                    action, reason = route(comparison, parsed)
                 except (ValueError, TypeError):
                     action, reason = "review", "invalid_constructed_document"
             result = {
@@ -347,8 +328,11 @@ class DemoService(ConsoleService):
             or record.version != payload.expected_version
         ):
             raise BusinessReview("assessment_changed_or_requires_review")
-        if self.model is not None and not self.model[1].accepted(
-            principal.actor_id, checked["analysis_digest"]
+        if self.model is not None and not self.recorder.call(
+            "model_receipt_check",
+            self.model[1].accepted,
+            principal.actor_id,
+            checked["analysis_digest"],
         ):
             raise BusinessReview("model_assessment_required")
         return super().propose(

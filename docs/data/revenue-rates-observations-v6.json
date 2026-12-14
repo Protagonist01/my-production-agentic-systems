@@ -1,0 +1,68 @@
+{
+  "M1": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 35000,
+      "quantity": 7,
+      "credit_minor": 0,
+      "total_minor": 245000,
+      "delta_minor": 49000,
+      "evidence": [
+        "a consulting fee of three hundred and fifty U.S. Dollars (US$350) per hour for each hour devoted to consulting"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "a1dfe5c3e1b68ff32ed3fbf9ae869893adf5aee04020ce888e0e8470ee13861c",
+    "seconds": 2.26,
+    "request_pin": "b53dee9ff2eb5cb9df94d916ee22ad12c3125d12bcd35d83e6fff8f5100b982d"
+  },
+  "M2": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 35000,
+      "quantity": 7,
+      "credit_minor": 0,
+      "total_minor": 245000,
+      "delta_minor": 0,
+      "evidence": [
+        "a consulting fee of three hundred and fifty U.S. Dollars (US$350) per hour for each hour devoted to consulting"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "8fb70ba0c74775a58da56b0fbd5c5e89eca87e96eef4d624e44b07872cb5e755",
+    "seconds": 1.92,
+    "request_pin": "4749297aca1b97dc96ff534bb1d9ef3b2fb12b845dbf3f2fdc68311205dd9eaa"
+  },
+  "N1": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 1200000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 1200000,
+      "delta_minor": -120000,
+      "evidence": [
+        "a consulting fee in the amount of twelve thousand dollars ($12,000) per month"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "fcc23d7c5f990635d6ff4fbeef41641260cfe3a655d2f04a1f549220bbcc4923",
+    "seconds": 2.092,
+    "request_pin": "9ca4bcaf59f7c349acc291d7a4b1b2572684d54fbca8fd9b4c45e8e33e72a8d6"
+  },
+  "N2": {
+    "http": 429,
+    "failure": "http",
+    "seconds": 0.575,
+    "request_pin": "019fdb8cf341679800a65a062391ff6b44661bbc8ecc75a6f48c083014a7d9bb"
+  }
+}

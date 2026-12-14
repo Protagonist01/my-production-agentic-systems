@@ -194,3 +194,32 @@ jobs:
           RESULT_DEPENDENCIES: ${{ needs.dependencies.result }}
           RESULT_SECRETS: ${{ needs.secrets.result }}
           RESULT_PR: ${{ needs.pr.result }}
+
+
+  revenue:
+    name: Revenue image gate
+    needs: [quality, postgres, secrets, pr]
+    if: >-
+      !cancelled() && needs.quality.result == 'success' &&
+      needs.postgres.result == 'success' && needs.secrets.result == 'success' &&
+      (needs.pr.result == 'success' || (github.event_name == 'push' && needs.pr.result == 'skipped'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13'
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: '0.11.1'
+          enable-cache: false
+      - name: Match the Revenue image to its locked web dependencies and audit them
+        run: |
+          set -euo pipefail
+          docker build --platform linux/amd64 -f containers/revenue-azure/Dockerfile -t revenue:check .
+          uv run --locked --python 3.13 python containers/revenue-azure/audit.py revenue:check

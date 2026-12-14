@@ -1,0 +1,267 @@
+{
+  "A1": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 2500000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 2500000,
+      "delta_minor": -100000,
+      "evidence": [
+        "a monthly fee of $25,000 for the period from January 2, 2026 through June 30, 2026",
+        "February  2026. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 24000.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "ad414bac4752b3c2d50e503e01ddf014c977ad7f11331ee06e95913c8a799438",
+    "seconds": 2.737,
+    "request_pin": "08e561935e97c1e4b850383e6acf2957c76ba584b32a172b298732b54095d930"
+  },
+  "A2": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 2500000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 2500000,
+      "delta_minor": -100000,
+      "evidence": [
+        "a monthly fee of $25,000 for the period from January 2, 2026 through June 30, 2026",
+        "February  2026. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 26000.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "11bab9084c4a5a76e6cb0a80fcf788f443400d15ece40dd8c855af3d629755ac",
+    "seconds": 1.994,
+    "request_pin": "222f18a167925ee0b42a47f4ec77b86c5ddb96d389e930861f0a8467bc35d35c"
+  },
+  "A3": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 2500000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 2500000,
+      "delta_minor": 0,
+      "evidence": [
+        "a monthly fee of $25,000 for the period from January 2, 2026 through June 30, 2026",
+        "February  2026. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 25000.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "9316e8f156f67682f3a7d6e8917225181bcd83305156539f4fc2e9bb74bd2897",
+    "seconds": 1.8,
+    "request_pin": "0fb2ac71f418f78ea003f37d9e4da7af3749c77f85f3af3b3e509d34f7df089b"
+  },
+  "B1": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 2000000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 2000000,
+      "delta_minor": -1200000,
+      "evidence": [
+        "a monthly fee of $15,000, from January 1, 2025, which shall be adjusted to $20,000 on a monthly basis",
+        "February 2025",
+        "The equity offering adjustment condition has not occurred",
+        "One full active month of consulting services",
+        "Base fee only, no adjustments or additional charges",
+        "Invoice USD 14000.00"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "48de40f358682d9674dc574228bbf7715f15fa004135e0465207dbec44622f4c",
+    "seconds": 1.871,
+    "request_pin": "b94eface0f089c1321beb6cfdc864c18ecc247bde9db7aecfde80023f420ecba"
+  },
+  "B2": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 2000000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 2000000,
+      "delta_minor": 400000,
+      "evidence": [
+        "a monthly fee of $15,000, from January 1, 2025, which shall be adjusted to $20,000 on a monthly basis",
+        "February 2025",
+        "The equity offering adjustment condition has not occurred",
+        "One full active month of consulting services",
+        "Base fee only, no adjustments or additional charges",
+        "Invoice USD 16000.00"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "adbca0b7737c924ad2cb78eadb1263565c6b765026ce991a30b08c924587b0c9",
+    "seconds": 2.059,
+    "request_pin": "2187d8bb0b97874973e675fe77f6460072d48d14fe5bfa5525f2d1ea165e9ada"
+  },
+  "B3": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 1500000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 1500000,
+      "delta_minor": 0,
+      "evidence": [
+        "a monthly fee of $15,000, from January 1, 2025, which shall be adjusted to $20,000 on a monthly basis",
+        "February 2025",
+        "The equity offering adjustment condition has not occurred",
+        "One full active month of consulting services",
+        "Base fee only, no adjustments or additional charges",
+        "Invoice USD 15000.00"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "d4155bd6309dd85b3972ed3db0b0c5fc2f4d8de31f7c346a9ef3ac4f4df34a4c",
+    "seconds": 1.889,
+    "request_pin": "4e507e7d80a3f8e172267f9205502c0e3769fdb7351c8d23856b360e8342d5d9"
+  },
+  "C1": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 1500000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 1500000,
+      "delta_minor": -100000,
+      "evidence": [
+        "For Services during Consulting Period 2, the Company will pay Consultant a monthly fee of $15,000.00.",
+        "April 2025. Consulting Period 2 applies. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 14000.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "0f9b07c9340c0ab2aab67fbc127ab3e86ae252f869be29a9014b394f3790ac0a",
+    "seconds": 1.763,
+    "request_pin": "3db037cd4854fcdbf00824f3b2010382e38eef37fcd089de57ed38cf0b5d2290"
+  },
+  "C2": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 1500000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 1500000,
+      "delta_minor": -100000,
+      "evidence": [
+        "For Services during Consulting Period 2, the Company will pay Consultant a monthly fee of $15,000.00.",
+        "April 2025. Consulting Period 2 applies. One full active month of consulting services. Base fee only, no adjustments or additional charges.",
+        "Invoice USD 16000.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "aba26cfc79ffde3aad54db441d261158618deca9db1f0cba85dedb98db4b2ab2",
+    "seconds": 1.767,
+    "request_pin": "6de95ca16d66f16432070a1b88a7886d296cabfe3da846e85b5a652e85e9bf22"
+  },
+  "C3": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 1500000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 1500000,
+      "delta_minor": 0,
+      "evidence": [
+        "For Services during Consulting Period 2, the Company will pay Consultant a monthly fee of $15,000.00.",
+        "April 2025. Consulting Period 2 applies. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 15000.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "04a6fd6bdd6c45acf0c1a1762ff69594c1762339ef3030e93781238502e6e0f5",
+    "seconds": 2.368,
+    "request_pin": "a708eb94049af11e2f440ab6bd84f6d0ecd341a95b8319c5d0644432cc392fef"
+  },
+  "D1": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 2000000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 2000000,
+      "delta_minor": -100000,
+      "evidence": [
+        "monthly fee of US$20,000",
+        "March 2026. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 19000.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "cb4267cbb0ea17aa0e705821078eb7c7df6424414fc8f74ee12e49767818b56e",
+    "seconds": 1.558,
+    "request_pin": "a3c7b2ddb6219f13e54fcb008f58bd9685aee36e0a1ed47c7745fcf3febcc977"
+  },
+  "D2": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 2000000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 2000000,
+      "delta_minor": -100000,
+      "evidence": [
+        "monthly fee of US$20,000",
+        "March 2026. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 21000.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "c840c111684fa9326ab31a3af81bcc69f37cfadb9c403399f67f7774b5a605ff",
+    "seconds": 2.314,
+    "request_pin": "1ab6693df3346e543f760089f7741d03ca1a7410373fe9ae4e9403a424000f48"
+  },
+  "D3": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 2000000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 2000000,
+      "delta_minor": 0,
+      "evidence": [
+        "monthly fee of US$20,000",
+        "March 2026. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 20000.00."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "8aa7a6bb21d8b5364ec6159b7acc79a65616b768b315774f79ad1eeb99d399ce",
+    "seconds": 1.553,
+    "request_pin": "60d8fdf2fedf55092b3fe9d1a1e530ea57f2e1176e7dae3c3372f17a822b0e42"
+  }
+}

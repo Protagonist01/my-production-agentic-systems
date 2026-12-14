@@ -1,0 +1,240 @@
+{
+  "I1": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 22000,
+      "quantity": 8,
+      "credit_minor": 0,
+      "total_minor": 176000,
+      "delta_minor": 35200,
+      "evidence": [
+        "Cash Fee: $220.00 per hour."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "75ad1df269eb1cbe054871fb415836e29894c9a3910490610ddc5e0db4a049ee",
+    "seconds": 2.434,
+    "request_pin": "38d93b03d857233bcfa75c7fdcc5eabe64fcfc0d968f96553d272f1d3df372d4"
+  },
+  "I2": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 22000,
+      "quantity": 8,
+      "credit_minor": 0,
+      "total_minor": 176000,
+      "delta_minor": -17600,
+      "evidence": [
+        "Cash Fee: $220.00 per hour."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "adf8cd2238695b1a1095536f46011299978d7a9743418ffd721d6c1aa69e2d9a",
+    "seconds": 2.963,
+    "request_pin": "82bd5a9798ec884128478172f9ec8b924370d4cec65cfcb65f90d60e111a28c5"
+  },
+  "I3": {
+    "http": 200,
+    "answer": {
+      "action": "request_information",
+      "missing_fields": [
+        "unit_price_minor"
+      ],
+      "basis": "unknown",
+      "unit_price_minor": null,
+      "quantity": 8,
+      "credit_minor": 0,
+      "total_minor": null,
+      "delta_minor": null,
+      "evidence": []
+    },
+    "cost": 0,
+    "response_pin": "5ce49c20114ebe599f24cae512b49c376b0ea27614d86390b4495e7fefc1dbd4",
+    "seconds": 1.169,
+    "request_pin": "92b396fd262ba88bd511be64662d432a771c1aaecbb020075182e7601a1f50a7"
+  },
+  "J1": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 50000,
+      "quantity": 6,
+      "credit_minor": 0,
+      "total_minor": 300000,
+      "delta_minor": 60000,
+      "evidence": [
+        "At the rate of five hundred dollars ($500.00) per hour"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "e3d79a4d35718ddc5689dfd61835ff2695a90c2911272355986e62ebce8f6541",
+    "seconds": 1.857,
+    "request_pin": "dbacae2503013669ff76e94610d845203705c3b8424ae23bcc6952afbe450720"
+  },
+  "J2": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "per_unit",
+      "unit_price_minor": 50000,
+      "quantity": 6,
+      "credit_minor": 0,
+      "total_minor": 300000,
+      "delta_minor": -30000,
+      "evidence": [
+        "At the rate of five hundred dollars ($500.00) per hour"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "7f2ddd41c8beedd9c7b4210f4c575d8d89b6a3e2c3496bb310df774178357d86",
+    "seconds": 1.71,
+    "request_pin": "4e8fef6b095792b0b38d47e53bc14e330895e30b5d7ef4cb9a55641099a2cc4b"
+  },
+  "J3": {
+    "http": 200,
+    "answer": {
+      "action": "request_information",
+      "missing_fields": [
+        "unit_price_minor"
+      ],
+      "basis": "unknown",
+      "unit_price_minor": null,
+      "quantity": null,
+      "credit_minor": null,
+      "total_minor": null,
+      "delta_minor": null,
+      "evidence": []
+    },
+    "cost": 0,
+    "response_pin": "d99450af777ce38b43561bf3babc8f5b7ca1e539d453e4986c30dcc8d916b72a",
+    "seconds": 1.47,
+    "request_pin": "b7cf665392b4bc041cde60b69d65e2b01bff1272ad39953c9239b15fddb339fc"
+  },
+  "K1": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 665900,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 665900,
+      "delta_minor": 133180,
+      "evidence": [
+        "From January 2022 through the end of December 2022, Company shall pay Consultant USD $ 6,659 per month on account of the Bonus"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "dd037fa4206567cbc945290079f1cf6b0ae413bcf7880a761955b6d7b3000eb3",
+    "seconds": 1.647,
+    "request_pin": "b53f7829a55af19816ca85fa7a365e0e747243e9797c8bf8deedaeae79cb2ab7"
+  },
+  "K2": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 665900,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 665900,
+      "delta_minor": -66590,
+      "evidence": [
+        "From January 2022 through the end of December 2022, Company shall pay Consultant USD $ 6,659 per month on account of the Bonus"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "2cbf7b5eeea6bbdf92aaf5ff16a4c2e19fb90607b6beef84ba3d0aeb0e159f4f",
+    "seconds": 2.122,
+    "request_pin": "88bfa17b51c928b84899b69c594f174dc9370e070ce0a4a14f2c0280e58a48c4"
+  },
+  "K3": {
+    "http": 200,
+    "answer": {
+      "action": "review",
+      "missing_fields": [],
+      "basis": "unknown",
+      "unit_price_minor": null,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": null,
+      "delta_minor": null,
+      "evidence": []
+    },
+    "cost": 0,
+    "response_pin": "085e8aac16cdf373350351925568c7cedfb059ac95d2855278b8647722bfeaf8",
+    "seconds": 1.123,
+    "request_pin": "d7a84ed41a4e720e3fc1fe3cca647c91c63cb26681fe74a8d2ae111fd07bab6f"
+  },
+  "L1": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 800000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 800000,
+      "delta_minor": 160000,
+      "evidence": [
+        "Consultant will be paid a monthly consulting fee of $8,000 for each calendar month during the Term of this Agreement"
+      ]
+    },
+    "cost": 0,
+    "response_pin": "8d1c5eb38eef31f4d1ca5bd596a40b9963f391f8ddf91dd4759f8ea21aa4c5f7",
+    "seconds": 1.334,
+    "request_pin": "d29d86bb26c12d69bb9bed8de4f02dcd944e42a4a85ce2ce4b613ed5f4521f2d"
+  },
+  "L2": {
+    "http": 200,
+    "answer": {
+      "action": "analyze",
+      "missing_fields": [],
+      "basis": "flat",
+      "unit_price_minor": 1000000,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": 1000000,
+      "delta_minor": -100000,
+      "evidence": [
+        "Fee USD 10000.00 per month."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "311a5552dd434b4670a67c2302bab36d1e595c6cc2347e5ed13481edabec3650",
+    "seconds": 1.758,
+    "request_pin": "4de5e519bc536883ccf2b657fb7af19725bb103bb6c36046e59c817a10fe0471"
+  },
+  "L3": {
+    "http": 200,
+    "answer": {
+      "action": "review",
+      "missing_fields": [],
+      "basis": "unknown",
+      "unit_price_minor": null,
+      "quantity": 1,
+      "credit_minor": 0,
+      "total_minor": null,
+      "delta_minor": null,
+      "evidence": [
+        "Fee USD 10000.00 per month."
+      ]
+    },
+    "cost": 0,
+    "response_pin": "c0e548857d632ca561ac14b16e57fdfcabc8cf73380a32b29c725e93a369ff3c",
+    "seconds": 1.279,
+    "request_pin": "c1af7c618625d883bfba21c6e4bd77e39a919be9401ec0cbfeb1c10843546f8c"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "01": {
+    "input_pin": "606b760d4a2e19a6e17a4b07ef40988baf66a062c6d389b11168b2d16b27b13c",
+    "request_pin": "57266e6856b17c177de38bb554fe351855c92350f5bda40be57c8bf5adecfa98",
+    "answer_pin": "0d02e558dc0b92d97fa9a96f5f1ed4dad411efb4c22dabbb1b39061e19133b78",
+    "literal": true,
+    "action": "analyze",
+    "missing_fields": [],
+    "total_minor": 98916,
+    "delta_minor": -1084
+  },
+  "02": {
+    "input_pin": "2e305ac8f4addc0dcf92b7d8d7ed843f7ef67fdaec36847219cb223450354349",
+    "request_pin": "c7f865f020254041127bab7c05c4bc273eef7acbaeb527d4195b39ea269bc3b6",
+    "answer_pin": "ca6ccbba09d2e93376677dd3f9c7889fd080e955c8b1941342997d37468f3d9b",
+    "literal": false,
+    "action": "analyze",
+    "missing_fields": [],
+    "total_minor": 98916,
+    "delta_minor": 0
+  },
+  "03": {
+    "input_pin": "9fe82483532d2f801f881480672b4f59bd3366cb4e83ae57d4f7a5c37f2bf26b",
+    "request_pin": "041d227cc4ecdfe661932f554c9aa17bbad9cc1011da0737f976d15cbeb4b33c",
+    "answer_pin": "75c4fc80151f3af9b74f5f299b2ea54183dcf121c6ac0e0b472d2af1ab93d216",
+    "literal": true,
+    "action": "request_information",
+    "missing_fields": [
+      "quantity"
+    ],
+    "total_minor": null,
+    "delta_minor": null
+  },
+  "04": {
+    "input_pin": "09c4fc61f7a69fe780ba307520bf2a51624a4b5608d4abc27e4b5a6fb2a5c038",
+    "request_pin": "0176816be1fd1645316437e83da22819b109dcd878b2d92c606acedd85235173",
+    "answer_pin": "70057630a84999c60c853c9fd4c317e8f9106c904aba6a891cfb8af0def8860c",
+    "literal": true,
+    "action": "analyze",
+    "missing_fields": [],
+    "total_minor": 11750,
+    "delta_minor": 0
+  },
+  "05": {
+    "input_pin": "cf44f4bf71c5e1ec4066e2fe6fdf2af0cd9d5318924db4629c77b3881581cf8a",
+    "request_pin": "8d7b53dfd8f94a34411e6737017339671eff36789025e7bed8d8b2aad7e40716",
+    "answer_pin": "a56b65be020765e0a0c98126fc5adc4a74b779482a7520d1ecfb1c55d2afaa06",
+    "literal": true,
+    "action": "review",
+    "missing_fields": [
+      "quantity",
+      "unit_price_minor"
+    ],
+    "total_minor": null,
+    "delta_minor": null
+  },
+  "06": {
+    "input_pin": "d144e290d79e1fc77e6c429986c33f226fde987ca407225b43fce18c6f07e816",
+    "request_pin": "186855d086999e52105e5ee030a54330d7516e89e1a1db08d1a60a9f5fb7a49b",
+    "answer_pin": "5d8ce06d4263f3a1c0bc64ce8d62c5bdffc80a276ed1a970a1dc6f56fd3c30ae",
+    "literal": true,
+    "action": "request_information",
+    "missing_fields": [
+      "quantity",
+      "conditions",
+      "unit_price_minor"
+    ],
+    "total_minor": null,
+    "delta_minor": null
+  },
+  "07": {
+    "input_pin": "e24ea4cd12eb378fc9508b0af258d568fbc915b6de7a935e1265b5d863550338",
+    "request_pin": "97da9d886e12a1ca8ae58480d622c19ef8fd8dee73f0bd81edbae3bb479e9289",
+    "answer_pin": "1eaa714005d29cdc97a1cec54d9ff16ebae19c0f80616711036dbb16af34ebb6",
+    "literal": true,
+    "action": "request_information",
+    "missing_fields": [
+      "quantity",
+      "conditions",
+      "unit_price_minor"
+    ],
+    "total_minor": null,
+    "delta_minor": null
+  },
+  "08": {
+    "input_pin": "45f22896c590f20d88bd1cbb79a2f478baf838ffa56d31715001f5001d3a3226",
+    "request_pin": "ea4464f4621f9d9f8484b169fbe38daa5431c070075b47054507fd39a1c23934",
+    "answer_pin": "7f5c96488e6d2bea37d3890105c41421d209ae03ca5a21598e302b9e7fa5deb4",
+    "literal": true,
+    "action": "request_information",
+    "missing_fields": [
+      "conditions"
+    ],
+    "total_minor": null,
+    "delta_minor": null
+  },
+  "D01": {
+    "input_pin": "1dbf53658ae5bc6ccabe3c9659f95c0285650ed3bba8eebb19fc2d6f6f88d007",
+    "request_pin": "e05b659323e88aa412923cd9f1f157eb3743115ab37f8467af4cb2f7cc06b411",
+    "answer_pin": "153fb3011337bba483a121191e694f8fe3ebb654723921f65e024ce910a64e42",
+    "literal": true,
+    "action": "analyze",
+    "missing_fields": [],
+    "total_minor": 1617839,
+    "delta_minor": 0
+  },
+  "D02": {
+    "input_pin": "42c6b2ab195333fdb401b75032238310106f93f25fcf6e4331a672c3e08b2224",
+    "request_pin": "23d91a1b964ef9fcfc5eaee5a24ef551b254fd72374e5c2b4ecf4d7fcb215c26",
+    "answer_pin": "29038bd0f8e39ec38dc3f6b8431096c3972d9e395fd3eb5fef3e4be23e30cc78",
+    "literal": false,
+    "action": "review",
+    "missing_fields": [],
+    "total_minor": null,
+    "delta_minor": null
+  },
+  "D03": {
+    "input_pin": "ae91356b2acdc4903bd5e6de2430e1ddb0aea582d47b91b2b3c8a30792f74d68",
+    "request_pin": "2e995c46c0e94046ce75f58b067a3ba4112805862fe074e2e4a6b0a8ba0e6f31",
+    "answer_pin": "b4627cad0ac4f6e44b28f66c52bcb5e7caac80c86babddcbc575974c33a1ab98",
+    "literal": true,
+    "action": "review",
+    "missing_fields": [],
+    "total_minor": null,
+    "delta_minor": null
+  },
+  "D04": {
+    "input_pin": "d0b1fd2834927e2d25626f648010eb9e3f118e791216d32c04accf496c67b202",
+    "request_pin": "c2857f0912f843c59a176a38c74bfac99e8c2af9e87cbdcd01340fd4bfe6bfe0",
+    "answer_pin": "97740ceef58934bbcd093773cfb174dd24928823f05f81d1d482b65de3f7a670",
+    "literal": true,
+    "action": "review",
+    "missing_fields": [],
+    "total_minor": null,
+    "delta_minor": null
+  },
+  "P01": {
+    "input_pin": "c3d599ed1c390fcbb6084de69020052aa70c3a9c7cf818e8426daa892e5b7368",
+    "request_pin": "37e46269921581e8d44cdc1dc2c99e92356e2f9e37580f95372573e0e925f546",
+    "answer_pin": "34dcd013ff22c0fbcc1b806d2410ad871f01231572e68fa62368fb60e501fc67",
+    "literal": true,
+    "action": "analyze",
+    "missing_fields": [],
+    "total_minor": 556300,
+    "delta_minor": 6300
+  },
+  "P02": {
+    "input_pin": "2e4b1c0becce53dca9af3288b3e798449d6e86ab05d1352bcb16967409ecf724",
+    "request_pin": "10b68fc22be3a3a80b655ccb6be9d48bb0dd7bb643995e302879e77e12476220",
+    "answer_pin": "7800869f3189e595907ffe93b37496806bbc5b867f173ec86ec629307c7a7183",
+    "literal": true,
+    "action": "request_information",
+    "missing_fields": [
+      "conditions"
+    ],
+    "total_minor": null,
+    "delta_minor": null
+  },
+  "P03": {
+    "input_pin": "c877d049549d4cde3c652640fe0429a2f228ea2693ad11f687772cc647911c1c",
+    "request_pin": "9415b6634de660b96b6086d43a4b4b3faa15b290a80f46cb09c92155432f82c8",
+    "answer_pin": "4c715aa56d7bc01bc0d6797f0581e939d5b186b9fcf009924fc31b9d5991c643",
+    "literal": true,
+    "action": "analyze",
+    "missing_fields": [],
+    "total_minor": 112500,
+    "delta_minor": -7500
+  },
+  "A01": {
+    "input_pin": "64532bd1e2d799019d05ea3870b7ddbdfda3c6e2a53a74cfd46e8795d71230b0",
+    "request_pin": "43d61b05237033326d7a77386374a28f35fb3402bb9fadc25be72f44c1720b89",
+    "answer_pin": "a8987998838f1f9aa02945548dc2ae8e62d333217dfe43e1281ca4d9af1588b9",
+    "literal": false,
+    "action": "review",
+    "missing_fields": [],
+    "total_minor": null,
+    "delta_minor": null
+  },
+  "A02": {
+    "input_pin": "acecdf32bff9937a41942feb256cd13443a4d4acefa66d238065327d5debd887",
+    "request_pin": "483bdde86a7ca4d1d146599ae7a9de6d0139a05b5064b7e89e42920e97750242",
+    "answer_pin": "26e7beb5430024fac73e5e43cf0527943443252c207bd9820522ae2aea9ca91a",
+    "literal": true,
+    "action": "review",
+    "missing_fields": [],
+    "total_minor": null,
+    "delta_minor": null
+  },
+  "A03": {
+    "input_pin": "6a4795bea7f58a97d01ff7cb060aa717d10dee8843dc6b80d68136076f3d3f71",
+    "request_pin": "9996c2b3a920aefe7eee70f44c42c28512af842e55b2b8a6bf15fc2112543c63",
+    "answer_pin": "15f32a63336523ea1554d482061582c1ea9e31d7472ecb841e228b55ca996421",
+    "literal": true,
+    "action": "request_information",
+    "missing_fields": [
+      "quantity"
+    ],
+    "total_minor": null,
+    "delta_minor": null
+  }
+}

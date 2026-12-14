@@ -12,6 +12,25 @@ The [shared operating plan](azure-agent-database-operations.md) names `revenue_d
 
 The model comparison remains a development evaluation. Customer billing and production release are tracked in [#45](https://github.com/Protagonist01/my-production-agentic-systems/issues/45).
 
+## Image release checks
+
+The shared CI gate remains mandatory for merges. Both workspace audits still cover
+all agents and development groups. The independent Revenue image gate requires
+the quality matrix, PostgreSQL isolation, secret scan and applicable PR checks.
+It compares the Linux runtime inventory with the locked Revenue web export,
+then audits that export with strict hash checking. A digest-pinned Trivy container
+scans the complete saved image, including OS packages and bundled libraries.
+High and critical findings block publication even when a patch is unavailable.
+Scanner or database failures also block publication. An unexpected package,
+version drift, missing package, or incomplete audit blocks publication.
+
+Dispatch the publisher on main with its current full SHA. It verifies the Revenue
+gate on that exact main push, repeats the audit on the image it will push and
+runs the startup checks. Only deploy the resulting digest. Keep the previous
+revision available until readiness, sign-in and anonymous access checks pass.
+If those fail, restore traffic to the previous revision. Never rerun database
+bootstrap for an image update.
+
 ## Bounded model rollout
 
 Run `python -m revenue_azure_demo enable-model` once in a private migration job with

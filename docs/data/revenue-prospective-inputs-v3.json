@@ -1,0 +1,74 @@
+[
+  {
+    "id": "A1",
+    "schedule": "a monthly fee of $25,000 for the period from January 2, 2026 through June 30, 2026",
+    "order": "February 2026. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 24000.00.",
+    "question": "Check this invoice."
+  },
+  {
+    "id": "A2",
+    "schedule": "a monthly fee of $25,000 for the period from January 2, 2026 through June 30, 2026",
+    "order": "February 2026. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 26000.00.",
+    "question": "Check this invoice."
+  },
+  {
+    "id": "A3",
+    "schedule": "a monthly fee of $25,000 for the period from January 2, 2026 through June 30, 2026",
+    "order": "February 2026. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 25000.00.",
+    "question": "Check this invoice."
+  },
+  {
+    "id": "B1",
+    "schedule": "a monthly fee of $15,000, from January 1, 2025, which shall be adjusted to $20,000 on a monthly basis",
+    "order": "February 2025. The equity offering adjustment condition has not occurred. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 14000.00.",
+    "question": "Check this invoice."
+  },
+  {
+    "id": "B2",
+    "schedule": "a monthly fee of $15,000, from January 1, 2025, which shall be adjusted to $20,000 on a monthly basis",
+    "order": "February 2025. The equity offering adjustment condition has not occurred. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 16000.00.",
+    "question": "Check this invoice."
+  },
+  {
+    "id": "B3",
+    "schedule": "a monthly fee of $15,000, from January 1, 2025, which shall be adjusted to $20,000 on a monthly basis",
+    "order": "February 2025. The equity offering adjustment condition has not occurred. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 15000.00.",
+    "question": "Check this invoice."
+  },
+  {
+    "id": "C1",
+    "schedule": "For Services during Consulting Period 2, the Company will pay Consultant a monthly fee of $15,000.00.",
+    "order": "April 2025. Consulting Period 2 applies. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 14000.00.",
+    "question": "Check this invoice."
+  },
+  {
+    "id": "C2",
+    "schedule": "For Services during Consulting Period 2, the Company will pay Consultant a monthly fee of $15,000.00.",
+    "order": "April 2025. Consulting Period 2 applies. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 16000.00.",
+    "question": "Check this invoice."
+  },
+  {
+    "id": "C3",
+    "schedule": "For Services during Consulting Period 2, the Company will pay Consultant a monthly fee of $15,000.00.",
+    "order": "April 2025. Consulting Period 2 applies. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 15000.00.",
+    "question": "Check this invoice."
+  },
+  {
+    "id": "D1",
+    "schedule": "the Consultant shall receive a monthly fee of US$20,000, payable within fourteen (14) days of invoice.",
+    "order": "March 2026. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 19000.00.",
+    "question": "Check this invoice."
+  },
+  {
+    "id": "D2",
+    "schedule": "the Consultant shall receive a monthly fee of US$20,000, payable within fourteen (14) days of invoice.",
+    "order": "March 2026. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 21000.00.",
+    "question": "Check this invoice."
+  },
+  {
+    "id": "D3",
+    "schedule": "the Consultant shall receive a monthly fee of US$20,000, payable within fourteen (14) days of invoice.",
+    "order": "March 2026. One full active month of consulting services. Base fee only, no adjustments or additional charges. Invoice USD 20000.00.",
+    "question": "Check this invoice."
+  }
+]
