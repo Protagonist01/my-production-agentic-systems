@@ -97,7 +97,7 @@ async function signOut() {
   say("Signed out. Local drafts and timers were cleared.");
 }
 function clearCase() {
-  state.view++; state.current = null; state.pending = null;
+  state.view++; state.current = null; state.pending = null; state.target = null;
   $("case").hidden = true;
   for (const id of ["narrative", "suggestion-fields", "case-title", "case-meta", "provenance", "legend",
     "clock", "clock-note", "form-problem", "quote-check"]) $(id).replaceChildren();
@@ -202,6 +202,7 @@ function frame() { return new Promise(resolve => (typeof requestAnimationFrame =
 async function show(id, {announce = true} = {}) {
   if (state.current && state.current.case_id !== id) saveDraft();
   const view = ++state.view, epoch = state.epoch, mode = state.mode;
+  state.target = id;  // The reviewer's latest navigation wins over any refresh still in flight.
   const snap = await api(prefix(mode) + "/" + encodeURIComponent(id));
   if (view !== state.view || epoch !== state.epoch) return;
   state.current = snap; render();
@@ -438,7 +439,7 @@ async function work(operation, {automatic = false} = {}) {
   } catch (error) {
     if (error instanceof HttpError && error.status === 409 && epoch === state.epoch) {
       state.pending = null; state.busy = false;
-      await show(id, {announce: false});
+      if (state.target === id) await show(id, {announce: false});
       throw new Error("This case changed elsewhere. It was reloaded and your unsaved decision was kept.");
     }
     throw error;
@@ -449,7 +450,7 @@ async function work(operation, {automatic = false} = {}) {
   if (operation === "start") state.justStarted = key;
   if (operation === "accept") state.drafts.delete(key);
   else if (operation === "correct") { const d = state.drafts.get(key); if (d) { d.confirmRisk = false; d.confirmEvidence = false; } }
-  if (state.current && state.current.case_id === id) await show(id, {announce: false});
+  if (state.target === id) await show(id, {announce: false});
   say({start: "Active work started.", pause: automatic ? "Paused automatically after " +
     Math.round(AUTO_PAUSE_SECONDS / 60) + " minutes without activity." : "Paused.",
   correct: "Correction saved and work paused. Start again before accepting.",
