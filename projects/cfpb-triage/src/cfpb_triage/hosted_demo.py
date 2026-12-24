@@ -123,16 +123,45 @@ def queue_status(connect: ConnectionFactory) -> dict[str, int | None]:
         row = db.execute(
             "SELECT count(*) FILTER (WHERE accepted_at IS NULL), "
             "extract(epoch FROM (now() - min(created_at) FILTER (WHERE accepted_at IS NULL))), "
-            "(SELECT count(*) FROM cfpb_eval.jobs WHERE state IN ('pending', 'leased')) "
+            "(SELECT count(*) FROM cfpb_eval.jobs WHERE state IN ('pending', 'leased')), "
+            "count(*), count(accepted_at), "
+            "count(*) FILTER (WHERE accepted_at IS NULL AND jsonb_typeof(final_result)='object'), "
+            "count(*) FILTER (WHERE final_result='null'::jsonb), "
+            "count(result), count(*) FILTER (WHERE result->>'reason'='operational_failure'), "
+            "(SELECT count(*) FROM cfpb_eval.jobs j JOIN cfpb_eval.cases c "
+            "USING(tenant_id,case_id) "
+            "WHERE c.accepted_at IS NULL AND c.final_result IS NULL AND "
+            "(j.state='pending' OR (j.state='leased' AND j.lease_until<=now()))), "
+            "(SELECT count(*) FROM cfpb_eval.jobs WHERE state='leased' AND lease_until<=now()) "
             "FROM cfpb_eval.cases"
         ).fetchone()
     if row is None:
         raise ValueError("CFPB queue counters unavailable")
-    waiting, age, jobs = cast(tuple[int, float | None, int], row)
+    (
+        waiting,
+        age,
+        jobs,
+        enrolled,
+        accepted,
+        corrected,
+        stranded,
+        published,
+        failed,
+        eligible,
+        expired,
+    ) = cast(tuple[Any, ...], row)
     return {
         "pending_review": waiting,
         "oldest_pending_seconds": max(0, int(age)) if age is not None else None,
         "unfinished_jobs": jobs,
+        "enrolled": enrolled,
+        "accepted": accepted,
+        "corrected_unaccepted": corrected,
+        "json_null_judgments": stranded,
+        "published": published,
+        "published_failures": failed,
+        "claimable_jobs": eligible,
+        "expired_leases": expired,
     }
 
 

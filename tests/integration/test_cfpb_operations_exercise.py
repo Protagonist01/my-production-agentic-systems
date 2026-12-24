@@ -130,16 +130,24 @@ def test_hosted_exercise_bootstrap_and_reviewer_receipt(app, monkeypatch):
         )
 
     monkeypatch.setattr(hosted_nemotron, "complete", complete)
+
+    def duplicate_assessment(claim):
+        first = hosted_nemotron.assess(claim, runtime, "invented")
+        second = hosted_nemotron.assess(claim, runtime, "invented")
+        assert second.attempts[-1].failure == "budget_exhausted"
+        return first
+
     for step in range(3):
         processing = step < 2
         assert step_evaluation(
             store,
-            lambda claim: hosted_nemotron.assess(claim, runtime, "invented"),
+            duplicate_assessment,
             model_binding=NEMOTRON_MODEL,
         ) == {"claimed": processing, "published": processing}
     assert sorted(attempts) == sorted(case.case_id for case in hosted_nemotron.CASES)
     receipt = hosted_nemotron.status(runtime, hosted_demo.REVIEWER)
-    assert receipt["reserved_attempts"] == 2
+    assert receipt["reserved_attempts"] == receipt["published"] == 2
+    assert receipt["reserved_unpublished"] == receipt["published_failures"] == 0
     assert all(case["failure"] is None and not case["accepted"] for case in receipt["cases"])
     assert {case["scope"] for case in receipt["cases"]} == {"in_scope", "out_of_scope"}
     with pytest.raises(psycopg.errors.InsufficientPrivilege), runtime() as connection:

@@ -208,14 +208,20 @@ def assess(claim: dict[str, Any], connect: ConnectionFactory, key: str) -> Scope
 def status(connect: ConnectionFactory, reviewer: Principal) -> dict[str, Any]:
     with connect() as db:
         rows = db.execute(
-            "SELECT c.case_id, a.case_id IS NOT NULL, c.result, c.accepted_at IS NOT NULL "
+            "SELECT c.case_id, a.case_id IS NOT NULL, c.result, c.accepted_at IS NOT NULL, "
+            "c.final_result IS NOT NULL, c.final_result='null'::jsonb "
             "FROM cfpb_eval.cases c LEFT JOIN cfpb_eval.nemotron_attempts a "
             "USING (tenant_id,case_id) WHERE c.tenant_id=%s AND c.case_id=ANY(%s)",
             (reviewer.tenant_id, [case.case_id for case in CASES]),
         ).fetchall()
     cases = []
-    for case_id, reserved, result, accepted in rows:
+    for case_id, reserved, result, accepted, judged, stranded in rows:
         case: dict[str, Any] = {"case_id": case_id, "reserved": reserved, "accepted": accepted}
+        case.update(
+            published=result is not None,
+            corrected=bool(judged and not accepted and not stranded),
+            json_null=bool(stranded),
+        )
         if result is not None:
             decision = ScopeDecision.model_validate_json(json.dumps(result))
             attempt = decision.attempts[-1]
@@ -227,4 +233,12 @@ def status(connect: ConnectionFactory, reviewer: Principal) -> dict[str, Any]:
                 usage=attempt.usage.model_dump(mode="json") if attempt.usage else None,
             )
         cases.append(case)
-    return {"reserved_attempts": sum(case["reserved"] for case in cases), "cases": cases}
+    return {
+        "reserved_attempts": sum(case["reserved"] for case in cases),
+        "enrolled": len(cases),
+        "published": sum(case["published"] for case in cases),
+        "reserved_unpublished": sum(case["reserved"] and not case["published"] for case in cases),
+        "published_failures": sum(case.get("failure") is not None for case in cases),
+        "invalid_responses": sum(case.get("failure") == "invalid_response" for case in cases),
+        "cases": cases,
+    }

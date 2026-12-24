@@ -315,6 +315,31 @@ def create_app(
                 media_type="text/css",
             )
 
+        from cfpb_triage.replay import Replay, summary
+
+        replay = Replay()
+
+        @app.post("/api/v2/replay")
+        def reset_replay(request: Request, payload: dict[str, Any]) -> JSONResponse:
+            user = principal(request, mutation=True)
+            if payload:
+                raise ValueError("empty reset required")
+            return JSONResponse(replay.handle(user, request.cookies[cookie], reset=True))
+
+        @app.get("/api/v2/replay")
+        def replay_cases(request: Request) -> JSONResponse:
+            return JSONResponse(replay.handle(principal(request), request.cookies[cookie]))
+
+        @app.get("/api/v2/replay/{case_id}")
+        def replay_detail(case_id: str, request: Request) -> JSONResponse:
+            return JSONResponse(replay.handle(principal(request), request.cookies[cookie], case_id))
+
+        @app.post("/api/v2/replay/{case_id}/work")
+        def replay_work(case_id: str, request: Request, payload: dict[str, Any]) -> JSONResponse:
+            user = principal(request, mutation=True)
+            command = WorkCommand.model_validate_json(json.dumps(payload))
+            return JSONResponse(replay.handle(user, request.cookies[cookie], case_id, command))
+
         @app.get("/api/v2/evaluation")
         def evaluation_cases(request: Request) -> JSONResponse:
             user = principal(request)
@@ -324,7 +349,7 @@ def create_app(
                     row = evaluation.evaluation_snapshot(user, case_id)
                 except (LookupError, PermissionError):
                     continue
-                rows.append({k: row[k] for k in ("case_id", "version", "arm", "accepted_at")})
+                rows.append(summary(row))
             return JSONResponse({"cases": rows})
 
         @app.get("/api/v2/evaluation/{case_id}")
