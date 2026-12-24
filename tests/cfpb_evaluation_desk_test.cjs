@@ -48,7 +48,8 @@ function fakeServer() {
     ...(replay && c.arm === "assisted" ? {source: "recorded_replay", source_note: "Recorded output, invented case. No new model call."} : {})});
   s.fetch = async (url, options = {}) => {
     s.calls.push(url);
-    if (s.stall && s.stall.url === url) { const gate = s.stall; s.stall = null; await gate.promise; }
+    const gates = [].concat(s.stall || []), gate = gates.find(g => g.url === url && !g.used);
+    if (gate) { gate.used = true; await gate.promise; }
     const body = options.body ? JSON.parse(options.body) : null;
     if (body) s.posts.push({url, body});
     if (url === "/api/session") return json({}, 403);
@@ -159,6 +160,15 @@ const select = (h, id, value) => { h.get(id).value = value; };
   assert.equal(accepts[0].body.final.quotes[0], "moved $900 out of my checking account");
   assert.equal(accepts[0].body.active_seconds, 30);
   assert.equal(h.get("accept").disabled, true); assert.equal(h.get("scope").disabled, true);
+
+  // A slow work response never drags the reviewer back to the case they left.
+  await h.api.show(ID("b")); await settle(); await h.api.work("start"); await settle();
+  const slow = {}; slow.promise = new Promise(r => { slow.resolve = r; }); slow.url = "/api/v2/evaluation/" + ID("b") + "/work";
+  const opening = {}; opening.promise = new Promise(r => { opening.resolve = r; }); opening.url = "/api/v2/evaluation/" + ID("c");
+  h.server.stall = [slow, opening]; const pausing = h.api.work("pause"); await settle();
+  const leaving = h.api.show(ID("c")); await settle(); slow.resolve(); await settle(); opening.resolve();
+  await pausing; await leaving; await settle(); h.server.stall = null;
+  assert.equal(h.api.state.current.case_id, ID("c"), "in-flight refresh replaced the case the reviewer opened");
 
   // Unrelated request: financial fields stay empty and disabled.
   await h.api.show(ID("c")); await settle(); h.api.adopt();
