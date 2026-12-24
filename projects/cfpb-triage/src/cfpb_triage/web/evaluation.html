@@ -1,33 +1,72 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>CFPB triage work study</title><link rel="stylesheet" href="/assets/console.css">
+<title>CFPB triage review desk</title><link rel="stylesheet" href="/assets/console.css">
 <link rel="stylesheet" href="/evaluation.css">
-<body><main class="study"><h1>Triage work study</h1>
-<p>Use your provisioned account. This records accepted triage, not resolution of a complaint.</p>
+<body><main class="study">
+<header class="desk-head"><h1>Triage review desk</h1>
+<p>Use your provisioned account. Accepting a case records your triage decision. It does not resolve the
+complaint. The desk has no account, payment, customer-contact or regulator actions.</p></header>
 <form id="login"><label>Username <input name="username" autocomplete="username" required></label>
 <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
-<button>Sign in</button></form><button id="load">Load my assignments</button>
-<button id="logout">Sign out</button><p id="message" role="status"></p><div id="assignments"></div>
-<section id="case" hidden><h2 id="case-title"></h2><p id="arm"></p><p id="basis"></p><pre id="narrative"></pre>
-<h3>Candidate suggestion</h3><pre id="candidate"></pre>
+<button>Sign in</button></form>
+<p id="message" role="status" aria-live="polite"></p>
+<section id="desk" hidden>
+<nav class="desk-bar" aria-label="Desk">
+<span id="who"></span>
+<span class="mode" role="group" aria-label="Case source">
+<button type="button" id="mode-live" aria-pressed="true">My assignments</button>
+<button type="button" id="mode-replay" aria-pressed="false">Recorded demo</button></span>
+<button type="button" id="load">Refresh queue</button>
+<button type="button" id="reset-replay" hidden>Start or reset recorded demo</button>
+<label class="inline"><input type="checkbox" id="invented-only"> Invented examples only</label>
+<button type="button" id="logout">Sign out</button></nav>
+<p id="mode-note" class="note"></p>
+<div class="layout">
+<section aria-labelledby="queue-title" class="queue"><h2 id="queue-title">Queue</h2>
+<ol id="assignments"></ol><p id="queue-empty" class="note" hidden>No cases match this view.</p></section>
+<section id="case" hidden aria-labelledby="case-title" class="case">
+<h2 id="case-title"></h2><p id="case-meta" class="meta"></p><p id="provenance" class="badge" hidden></p>
+<h3>Complaint narrative</h3><div id="narrative" class="narrative" tabindex="0"></div>
+<p id="legend" class="note"></p>
+<section id="suggestion" hidden aria-labelledby="suggestion-title"><h3 id="suggestion-title">Assisted suggestion</h3>
+<p class="note">The model proposed this, and it can be wrong. Nothing below fills your decision until you choose
+<strong>Use suggestion</strong>.</p>
+<dl id="suggestion-fields"></dl>
+<button type="button" id="adopt">Use suggestion</button></section>
+<p id="blind-note" class="note" hidden>Manual review. The model's suggestion is hidden for this assignment.</p>
+<section class="timer" aria-labelledby="timer-title"><h3 id="timer-title">Active work time</h3>
+<p class="note">Time counts only while this tab is visible and you have used the page in the last
+<span id="idle-limit"></span> seconds. After a longer idle period, the desk pauses your work.</p>
 <label>Work type <select id="work-kind"><option value="review">Initial review</option>
 <option value="correction">Correction</option><option value="oversight">Oversight</option></select></label>
-<button id="start">Start active work</button>
-<label>Active seconds since Start (exclude interruptions)
-<input id="seconds" type="number" min="0" max="14400" value="0" step="1"></label>
-<button id="pause">Pause work</button>
-<form id="judgment"><label>Scope <select id="scope">
+<button type="button" id="start">Start active work</button>
+<button type="button" id="pause">Pause</button>
+<p id="clock" class="clock" aria-live="off"></p><p id="clock-note" class="note" role="status"></p>
+<label>Remove interrupted time from this interval (seconds)
+<input id="adjust" type="number" min="0" step="1" value="0"></label>
+<p class="note">You can only reduce the measured time. Only the reduced total is saved. The reason is not
+recorded.</p></section>
+<form id="judgment" novalidate><h3>Your triage decision</h3>
+<label>Scope <select id="scope" required><option value="">Choose scope</option>
 <option value="in_scope">Financial complaint</option>
 <option value="out_of_scope">Unrelated request</option>
 <option value="insufficient">Need more information</option>
 <option value="unsupported_request">Unsupported account action or advice</option>
-<option value="taxonomy_gap">Financial topic outside the supplied categories</option></select></label>
-<label>Product <select id="product"></select></label><label>Issue <select id="issue"></select></label>
-<label>Priority <select id="priority"><option>uncertain</option><option>routine</option><option>elevated</option></select></label>
-<label>Context <select id="ambiguity"><option value="ambiguous">Needs clarification</option><option value="clear">Clear</option></select></label>
-<label>Short exact supporting quote <textarea id="quote" maxlength="500"></textarea></label>
-<button type="button" id="correct">Record correction and pause</button>
-<button type="submit">Accept final triage and finish</button></form></section>
-<p>Time is your attestation. Pauses exclude interruptions. A correction ends the active interval;
-start again before acceptance. Refresh after a conflict. No account or payment action is available.</p>
+<option value="taxonomy_gap">Financial topic outside the supplied categories</option></select>
+<small id="scope-origin" class="origin"></small></label>
+<label>Product <select id="product"></select><small id="product-origin" class="origin"></small></label>
+<label>Issue <select id="issue"></select><small id="issue-origin" class="origin"></small></label>
+<label>Priority <select id="priority"><option value="">Choose priority</option><option value="routine">Routine</option>
+<option value="elevated">Elevated</option><option value="uncertain">Uncertain</option></select>
+<small id="priority-origin" class="origin"></small></label>
+<label>Context <select id="ambiguity"><option value="">Choose context</option><option value="clear">Clear</option>
+<option value="ambiguous">Needs clarification</option></select><small id="ambiguity-origin" class="origin"></small></label>
+<label>Short exact supporting quote <textarea id="quote" maxlength="500"></textarea>
+<small id="quote-check" class="origin"></small></label>
+<label class="inline"><input type="checkbox" id="confirm-risk"> I reviewed the priority myself</label>
+<label class="inline"><input type="checkbox" id="confirm-evidence"> I checked that the quote supports my decision</label>
+<p id="form-problem" class="problem" role="alert"></p>
+<button type="button" id="correct">Save correction and pause</button>
+<button type="submit" id="accept">Accept final triage and finish</button></form>
+</section></div></section>
 </main><script src="/evaluation.js" data-csrf="__CSRF_COOKIE__" defer></script></body></html>
