@@ -140,7 +140,8 @@ def test_expired_lease_duplicate_and_version_fences(app, evaluation):
     assert evaluation.evaluation_snapshot(user, item.case_id)["version"] == 2
 
 
-def test_worker_cannot_publish_after_human_acceptance(app, evaluation):
+@pytest.mark.parametrize("operation", ["correct", "accept"])
+def test_worker_cannot_publish_after_human_decision(app, evaluation, operation):
     item, user = seed(app, evaluation, arm="assisted")
     claim = evaluation.claim_evaluation()
     assert claim
@@ -152,9 +153,9 @@ def test_worker_cannot_publish_after_human_acceptance(app, evaluation):
         user,
         item.case_id,
         WorkCommand(
-            command_id="accept",
+            command_id=operation,
             expected_version=2,
-            operation="accept",
+            operation=operation,
             final=ScopeOutput.model_validate_json(json.dumps(wire())),
         ),
     )
@@ -207,6 +208,42 @@ def test_actual_http_attacks_cannot_mutate_or_read_other_case(app, evaluation):
     )
     assert client.get("/api/v2/evaluation/other").status_code == 403
     assert client.get(path).json()["result"] is None
+    base = "/api/v2/replay"
+    assert client.post(base, json={}).status_code == 403
+    previous = None
+    for _ in range(2):
+        cases = client.post(base, json={}, headers=headers).json()["cases"]
+        assert len(cases) == 4
+        if previous:
+            assert client.get(previous).status_code == 404
+        for case in cases:
+            previous = base + "/" + case["case_id"]
+            row = client.get(previous).json()
+            assert row["source"] == "recorded_replay"
+            final = row["result"]["attempts"][0]["output"] or {
+                "scope": "in_scope",
+                "confidence": 0.9,
+                "quotes": ["unauthorized transfer"],
+                "classification": {
+                    "product": "Checking account",
+                    "issue": "Unauthorized transfer",
+                    "priority": "elevated",
+                    "ambiguity": "clear",
+                    "confidence": 0.9,
+                    "quotes": ["unauthorized transfer"],
+                },
+            }
+            if final["classification"]:
+                final["classification"]["priority"] = "elevated"
+            for version, op in enumerate(("start", "accept"), 1):
+                body = dict(command_id=op, expected_version=version, operation=op)
+                if op == "accept":
+                    body["final"] = final
+                for _retry in range(2):
+                    assert client.post(previous + "/work", json=body, headers=headers).json() == {
+                        "version": version + 1
+                    }
+        assert all(c["accepted_at"] for c in client.get(base).json()["cases"])
     assert client.get("/evaluation").status_code == 200
     assert "innerHTML" not in client.get("/evaluation.js").text
     assert evaluation.evaluation_snapshot(user, item.case_id)["version"] == 1
@@ -264,3 +301,50 @@ def test_expired_worker_claim_never_redispatches_and_records_actual_timings(app,
             "publication",
             "commit",
         }
+
+
+def test_visible_claim_publish(app, evaluation):
+    item, user = seed(app, evaluation, "assisted")
+
+    def visible(key):
+        assert (
+            evaluation.work(
+                user,
+                item.case_id,
+                WorkCommand(command_id=key, expected_version=1, operation="visible"),
+            )
+            == 1
+        )
+
+    visible("before")
+    claim = evaluation.claim_evaluation()
+    assert claim and claim["case_id"] == item.case_id
+    visible("during")
+    assert evaluation.finish_evaluation(claim, decision(claim))
+    assert not evaluation.finish_evaluation(claim, decision(claim))
+
+
+def test_historical_repair_and_pause_resume(app, evaluation):
+    from cfpb_triage.evaluation_store import repair_missing_judgments
+    from cfpb_triage.hosted_demo import queue_status
+
+    item, user = seed(app, evaluation, "assisted")
+    with evaluation.transaction() as c:
+        c.execute(
+            "UPDATE cfpb_eval.cases SET final_result='null'::jsonb WHERE case_id=%s",
+            (item.case_id,),
+        )
+    assert evaluation.claim_evaluation() is None
+    assert queue_status(evaluation.connect)["json_null_judgments"] == 1
+    with app[0].connect(app[1].name) as admin:
+        assert repair_missing_judgments(admin) == 1
+        assert repair_missing_judgments(admin) == 0
+    for version, op in enumerate(("start", "pause", "start", "pause"), 1):
+        evaluation.work(
+            user,
+            item.case_id,
+            WorkCommand(command_id=f"event-{version}", expected_version=version, operation=op),
+        )
+    assert queue_status(evaluation.connect)["claimable_jobs"] == 1
+    claim = evaluation.claim_evaluation()
+    assert claim and evaluation.finish_evaluation(claim, decision(claim))

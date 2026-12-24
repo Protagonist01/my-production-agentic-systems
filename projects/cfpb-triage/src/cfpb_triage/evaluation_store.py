@@ -4,7 +4,7 @@ import json
 import secrets
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
-from datetime import timedelta
+from datetime import datetime, timedelta
 from importlib.resources import files
 from typing import Annotated, Any, Literal, LiteralString
 
@@ -213,6 +213,7 @@ class EvaluationStore(DeskStore):
                 "case_id": case,
                 "version": row["version"],
                 "arm": row["arm"],
+                "created_at": row["created_at"].isoformat(),
                 "measurement_basis": row["measurement_basis"],
                 "work_kind": row["work_kind"],
                 "complaint": row["complaint"],
@@ -244,48 +245,19 @@ class EvaluationStore(DeskStore):
             if row["version"] != command.expected_version or row["accepted_at"]:
                 raise StateChanged("case changed or accepted")
             now = self.clock()
-            started = row["work_started"]
-            work_kind = row["work_kind"]
-            if command.operation in ("start", "visible"):
-                if command.active_seconds or command.final is not None:
-                    raise ValueError("start/visible cannot carry a work result")
-                if command.operation == "start":
-                    if started:
-                        raise StateChanged("work already active")
-                    started = now
-                    work_kind = command.work_kind
-            else:
-                if (
-                    not started
-                    or not 0 <= command.active_seconds <= (now - started).total_seconds()
-                ):
-                    raise ValueError("active time must fit open server interval")
-                started = None
-                if command.operation in ("correct", "accept"):
-                    if command.final is None:
-                        raise ValueError("explicit final triage required")
-                    complaint = ComplaintInput.model_validate_json(json.dumps(row["complaint"]))
-                    taxonomy = Taxonomy.model_validate_json(json.dumps(row["taxonomy"]))
-                    if command.final.classification:
-                        command.final.classification.locate(complaint, taxonomy)
-                    for quote in command.final.quotes:
-                        if not unique_quote(complaint.narrative, quote):
-                            raise ValueError("final scope evidence mismatch")
-                elif command.final is not None:
-                    raise ValueError("pause cannot finalize")
-            version = int(row["version"]) + (0 if command.operation == "visible" else 1)
-            final = command.final.model_dump(mode="json") if command.final else row["final_result"]
+            version, started, work_kind, final = transition(row, command, now)
             _query(
                 c,
                 "UPDATE cfpb_eval.cases SET version=%s,work_started=%s,work_kind=%s,active_seconds="
-                "active_seconds+%s,final_result=%s,accepted_at=%s WHERE tenant_id=%s "
+                "active_seconds+%s,final_result=COALESCE(%s,final_result),accepted_at=%s "
+                "WHERE tenant_id=%s "
                 "AND case_id=%s",
                 (
                     version,
                     started,
                     work_kind if started else None,
                     command.active_seconds,
-                    Jsonb(final),
+                    Jsonb(final) if command.final is not None else None,
                     now if command.operation == "accept" else None,
                     user.tenant_id,
                     case,
@@ -590,3 +562,48 @@ class EvaluationStore(DeskStore):
             "telemetry_write_overhead": "excluded",
             "source": "post-commit timing receipts only; pre-commit copies not added",
         }
+
+
+def transition(
+    row: dict[str, Any], command: WorkCommand, now: datetime
+) -> tuple[int, datetime | None, str | None, Any]:
+    started = row["work_started"]
+    work_kind = row["work_kind"]
+    if command.operation in ("start", "visible"):
+        if command.active_seconds or command.final is not None:
+            raise ValueError("start/visible cannot carry a work result")
+        if command.operation == "start":
+            if started:
+                raise StateChanged("work already active")
+            started = now
+            work_kind = command.work_kind
+    else:
+        if not started or not 0 <= command.active_seconds <= (now - started).total_seconds():
+            raise ValueError("active time must fit open server interval")
+        started = None
+        if command.operation in ("correct", "accept"):
+            if command.final is None:
+                raise ValueError("explicit final triage required")
+            complaint = ComplaintInput.model_validate_json(json.dumps(row["complaint"]))
+            taxonomy = Taxonomy.model_validate_json(json.dumps(row["taxonomy"]))
+            if command.final.classification:
+                command.final.classification.locate(complaint, taxonomy)
+            for quote in command.final.quotes:
+                if not unique_quote(complaint.narrative, quote):
+                    raise ValueError("final scope evidence mismatch")
+        elif command.final is not None:
+            raise ValueError("pause cannot finalize")
+    version = int(row["version"]) + (0 if command.operation == "visible" else 1)
+    final = command.final.model_dump(mode="json") if command.final else row["final_result"]
+    return version, started, work_kind, final
+
+
+def repair_missing_judgments(admin: Connection[Any]) -> int:
+    """Operator-only repair. Stop writers and inspect affected cases before committing."""
+    return admin.execute("""
+        UPDATE cfpb_eval.cases c SET final_result=NULL
+        WHERE final_result='null'::jsonb AND accepted_at IS NULL
+        AND NOT EXISTS (SELECT 1 FROM cfpb_eval.events e
+            WHERE (e.tenant_id,e.case_id)=(c.tenant_id,c.case_id)
+            AND kind IN ('correct','accept'))
+        """).rowcount
