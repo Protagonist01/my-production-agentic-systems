@@ -27,7 +27,7 @@ function invented() {
       result: {...result, prediction: {...result.prediction, product: "LEAKED"}},
       status: "waiting_for_candidate", review_reason: "risk_or_ambiguity", measurement_basis: "invented"},
     {case_id: ID("c"), arm: "assisted", label: "Recipe request", narrative: recipe, result: unrelated,
-      status: "ready", review_reason: "scope_uncertain", measurement_basis: "human_attested"},
+      status: "ready", measurement_basis: "human_attested"},  // only the agreed `reason` alias
   ];
 }
 
@@ -40,7 +40,10 @@ function fakeServer() {
   const json = (value, status = 200) => ({ok: status < 300, status, json: async () => JSON.parse(JSON.stringify(value))});
   const row = c => ({case_id: c.case_id, version: c.version, arm: c.arm, accepted_at: c.accepted_at,
     label: c.label, status: c.accepted_at ? "accepted" : c.status, review_reason: c.review_reason,
-    created_at: c.created_at, measurement_basis: c.measurement_basis});
+    created_at: c.created_at, measurement_basis: c.measurement_basis,
+    // Agreed optional additions; deliberately also leaked on manual rows to prove the client ignores them.
+    reason: c.result && c.result.reason, scope: c.result && c.result.scope,
+    priority: c.result && c.result.prediction && c.result.prediction.priority});
   const snap = (c, replay) => ({case_id: c.case_id, version: c.version, arm: c.arm, label: c.label,
     measurement_basis: c.measurement_basis, work_kind: c.work_kind, complaint: {case_id: c.case_id, narrative: c.narrative},
     taxonomy: TAXONOMY, result: c.result, final_result: c.final_result, accepted_at: c.accepted_at,
@@ -122,9 +125,10 @@ const select = (h, id, value) => { h.get(id).value = value; };
   await h.api.signIn("reviewer", "invented password"); await settle();
   const rows = h.get("assignments").children.map(li => li.children[0].text());
   assert.match(rows[0], /Transfer dispute/); assert.match(rows[0], /aaaaaaaa · Assisted · Ready · 2 h old/);
-  assert.match(rows[0], /Elevated risk or unclear context/);
+  assert.match(rows[0], /Elevated risk or unclear context · Suggested priority: Elevated/);
+  assert.match(rows[2], /Scope uncertain · Suggested: Unrelated request/);
   assert.match(rows[1], /Manual · Open/, "manual row must not expose candidate status");
-  assert.doesNotMatch(rows[1], /Waiting for suggestion|Elevated risk/);
+  assert.doesNotMatch(rows[1], /Waiting for suggestion|Elevated|Suggested|LEAKED/);
   await h.api.show(ID("b")); await settle();
   assert.equal(h.get("suggestion").hidden, true); assert.equal(h.get("blind-note").hidden, false);
   assert.equal(h.get("suggestion-fields").children.length, 0); assert.equal(h.get("adopt").disabled, true);
