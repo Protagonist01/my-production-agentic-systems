@@ -38,7 +38,17 @@ def summary(row: dict[str, Any]) -> dict[str, Any]:
         "label",
         "source",
     )
-    return {**{k: row[k] for k in keys if k in row}, "status": status, "review_reason": reason}
+    entry = {k: row[k] for k in keys if k in row}
+    entry["status"] = status
+    if row["arm"] == "assisted":
+        entry["review_reason"] = reason
+        if result:
+            entry.update(
+                reason=reason,
+                scope=result.get("scope"),
+                priority=(result.get("prediction") or {}).get("priority"),
+            )
+    return entry
 
 
 def scenario(label: str, narrative: str, output: ScopeOutput | None) -> dict[str, Any]:

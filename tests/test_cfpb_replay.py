@@ -31,4 +31,14 @@ def test_manual_summary_never_distinguishes_failed_from_missing():
     assert summary(row)["status"] == "candidate_failed"
     row["arm"] = "manual"
     assert summary(row) == summary(dict(row, result=None))
-    assert summary(row)["review_reason"] is None
+    assert {"reason", "review_reason", "scope", "priority"}.isdisjoint(summary(row))
+
+
+def test_assisted_queue_projects_only_summary_fields():
+    replay = Replay()
+    transfer, unrelated, _, failure = replay.handle(actor("invented"), "first", reset=True)["cases"]
+    assert transfer["scope"] == "in_scope" and transfer["priority"] == "elevated"
+    assert transfer["reason"] == transfer["review_reason"] == "risk_or_ambiguity"
+    assert unrelated["scope"] == "out_of_scope" and unrelated["priority"] is None
+    assert failure["reason"] == "operational_failure" and failure["scope"] is None
+    assert {"result", "complaint", "prediction", "attempts"}.isdisjoint(transfer)
