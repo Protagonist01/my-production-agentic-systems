@@ -184,8 +184,13 @@ function renderQueue() {
   for (const row of rows) {
     const parts = [shortId(row.case_id), row.arm === "manual" ? "Manual" : "Assisted", rowStatus(row)];
     const old = age(row.created_at); if (old) parts.push(old);
-    // Review reason describes the candidate, so it is never shown for a manual assignment.
-    if (row.arm !== "manual" && row.review_reason) parts.push(text(row.review_reason, REASON));
+    // Candidate-derived summaries (reason, scope, priority) are never read for a manual assignment.
+    if (row.arm === "assisted") {
+      const reason = row.review_reason || row.reason;
+      if (reason) parts.push(text(reason, REASON));
+      if (row.scope && row.scope !== "in_scope") parts.push("Suggested: " + text(row.scope, SCOPE));
+      if (row.priority) parts.push("Suggested priority: " + text(row.priority, PRIORITY));
+    }
     if (row.measurement_basis === "invented") parts.push("Invented");
     const button = el("button", {type: "button", className: "case-row",
       onclick: () => safely(() => show(row.case_id))},
