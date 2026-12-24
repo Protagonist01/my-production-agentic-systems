@@ -9,6 +9,8 @@ RUN UV_PYTHON_DOWNLOADS=never uv sync --locked --no-default-groups --package pro
 
 FROM python@sha256:b47659d21a60135f52f162f9a9234784dcef99bdbaf6cd57c8486bfd0eddb29d
 WORKDIR /app
+# Apply Alpine security fixes before copying the locked runtime.
+RUN apk add --no-cache --upgrade 'busybox>=1.38.0-r12' 'ssl_client>=1.38.0-r12' 'sqlite-libs>=3.54.1-r1'
 # The serving process installs nothing. Exclude pip and its vendored libraries.
 RUN python -m pip uninstall --yes pip && python -c "import ensurepip, pathlib, shutil; shutil.rmtree(pathlib.Path(ensurepip.__file__).parent)"
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
