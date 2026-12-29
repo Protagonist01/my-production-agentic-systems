@@ -27,6 +27,9 @@ MODES = (
     "selective_sample",
 )
 
+# Both switches default off in the original comparison.
+POLICIES = ("v1", "accuracy", "quiet", "both")
+
 
 @dataclass
 class Trial:
@@ -117,25 +120,54 @@ class Trial:
 def stream(
     index: int, shock: str, *, hours: int = HOURS, modes: tuple[str, ...] = MODES
 ) -> dict[str, Counter[str]]:
+    original = simulate(index, shock, hours, modes, 108000, 110000, policies=("v1",))
+    return {mode: original[mode, "v1"] for mode in modes}
+
+
+def simulate(
+    index: int,
+    shock: str,
+    hours: int,
+    modes: tuple[str, ...],
+    audit_seed: int,
+    incident_seed: int,
+    *,
+    policies: tuple[str, ...] = POLICIES,
+    idle_hours: int = 0,
+) -> dict[tuple[str, str], Counter[str]]:
+    """Each policy receives only its own checks. Share the exogenous incidents."""
+    if not policies or policies[0] != "v1" or set(policies) - set(POLICIES):
+        raise ValueError("expected v1 first and known policies")
     flipped = {"healthy": set(), "one_region": {REGIONS[index % 3]}, "all_regions": set(REGIONS)}[
         shock
     ]
-    initial, _ = feed(108000 + index, "stable", dict.fromkeys(REGIONS, True))
+    initial, _ = feed(audit_seed + index, "stable", dict.fromkeys(REGIONS, True))
     reports: dict[str, Observation] = {}
 
     def read(tenant: str, region: str) -> Observation:
         return reports[region]
 
     arms = {
-        mode: Trial(
+        (mode, policy): Trial(
             Monitor(initial.copy()),
-            FeedbackPlanner({k: SourceTrust(v) for k, v in initial.items()}, read),
+            FeedbackPlanner(
+                {
+                    k: SourceTrust(
+                        v,
+                        penalize_errors=policy in ("accuracy", "both"),
+                        protect_quiet=policy in ("quiet", "both"),
+                    )
+                    for k, v in initial.items()
+                },
+                read,
+            ),
         )
         for mode in modes
+        for policy in policies
     }
     for hour in range(hours):
-        seed = 110000 + index * HOURS + hour
-        now = NOW + timedelta(hours=hour)
+        seed = incident_seed + index * HOURS + hour
+        now = NOW + timedelta(hours=hour + (idle_hours if hour >= CHANGE else 0))
         world, truth = incident(seed)
         facts = tuple(
             s.model_copy(
@@ -160,7 +192,8 @@ def stream(
         no_reads = checked_cost(world, plan(facts, budget, now=now))
         wait = checked_cost(world, Plan(do_nothing(facts), (), {}))
         cache = {}
-        for mode, trial in arms.items():
+        reference: dict[str, tuple[Plan, int]] = {}
+        for (mode, policy), trial in arms.items():
             trial.deliver(now, hour)
             # The chronological planner ignores pending checks. Cache only identical
             # effective evidence in this hour, with the same facts and reports.
@@ -172,6 +205,19 @@ def stream(
             decision = trial.candidate.assess(facts, budget, now=now)
             before = checked_cost(world, previous)
             after = checked_cost(world, decision)
+            if len(policies) > 1:
+                if policy == "v1":
+                    reference[mode] = decision, after
+                original, cost = reference[mode]
+                health = trial.candidate.health.values()
+                trial.counts.update(
+                    v1_wins=int(after < cost),
+                    v1_losses=int(after > cost),
+                    v1_changed=int(original.actions != decision.actions),
+                    penalized=sum(h.mistakes > 0 for h in health),
+                    waived=sum(h.idle_decay_waived for h in health),
+                    restart_minor=after if hour == CHANGE else 0,
+                )
             trial.counts.update(
                 previous_minor=before,
                 candidate_minor=after,
@@ -185,7 +231,7 @@ def stream(
             trial.counts["gain_minor"] += max(0, before - after)
             schedule = ("missing" if hour < 12 else "timely") if mode == "blackout" else mode
             trial.schedule(now, seed, schedule, truth, reports, decision, previous)
-    return {mode: t.finish(flipped) for mode, t in arms.items()}
+    return {key: t.finish(flipped) for key, t in arms.items()}
 
 
 def evaluate(shock: str) -> dict[str, object]:

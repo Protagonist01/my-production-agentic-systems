@@ -65,6 +65,7 @@ def uv_command(command: str, executable: str) -> list[str]:
         "supply_feedback_delivery.py",
         "supply_trust.py",
         "supply_trust_study.py",
+        "supply_trust_comparison.py",
         "supply_profiling.py",
         "supply_profiled_runtime.py",
         "supply_scorecard.py",

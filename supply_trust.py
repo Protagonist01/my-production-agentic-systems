@@ -39,6 +39,8 @@ class Health:
     due: int = 0
     checked: int = 0
     evidence: Evidence | None = None
+    mistakes: int = 0
+    idle_decay_waived: bool = False
 
 
 def discount(evidence: Evidence, weight: Fraction) -> Evidence:
@@ -59,8 +61,11 @@ class SourceTrust:
     """One audit generation. The server supplies decision and receipt clocks in order."""
 
     audit: Audit
+    penalize_errors: bool = field(default=False, kw_only=True)
+    protect_quiet: bool = field(default=False, kw_only=True)
     requests: dict[datetime, Check] = field(default_factory=dict, init=False)
     _answers: dict[datetime, Signal] = field(default_factory=dict, init=False)
+    _mistakes: set[datetime] = field(default_factory=set, init=False)
     _clock: datetime | None = field(default=None, init=False)
     _last_receipt: datetime | None = field(default=None, init=False)
     paused: bool = field(default=False, init=False)
@@ -111,6 +116,12 @@ class SourceTrust:
         self._advance(received)
         self._last_receipt = received
         self._answers[key] = actual
+        if self.penalize_errors:
+            if actual != report.signal:
+                self._mistakes.add(key)
+            else:
+                # A late older success cannot vouch for a more recent mistake.
+                self._mistakes = {t for t in self._mistakes if t > key}
         recent = self.audit.recent + tuple(
             self.requests[k].report.signal == self._answers[k] for k in sorted(self._answers)[-4:]
         )
@@ -131,24 +142,31 @@ class SourceTrust:
             return Health("paused" if self.paused else "unavailable")
         if not self.requests:
             return Health("audited", Fraction(1), evidence=base)
-        due = [k for k, c in self.requests.items() if now - c.requested >= HOUR][-8:]
+        matured = [k for k, c in self.requests.items() if now - c.requested >= HOUR]
+        due = matured[-8:]
         checked = sum(k in self._answers for k in due)
-        coverage = Fraction(2 + checked, 2 + len(due))
-        # A late check attests to conditions when the report was read, not today.
-        anchor = self.newest_verified or next(iter(self.requests))
+        # Preserve raw delivery counts. Compute influence as if outstanding
+        # mistakes had never returned, then apply a separate accuracy penalty.
+        support = self._answers.keys() - self._mistakes
+        coverage = Fraction(2 + sum(k in support for k in due), 2 + len(due))
+        anchor = max(support, default=next(iter(self.requests)))
         freshness = min(
             Fraction(1),
             max(Fraction(0), Fraction((anchor + 8 * HOUR - now) // timedelta(seconds=1), 21600)),
         )
-        weight = coverage * freshness
-        if weight == 0:
-            return Health("stale", weight, len(due), checked)
+        waived = self.protect_quiet and freshness < 1 and all(k in support for k in matured)
+        weight = coverage * (1 if waived else freshness) / (2 ** len(self._mistakes))
+        evidence = None
+        if weight > 0:
+            evidence = discount(base, weight) if weight < 1 else base
         return Health(
-            "audited" if weight == 1 else "discounted",
+            "stale" if weight == 0 else "audited" if weight == 1 else "discounted",
             weight,
             len(due),
             checked,
-            discount(base, weight) if weight < 1 else base,
+            evidence,
+            len(self._mistakes),
+            waived,
         )
 
 
