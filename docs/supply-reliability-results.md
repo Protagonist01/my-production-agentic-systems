@@ -99,7 +99,8 @@ reports altogether because errors accumulate before detection. Four of 72
 stable sources paused unnecessarily. The stable-condition interval versus
 static weights spanned zero (−14.79 to +41.46). [Follow-up results](data/supply-feedback-v1.json)
 
-Next measure delayed and incomplete verification before considering activation.
+The [feedback delivery follow-up](supply-feedback-delivery-results.md) measures
+delayed, incomplete and missing verification before considering activation.
 The historical input and post-incident verdicts here are simulated. Neither
 study used live Gemini, external freight data or actual customer operations.
 

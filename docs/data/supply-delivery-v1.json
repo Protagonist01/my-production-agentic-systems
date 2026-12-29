@@ -1,0 +1,439 @@
+{
+  "change_hour": 6,
+  "hours": 24,
+  "protocol": "supply-delivery-v1",
+  "release_allowed": false,
+  "reversal": {
+    "half": {
+      "active_at_reversal": 96,
+      "detected": 92,
+      "false_pauses": 0,
+      "mean_post_extra_interval_sim": [
+        270.62,
+        479.69
+      ],
+      "median_hours_detected_only": 8.0,
+      "post_costlier_streams": 30,
+      "post_extra_minor": 1191000,
+      "pre_extra_minor": 0,
+      "totals": {
+        "accepted_correct": 205,
+        "accepted_wrong": 288,
+        "correct": 388,
+        "in_flight": 1,
+        "no_reads_minor": 211873500,
+        "omitted": 458,
+        "post_minor": 161412000,
+        "post_wrong": 530,
+        "total_minor": 213448500,
+        "wait_minor": 222329000,
+        "wrong": 564
+      },
+      "worst_post_extra_minor": 96500
+    },
+    "half_six_hours": {
+      "active_at_reversal": 96,
+      "detected": 70,
+      "false_pauses": 0,
+      "mean_post_extra_interval_sim": [
+        679.06,
+        944.69
+      ],
+      "median_hours_detected_only": 12.0,
+      "post_costlier_streams": 31,
+      "post_extra_minor": 2586000,
+      "pre_extra_minor": 0,
+      "totals": {
+        "accepted_correct": 204,
+        "accepted_wrong": 258,
+        "after_pause": 103,
+        "correct": 425,
+        "in_flight": 100,
+        "no_reads_minor": 211873500,
+        "omitted": 596,
+        "post_minor": 162807000,
+        "post_wrong": 802,
+        "total_minor": 214843500,
+        "wait_minor": 222329000,
+        "wrong": 836
+      },
+      "worst_post_extra_minor": 192500
+    },
+    "jitter": {
+      "active_at_reversal": 96,
+      "detected": 93,
+      "false_pauses": 0,
+      "mean_post_extra_interval_sim": [
+        339.84,
+        520.78
+      ],
+      "median_hours_detected_only": 8,
+      "post_costlier_streams": 32,
+      "post_extra_minor": 1369000,
+      "pre_extra_minor": 0,
+      "totals": {
+        "accepted_correct": 240,
+        "accepted_wrong": 293,
+        "after_pause": 158,
+        "correct": 385,
+        "in_flight": 17,
+        "no_reads_minor": 211873500,
+        "out_of_order": 257,
+        "post_minor": 161590000,
+        "post_wrong": 546,
+        "total_minor": 213626500,
+        "wait_minor": 222329000,
+        "wrong": 580
+      },
+      "worst_post_extra_minor": 101500
+    },
+    "missing": {
+      "active_at_reversal": 96,
+      "detected": 0,
+      "false_pauses": 0,
+      "mean_post_extra_interval_sim": [
+        1088.91,
+        1420.47
+      ],
+      "median_hours_detected_only": null,
+      "post_costlier_streams": 32,
+      "post_extra_minor": 3988000,
+      "pre_extra_minor": 0,
+      "totals": {
+        "correct": 439,
+        "in_flight": 0,
+        "no_reads_minor": 211873500,
+        "omitted": 1483,
+        "post_minor": 164209000,
+        "post_wrong": 1010,
+        "total_minor": 216245500,
+        "wait_minor": 222329000,
+        "wrong": 1044
+      },
+      "worst_post_extra_minor": 252500
+    },
+    "selective": {
+      "active_at_reversal": 96,
+      "detected": 7,
+      "false_pauses": 0,
+      "mean_post_extra_interval_sim": [
+        1060.62,
+        1399.53
+      ],
+      "median_hours_detected_only": 15,
+      "post_costlier_streams": 32,
+      "post_extra_minor": 3900000,
+      "pre_extra_minor": 0,
+      "totals": {
+        "accepted_correct": 391,
+        "accepted_wrong": 85,
+        "correct": 439,
+        "in_flight": 8,
+        "no_reads_minor": 211873500,
+        "omitted": 989,
+        "post_minor": 164121000,
+        "post_wrong": 1000,
+        "total_minor": 216157500,
+        "wait_minor": 222329000,
+        "wrong": 1034
+      },
+      "worst_post_extra_minor": 252500
+    },
+    "six_hours": {
+      "active_at_reversal": 96,
+      "detected": 96,
+      "false_pauses": 0,
+      "mean_post_extra_interval_sim": [
+        426.56,
+        590.47
+      ],
+      "median_hours_detected_only": 9.0,
+      "post_costlier_streams": 32,
+      "post_extra_minor": 1622000,
+      "pre_extra_minor": 0,
+      "totals": {
+        "accepted_correct": 367,
+        "accepted_wrong": 306,
+        "after_pause": 307,
+        "correct": 396,
+        "in_flight": 30,
+        "no_reads_minor": 211873500,
+        "post_minor": 161843000,
+        "post_wrong": 580,
+        "total_minor": 213879500,
+        "wait_minor": 222329000,
+        "wrong": 614
+      },
+      "worst_post_extra_minor": 108000
+    },
+    "timely": {
+      "active_at_reversal": 96,
+      "detected": 96,
+      "false_pauses": 0,
+      "mean_post_extra_interval_sim": [
+        0.0,
+        0.0
+      ],
+      "median_hours_detected_only": 4.0,
+      "post_costlier_streams": 0,
+      "post_extra_minor": 0,
+      "pre_extra_minor": 0,
+      "totals": {
+        "accepted_correct": 365,
+        "accepted_wrong": 307,
+        "correct": 365,
+        "in_flight": 0,
+        "no_reads_minor": 211873500,
+        "post_minor": 160221000,
+        "post_wrong": 273,
+        "total_minor": 212257500,
+        "wait_minor": 222329000,
+        "wrong": 307
+      },
+      "worst_post_extra_minor": 0
+    },
+    "twelve_hours": {
+      "active_at_reversal": 96,
+      "detected": 76,
+      "false_pauses": 0,
+      "mean_post_extra_interval_sim": [
+        912.03,
+        1192.34
+      ],
+      "median_hours_detected_only": 15.0,
+      "post_costlier_streams": 32,
+      "post_extra_minor": 3339000,
+      "pre_extra_minor": 0,
+      "totals": {
+        "accepted_correct": 359,
+        "accepted_wrong": 272,
+        "after_pause": 107,
+        "correct": 424,
+        "in_flight": 610,
+        "no_reads_minor": 211873500,
+        "post_minor": 163560000,
+        "post_wrong": 890,
+        "total_minor": 215596500,
+        "wait_minor": 222329000,
+        "wrong": 924
+      },
+      "worst_post_extra_minor": 242000
+    }
+  },
+  "stable": {
+    "half": {
+      "active_at_reversal": null,
+      "detected": null,
+      "false_pauses": 0,
+      "mean_post_extra_interval_sim": [
+        -23.44,
+        0.0
+      ],
+      "median_hours_detected_only": null,
+      "post_costlier_streams": 0,
+      "post_extra_minor": -25000,
+      "pre_extra_minor": 0,
+      "totals": {
+        "accepted_correct": 657,
+        "accepted_wrong": 64,
+        "correct": 1344,
+        "in_flight": 23,
+        "no_reads_minor": 211873500,
+        "omitted": 737,
+        "post_minor": 156332000,
+        "post_wrong": 103,
+        "total_minor": 208368500,
+        "wait_minor": 222329000,
+        "wrong": 137
+      },
+      "worst_post_extra_minor": 0
+    },
+    "half_six_hours": {
+      "active_at_reversal": null,
+      "detected": null,
+      "false_pauses": 0,
+      "mean_post_extra_interval_sim": [
+        -23.44,
+        0.0
+      ],
+      "median_hours_detected_only": null,
+      "post_costlier_streams": 0,
+      "post_extra_minor": -25000,
+      "pre_extra_minor": 0,
+      "totals": {
+        "accepted_correct": 522,
+        "accepted_wrong": 50,
+        "correct": 1344,
+        "in_flight": 172,
+        "no_reads_minor": 211873500,
+        "omitted": 737,
+        "post_minor": 156332000,
+        "post_wrong": 103,
+        "total_minor": 208368500,
+        "wait_minor": 222329000,
+        "wrong": 137
+      },
+      "worst_post_extra_minor": 0
+    },
+    "jitter": {
+      "active_at_reversal": null,
+      "detected": null,
+      "false_pauses": 1,
+      "mean_post_extra_interval_sim": [
+        -29.69,
+        0.0
+      ],
+      "median_hours_detected_only": null,
+      "post_costlier_streams": 0,
+      "post_extra_minor": -35000,
+      "pre_extra_minor": 0,
+      "totals": {
+        "accepted_correct": 704,
+        "accepted_wrong": 77,
+        "after_pause": 2,
+        "correct": 1344,
+        "in_flight": 230,
+        "no_reads_minor": 211873500,
+        "out_of_order": 468,
+        "post_minor": 156322000,
+        "post_wrong": 103,
+        "total_minor": 208358500,
+        "wait_minor": 222329000,
+        "wrong": 137
+      },
+      "worst_post_extra_minor": 0
+    },
+    "missing": {
+      "active_at_reversal": null,
+      "detected": null,
+      "false_pauses": 0,
+      "mean_post_extra_interval_sim": [
+        -23.44,
+        0.0
+      ],
+      "median_hours_detected_only": null,
+      "post_costlier_streams": 0,
+      "post_extra_minor": -25000,
+      "pre_extra_minor": 0,
+      "totals": {
+        "correct": 1344,
+        "in_flight": 0,
+        "no_reads_minor": 211873500,
+        "omitted": 1481,
+        "post_minor": 156332000,
+        "post_wrong": 103,
+        "total_minor": 208368500,
+        "wait_minor": 222329000,
+        "wrong": 137
+      },
+      "worst_post_extra_minor": 0
+    },
+    "selective": {
+      "active_at_reversal": null,
+      "detected": null,
+      "false_pauses": 0,
+      "mean_post_extra_interval_sim": [
+        -23.44,
+        0.0
+      ],
+      "median_hours_detected_only": null,
+      "post_costlier_streams": 0,
+      "post_extra_minor": -25000,
+      "pre_extra_minor": 0,
+      "totals": {
+        "accepted_correct": 1174,
+        "accepted_wrong": 9,
+        "correct": 1344,
+        "in_flight": 50,
+        "no_reads_minor": 211873500,
+        "omitted": 248,
+        "post_minor": 156332000,
+        "post_wrong": 103,
+        "total_minor": 208368500,
+        "wait_minor": 222329000,
+        "wrong": 137
+      },
+      "worst_post_extra_minor": 0
+    },
+    "six_hours": {
+      "active_at_reversal": null,
+      "detected": null,
+      "false_pauses": 1,
+      "mean_post_extra_interval_sim": [
+        -23.44,
+        0.0
+      ],
+      "median_hours_detected_only": null,
+      "post_costlier_streams": 0,
+      "post_extra_minor": -25000,
+      "pre_extra_minor": 0,
+      "totals": {
+        "accepted_correct": 1005,
+        "accepted_wrong": 99,
+        "after_pause": 3,
+        "correct": 1344,
+        "in_flight": 374,
+        "no_reads_minor": 211873500,
+        "post_minor": 156332000,
+        "post_wrong": 103,
+        "total_minor": 208368500,
+        "wait_minor": 222329000,
+        "wrong": 137
+      },
+      "worst_post_extra_minor": 0
+    },
+    "timely": {
+      "active_at_reversal": null,
+      "detected": null,
+      "false_pauses": 1,
+      "mean_post_extra_interval_sim": [
+        0.0,
+        0.0
+      ],
+      "median_hours_detected_only": null,
+      "post_costlier_streams": 0,
+      "post_extra_minor": 0,
+      "pre_extra_minor": 0,
+      "totals": {
+        "accepted_correct": 1286,
+        "accepted_wrong": 131,
+        "correct": 1342,
+        "in_flight": 62,
+        "no_reads_minor": 211873500,
+        "post_minor": 156357000,
+        "post_wrong": 103,
+        "total_minor": 208393500,
+        "wait_minor": 222329000,
+        "wrong": 137
+      },
+      "worst_post_extra_minor": 0
+    },
+    "twelve_hours": {
+      "active_at_reversal": null,
+      "detected": null,
+      "false_pauses": 0,
+      "mean_post_extra_interval_sim": [
+        -23.44,
+        0.0
+      ],
+      "median_hours_detected_only": null,
+      "post_costlier_streams": 0,
+      "post_extra_minor": -25000,
+      "pre_extra_minor": 0,
+      "totals": {
+        "accepted_correct": 669,
+        "accepted_wrong": 69,
+        "correct": 1344,
+        "in_flight": 743,
+        "no_reads_minor": 211873500,
+        "post_minor": 156332000,
+        "post_wrong": 103,
+        "total_minor": 208368500,
+        "wait_minor": 222329000,
+        "wrong": 137
+      },
+      "worst_post_extra_minor": 0
+    }
+  },
+  "streams": 32
+}

@@ -32,6 +32,8 @@ MODES = (
 def delay(mode: str, seed: int, region: str, correct: bool) -> timedelta | None:
     """Delivery is an evaluator decision, made only after the agent acts."""
     draw = random.Random(f"supply-delivery-v1:{seed}:{region}").random()
+    if mode in ("random_82", "random_18"):
+        return timedelta(minutes=30) if draw < (0.82 if mode == "random_82" else 0.18) else None
     if mode not in MODES:
         raise ValueError("unknown delivery arm")
     if (
@@ -129,9 +131,11 @@ def checked_cost(world: Scenario, decision: Plan) -> int:
     return result["total_minor"]
 
 
-def stream(index: int, reverse: bool, *, reuse: bool = True) -> dict[str, Monitor]:
+def stream(
+    index: int, reverse: bool, *, reuse: bool = True, modes: tuple[str, ...] = MODES
+) -> dict[str, Monitor]:
     initial, _ = feed(91000 + index, "stable", dict.fromkeys(REGIONS, True))
-    arms = {mode: Monitor(initial.copy()) for mode in MODES}
+    arms = {mode: Monitor(initial.copy()) for mode in modes}
     for hour in range(HOURS):
         seed = 92000 + index * HOURS + hour
         now = NOW + timedelta(hours=hour)
@@ -165,7 +169,10 @@ def stream(index: int, reverse: bool, *, reuse: bool = True) -> dict[str, Monito
         # Reuse only within this incident. Effective evidence includes both
         # conditional weights and source identity. All other inputs are identical.
         cache = {}
-        for mode, arm in arms.items():
+        for name, arm in arms.items():
+            mode = name
+            if name == "coverage_control":
+                mode = "random_18" if reverse and hour >= CHANGE else "random_82"
             arm.deliver(now, hour)
             key = tuple(arm.history[r].usable("simulated", r, now) for r in REGIONS)
             if not reuse or key not in cache:
@@ -230,5 +237,35 @@ def study() -> dict[str, object]:
     )
 
 
+def selection_check() -> dict[str, object]:
+    """Exploratory reversal control with equal expected, not realized, availability."""
+    names = ("selective", "coverage_control")
+    rows = [stream(i, True, modes=names) for i in STREAMS]
+    totals = {}
+    for name in names:
+        counts: Counter[str] = Counter()
+        for row in rows:
+            counts.update(row[name].finish())
+            counts["detected"] += sum(h > CHANGE for h in row[name].pauses.values())
+            counts["pre_pauses"] += sum(h <= CHANGE for h in row[name].pauses.values())
+        totals[name] = dict(counts)
+    gaps = [
+        r["selective"].counts["post_minor"] - r["coverage_control"].counts["post_minor"]
+        for r in rows
+    ]
+    return dict(
+        exploratory=True,
+        release_allowed=False,
+        totals=totals,
+        post_extra_minor=sum(gaps),
+        mean_post_extra_interval_sim=interval(gaps),
+    )
+
+
 if __name__ == "__main__":
-    print(json.dumps(study(), sort_keys=True, indent=2))
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--selection-check", action="store_true")
+    result = selection_check() if parser.parse_args().selection_check else study()
+    print(json.dumps(result, sort_keys=True, indent=2))

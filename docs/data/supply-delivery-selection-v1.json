@@ -1,0 +1,41 @@
+{
+  "exploratory": true,
+  "mean_post_extra_interval_sim": [
+    81.72,
+    246.09
+  ],
+  "post_extra_minor": 509500,
+  "release_allowed": false,
+  "totals": {
+    "coverage_control": {
+      "accepted_correct": 285,
+      "accepted_wrong": 192,
+      "correct": 430,
+      "detected": 37,
+      "in_flight": 10,
+      "no_reads_minor": 211873500,
+      "omitted": 891,
+      "post_minor": 163611500,
+      "post_wrong": 914,
+      "pre_pauses": 0,
+      "total_minor": 215648000,
+      "wait_minor": 222329000,
+      "wrong": 948
+    },
+    "selective": {
+      "accepted_correct": 391,
+      "accepted_wrong": 85,
+      "correct": 439,
+      "detected": 7,
+      "in_flight": 8,
+      "no_reads_minor": 211873500,
+      "omitted": 989,
+      "post_minor": 164121000,
+      "post_wrong": 1000,
+      "pre_pauses": 0,
+      "total_minor": 216157500,
+      "wait_minor": 222329000,
+      "wrong": 1034
+    }
+  }
+}
