@@ -86,6 +86,9 @@ weight until a fresh check returns, then restore normal use. Compare with the
 penalty alone and shipment-only planning under healthy and reversed restarts.
 Track the cost of healthy false alarms and verification workload.
 
+The [restart comparison](supply-restart-results.md) now covers this question
+with fresh histories and separate first-decision and recovery measurements.
+
 ## Reproduce
 
 Run `python supply_trust_comparison.py` in the installed workspace. The

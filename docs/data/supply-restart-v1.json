@@ -1,0 +1,2330 @@
+{
+  "all_regions": {
+    "continuous": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 95,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8697500,
+          "first_probes": 0,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 157036000,
+          "post_changed": 0,
+          "post_chronological_minor": 166245000,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 84,
+          "post_reads": 216,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 197,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 95,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8697500,
+          "first_probes": 0,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 157036000,
+          "post_changed": 0,
+          "post_chronological_minor": 166245000,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 84,
+          "post_reads": 216,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 197,
+          "reopened": 0
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "shipment_only": {
+          "days_better": 0,
+          "days_worse": 31,
+          "interval": [
+            -365.62,
+            -220.78
+          ],
+          "mean_day_sim": -289.69,
+          "total_sim": -9270.0
+        },
+        "total": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        }
+      }
+    },
+    "half_six_hours": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 22,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156493500,
+          "post_changed": 0,
+          "post_chronological_minor": 169589500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 419,
+          "post_reads": 8,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 8,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 23,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156473500,
+          "post_changed": 7,
+          "post_chronological_minor": 169589500,
+          "post_losses": 3,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 447,
+          "post_reads": 7,
+          "post_wait_minor": 170921000,
+          "post_wins": 4,
+          "post_wrong": 7,
+          "reopened": 11
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 3,
+          "days_worse": 3,
+          "interval": [
+            -16.56,
+            32.19
+          ],
+          "mean_day_sim": 6.25,
+          "total_sim": 200.0
+        },
+        "shipment_only": {
+          "days_better": 0,
+          "days_worse": 4,
+          "interval": [
+            -31.72,
+            -2.5
+          ],
+          "mean_day_sim": -15.16,
+          "total_sim": -485.0
+        },
+        "total": {
+          "days_better": 3,
+          "days_worse": 3,
+          "interval": [
+            -16.56,
+            32.19
+          ],
+          "mean_day_sim": 6.25,
+          "total_sim": 200.0
+        }
+      }
+    },
+    "jitter": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 94,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156578000,
+          "post_changed": 0,
+          "post_chronological_minor": 167777000,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 284,
+          "post_reads": 43,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 40,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 94,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156584000,
+          "post_changed": 31,
+          "post_chronological_minor": 167777000,
+          "post_losses": 15,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 284,
+          "post_reads": 41,
+          "post_wait_minor": 170921000,
+          "post_wins": 16,
+          "post_wrong": 39,
+          "reopened": 19
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 6,
+          "days_worse": 10,
+          "interval": [
+            -35.0,
+            35.0
+          ],
+          "mean_day_sim": -1.88,
+          "total_sim": -60.0
+        },
+        "shipment_only": {
+          "days_better": 0,
+          "days_worse": 13,
+          "interval": [
+            -75.0,
+            -26.41
+          ],
+          "mean_day_sim": -49.69,
+          "total_sim": -1590.0
+        },
+        "total": {
+          "days_better": 6,
+          "days_worse": 10,
+          "interval": [
+            -35.0,
+            35.0
+          ],
+          "mean_day_sim": -1.88,
+          "total_sim": -60.0
+        }
+      }
+    },
+    "missing": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 0,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156425000,
+          "post_changed": 0,
+          "post_chronological_minor": 170639500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 448,
+          "post_reads": 0,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 0,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 0,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156425000,
+          "post_changed": 0,
+          "post_chronological_minor": 170639500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 480,
+          "post_reads": 0,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 0,
+          "reopened": 0
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "shipment_only": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "total": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        }
+      }
+    },
+    "selective": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 1,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156884500,
+          "post_changed": 0,
+          "post_chronological_minor": 170606500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 404,
+          "post_reads": 124,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 118,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 0,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156797000,
+          "post_changed": 65,
+          "post_chronological_minor": 170606500,
+          "post_losses": 27,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 443,
+          "post_reads": 94,
+          "post_wait_minor": 170921000,
+          "post_wins": 38,
+          "post_wrong": 90,
+          "reopened": 34
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 11,
+          "days_worse": 10,
+          "interval": [
+            -32.19,
+            93.59
+          ],
+          "mean_day_sim": 27.34,
+          "total_sim": 875.0
+        },
+        "shipment_only": {
+          "days_better": 1,
+          "days_worse": 16,
+          "interval": [
+            -169.69,
+            -66.41
+          ],
+          "mean_day_sim": -116.25,
+          "total_sim": -3720.0
+        },
+        "total": {
+          "days_better": 11,
+          "days_worse": 10,
+          "interval": [
+            -32.19,
+            93.59
+          ],
+          "mean_day_sim": 27.34,
+          "total_sim": 875.0
+        }
+      }
+    },
+    "selective_sample": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 19,
+          "entered": 0,
+          "extra_answers": 82,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 106,
+          "later_minor": 156858500,
+          "post_changed": 0,
+          "post_chronological_minor": 170606500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 390,
+          "post_reads": 109,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 104,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 22,
+          "entered": 96,
+          "extra_answers": 84,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 104,
+          "later_minor": 156790500,
+          "post_changed": 67,
+          "post_chronological_minor": 170606500,
+          "post_losses": 32,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 415,
+          "post_reads": 89,
+          "post_wait_minor": 170921000,
+          "post_wins": 35,
+          "post_wrong": 85,
+          "reopened": 34
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 10,
+          "days_worse": 12,
+          "interval": [
+            -40.62,
+            91.25
+          ],
+          "mean_day_sim": 21.25,
+          "total_sim": 680.0
+        },
+        "shipment_only": {
+          "days_better": 1,
+          "days_worse": 17,
+          "interval": [
+            -165.62,
+            -66.41
+          ],
+          "mean_day_sim": -114.22,
+          "total_sim": -3655.0
+        },
+        "total": {
+          "days_better": 10,
+          "days_worse": 12,
+          "interval": [
+            -40.62,
+            91.25
+          ],
+          "mean_day_sim": 21.25,
+          "total_sim": 680.0
+        }
+      }
+    },
+    "six_hours": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 78,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156510000,
+          "post_changed": 0,
+          "post_chronological_minor": 168007500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 367,
+          "post_reads": 24,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 22,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 84,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156496500,
+          "post_changed": 14,
+          "post_chronological_minor": 168007500,
+          "post_losses": 8,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 367,
+          "post_reads": 16,
+          "post_wait_minor": 170921000,
+          "post_wins": 6,
+          "post_wrong": 15,
+          "reopened": 20
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 5,
+          "days_worse": 7,
+          "interval": [
+            -21.56,
+            31.72
+          ],
+          "mean_day_sim": 4.22,
+          "total_sim": 135.0
+        },
+        "shipment_only": {
+          "days_better": 1,
+          "days_worse": 6,
+          "interval": [
+            -52.03,
+            -0.16
+          ],
+          "mean_day_sim": -22.34,
+          "total_sim": -715.0
+        },
+        "total": {
+          "days_better": 5,
+          "days_worse": 7,
+          "interval": [
+            -21.56,
+            31.72
+          ],
+          "mean_day_sim": 4.22,
+          "total_sim": 135.0
+        }
+      }
+    },
+    "timely": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 96,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156601500,
+          "post_changed": 0,
+          "post_chronological_minor": 166245000,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 247,
+          "post_reads": 49,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 47,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 96,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156538000,
+          "post_changed": 32,
+          "post_chronological_minor": 166245000,
+          "post_losses": 12,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 250,
+          "post_reads": 37,
+          "post_wait_minor": 170921000,
+          "post_wins": 20,
+          "post_wrong": 36,
+          "reopened": 20
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 10,
+          "days_worse": 8,
+          "interval": [
+            -10.16,
+            52.97
+          ],
+          "mean_day_sim": 19.84,
+          "total_sim": 635.0
+        },
+        "shipment_only": {
+          "days_better": 2,
+          "days_worse": 11,
+          "interval": [
+            -62.81,
+            -8.91
+          ],
+          "mean_day_sim": -35.31,
+          "total_sim": -1130.0
+        },
+        "total": {
+          "days_better": 10,
+          "days_worse": 8,
+          "interval": [
+            -10.16,
+            52.97
+          ],
+          "mean_day_sim": 19.84,
+          "total_sim": 635.0
+        }
+      }
+    },
+    "twelve_hours": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 14,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156425000,
+          "post_changed": 0,
+          "post_chronological_minor": 170008000,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 434,
+          "post_reads": 0,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 0,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 20,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156425000,
+          "post_changed": 0,
+          "post_chronological_minor": 170008000,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 460,
+          "post_reads": 0,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 0,
+          "reopened": 0
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "shipment_only": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "total": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        }
+      }
+    }
+  },
+  "healthy": {
+    "continuous": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 0,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8264000,
+          "first_probes": 0,
+          "healthy_pauses": 2,
+          "independent_requests": 0,
+          "later_minor": 154796000,
+          "post_changed": 0,
+          "post_chronological_minor": 162805500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 35,
+          "post_reads": 1040,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 101,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 0,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8264000,
+          "first_probes": 0,
+          "healthy_pauses": 2,
+          "independent_requests": 0,
+          "later_minor": 154796000,
+          "post_changed": 0,
+          "post_chronological_minor": 162805500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 35,
+          "post_reads": 1040,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 101,
+          "reopened": 0
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "shipment_only": {
+          "days_better": 28,
+          "days_worse": 4,
+          "interval": [
+            390.78,
+            698.91
+          ],
+          "mean_day_sim": 545.78,
+          "total_sim": 17465.0
+        },
+        "total": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        }
+      }
+    },
+    "half_six_hours": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 0,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156214000,
+          "post_changed": 0,
+          "post_chronological_minor": 162805500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 370,
+          "post_reads": 118,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 10,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 0,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156277000,
+          "post_changed": 65,
+          "post_chronological_minor": 162805500,
+          "post_losses": 36,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 380,
+          "post_reads": 125,
+          "post_wait_minor": 170921000,
+          "post_wins": 27,
+          "post_wrong": 14,
+          "reopened": 81
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 12,
+          "days_worse": 15,
+          "interval": [
+            -61.72,
+            23.59
+          ],
+          "mean_day_sim": -19.69,
+          "total_sim": -630.0
+        },
+        "shipment_only": {
+          "days_better": 20,
+          "days_worse": 9,
+          "interval": [
+            7.66,
+            88.28
+          ],
+          "mean_day_sim": 46.25,
+          "total_sim": 1480.0
+        },
+        "total": {
+          "days_better": 12,
+          "days_worse": 15,
+          "interval": [
+            -61.72,
+            23.59
+          ],
+          "mean_day_sim": -19.69,
+          "total_sim": -630.0
+        }
+      }
+    },
+    "jitter": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 0,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 2,
+          "independent_requests": 0,
+          "later_minor": 155290000,
+          "post_changed": 0,
+          "post_chronological_minor": 162817000,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 173,
+          "post_reads": 666,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 68,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 0,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 4,
+          "independent_requests": 0,
+          "later_minor": 155574500,
+          "post_changed": 145,
+          "post_chronological_minor": 162817000,
+          "post_losses": 84,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 183,
+          "post_reads": 682,
+          "post_wait_minor": 170921000,
+          "post_wins": 57,
+          "post_wrong": 80,
+          "reopened": 94
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 12,
+          "days_worse": 18,
+          "interval": [
+            -170.62,
+            -14.84
+          ],
+          "mean_day_sim": -88.91,
+          "total_sim": -2845.0
+        },
+        "shipment_only": {
+          "days_better": 24,
+          "days_worse": 8,
+          "interval": [
+            156.56,
+            381.56
+          ],
+          "mean_day_sim": 265.78,
+          "total_sim": 8505.0
+        },
+        "total": {
+          "days_better": 12,
+          "days_worse": 18,
+          "interval": [
+            -170.62,
+            -14.84
+          ],
+          "mean_day_sim": -88.91,
+          "total_sim": -2845.0
+        }
+      }
+    },
+    "missing": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 0,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156425000,
+          "post_changed": 0,
+          "post_chronological_minor": 162805500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 448,
+          "post_reads": 0,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 0,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 0,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156425000,
+          "post_changed": 0,
+          "post_chronological_minor": 162805500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 480,
+          "post_reads": 0,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 0,
+          "reopened": 0
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "shipment_only": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "total": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        }
+      }
+    },
+    "selective": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 0,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 155072000,
+          "post_changed": 0,
+          "post_chronological_minor": 162805500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 132,
+          "post_reads": 891,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 90,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 0,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 155147500,
+          "post_changed": 152,
+          "post_chronological_minor": 162805500,
+          "post_losses": 73,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 140,
+          "post_reads": 917,
+          "post_wait_minor": 170921000,
+          "post_wins": 73,
+          "post_wrong": 96,
+          "reopened": 94
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 17,
+          "days_worse": 14,
+          "interval": [
+            -98.75,
+            53.75
+          ],
+          "mean_day_sim": -23.59,
+          "total_sim": -755.0
+        },
+        "shipment_only": {
+          "days_better": 26,
+          "days_worse": 6,
+          "interval": [
+            258.12,
+            536.88
+          ],
+          "mean_day_sim": 399.22,
+          "total_sim": 12775.0
+        },
+        "total": {
+          "days_better": 17,
+          "days_worse": 14,
+          "interval": [
+            -98.75,
+            53.75
+          ],
+          "mean_day_sim": -23.59,
+          "total_sim": -755.0
+        }
+      }
+    },
+    "selective_sample": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 0,
+          "entered": 0,
+          "extra_answers": 53,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 258,
+          "later_minor": 155155000,
+          "post_changed": 0,
+          "post_chronological_minor": 162805500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 135,
+          "post_reads": 888,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 98,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 0,
+          "entered": 96,
+          "extra_answers": 58,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 276,
+          "later_minor": 155146000,
+          "post_changed": 141,
+          "post_chronological_minor": 162805500,
+          "post_losses": 62,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 135,
+          "post_reads": 934,
+          "post_wait_minor": 170921000,
+          "post_wins": 73,
+          "post_wrong": 99,
+          "reopened": 95
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 21,
+          "days_worse": 10,
+          "interval": [
+            -78.44,
+            81.88
+          ],
+          "mean_day_sim": 2.81,
+          "total_sim": 90.0
+        },
+        "shipment_only": {
+          "days_better": 27,
+          "days_worse": 5,
+          "interval": [
+            256.56,
+            530.0
+          ],
+          "mean_day_sim": 399.69,
+          "total_sim": 12790.0
+        },
+        "total": {
+          "days_better": 21,
+          "days_worse": 10,
+          "interval": [
+            -78.44,
+            81.88
+          ],
+          "mean_day_sim": 2.81,
+          "total_sim": 90.0
+        }
+      }
+    },
+    "six_hours": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 0,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 1,
+          "independent_requests": 0,
+          "later_minor": 156035500,
+          "post_changed": 0,
+          "post_chronological_minor": 162805500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 287,
+          "post_reads": 242,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 22,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 0,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 1,
+          "independent_requests": 0,
+          "later_minor": 155973000,
+          "post_changed": 103,
+          "post_chronological_minor": 162805500,
+          "post_losses": 49,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 289,
+          "post_reads": 264,
+          "post_wait_minor": 170921000,
+          "post_wins": 54,
+          "post_wrong": 24,
+          "reopened": 95
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 16,
+          "days_worse": 15,
+          "interval": [
+            -31.41,
+            67.34
+          ],
+          "mean_day_sim": 19.53,
+          "total_sim": 625.0
+        },
+        "shipment_only": {
+          "days_better": 25,
+          "days_worse": 7,
+          "interval": [
+            80.94,
+            202.34
+          ],
+          "mean_day_sim": 141.25,
+          "total_sim": 4520.0
+        },
+        "total": {
+          "days_better": 16,
+          "days_worse": 15,
+          "interval": [
+            -31.41,
+            67.34
+          ],
+          "mean_day_sim": 19.53,
+          "total_sim": 625.0
+        }
+      }
+    },
+    "timely": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 0,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 2,
+          "independent_requests": 0,
+          "later_minor": 154882000,
+          "post_changed": 0,
+          "post_chronological_minor": 162805500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 117,
+          "post_reads": 937,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 100,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 0,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 1,
+          "independent_requests": 0,
+          "later_minor": 154846500,
+          "post_changed": 105,
+          "post_chronological_minor": 162805500,
+          "post_losses": 41,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 123,
+          "post_reads": 965,
+          "post_wait_minor": 170921000,
+          "post_wins": 60,
+          "post_wrong": 100,
+          "reopened": 96
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 18,
+          "days_worse": 11,
+          "interval": [
+            -50.78,
+            72.34
+          ],
+          "mean_day_sim": 11.09,
+          "total_sim": 355.0
+        },
+        "shipment_only": {
+          "days_better": 27,
+          "days_worse": 5,
+          "interval": [
+            318.44,
+            667.19
+          ],
+          "mean_day_sim": 493.28,
+          "total_sim": 15785.0
+        },
+        "total": {
+          "days_better": 18,
+          "days_worse": 11,
+          "interval": [
+            -50.78,
+            72.34
+          ],
+          "mean_day_sim": 11.09,
+          "total_sim": 355.0
+        }
+      }
+    },
+    "twelve_hours": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 0,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 1,
+          "independent_requests": 0,
+          "later_minor": 156425000,
+          "post_changed": 0,
+          "post_chronological_minor": 162805500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 447,
+          "post_reads": 0,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 0,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 0,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 1,
+          "independent_requests": 0,
+          "later_minor": 156425000,
+          "post_changed": 0,
+          "post_chronological_minor": 162805500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 479,
+          "post_reads": 0,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 0,
+          "reopened": 0
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "shipment_only": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "total": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        }
+      }
+    }
+  },
+  "one_region": {
+    "continuous": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 31,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8446500,
+          "first_probes": 0,
+          "healthy_pauses": 1,
+          "independent_requests": 0,
+          "later_minor": 155280500,
+          "post_changed": 0,
+          "post_chronological_minor": 163725500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 48,
+          "post_reads": 923,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 145,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 31,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8446500,
+          "first_probes": 0,
+          "healthy_pauses": 1,
+          "independent_requests": 0,
+          "later_minor": 155280500,
+          "post_changed": 0,
+          "post_chronological_minor": 163725500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 48,
+          "post_reads": 923,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 145,
+          "reopened": 0
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "shipment_only": {
+          "days_better": 27,
+          "days_worse": 5,
+          "interval": [
+            190.31,
+            487.03
+          ],
+          "mean_day_sim": 337.34,
+          "total_sim": 10795.0
+        },
+        "total": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        }
+      }
+    },
+    "half_six_hours": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 9,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156330500,
+          "post_changed": 0,
+          "post_chronological_minor": 164897500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 387,
+          "post_reads": 78,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 8,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 9,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156283500,
+          "post_changed": 50,
+          "post_chronological_minor": 164897500,
+          "post_losses": 24,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 404,
+          "post_reads": 78,
+          "post_wait_minor": 170921000,
+          "post_wins": 26,
+          "post_wrong": 8,
+          "reopened": 59
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 14,
+          "days_worse": 11,
+          "interval": [
+            -19.22,
+            51.25
+          ],
+          "mean_day_sim": 14.69,
+          "total_sim": 470.0
+        },
+        "shipment_only": {
+          "days_better": 18,
+          "days_worse": 6,
+          "interval": [
+            9.06,
+            83.44
+          ],
+          "mean_day_sim": 44.22,
+          "total_sim": 1415.0
+        },
+        "total": {
+          "days_better": 14,
+          "days_worse": 11,
+          "interval": [
+            -19.22,
+            51.25
+          ],
+          "mean_day_sim": 14.69,
+          "total_sim": 470.0
+        }
+      }
+    },
+    "jitter": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 26,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 155460000,
+          "post_changed": 0,
+          "post_chronological_minor": 164175500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 212,
+          "post_reads": 514,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 56,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 29,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 155722000,
+          "post_changed": 99,
+          "post_chronological_minor": 164175500,
+          "post_losses": 60,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 223,
+          "post_reads": 521,
+          "post_wait_minor": 170921000,
+          "post_wins": 39,
+          "post_wrong": 68,
+          "reopened": 73
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 11,
+          "days_worse": 18,
+          "interval": [
+            -152.66,
+            -21.88
+          ],
+          "mean_day_sim": -81.88,
+          "total_sim": -2620.0
+        },
+        "shipment_only": {
+          "days_better": 26,
+          "days_worse": 4,
+          "interval": [
+            137.5,
+            310.31
+          ],
+          "mean_day_sim": 219.69,
+          "total_sim": 7030.0
+        },
+        "total": {
+          "days_better": 11,
+          "days_worse": 18,
+          "interval": [
+            -152.66,
+            -21.88
+          ],
+          "mean_day_sim": -81.88,
+          "total_sim": -2620.0
+        }
+      }
+    },
+    "missing": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 0,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156425000,
+          "post_changed": 0,
+          "post_chronological_minor": 165569000,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 448,
+          "post_reads": 0,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 0,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 0,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156425000,
+          "post_changed": 0,
+          "post_chronological_minor": 165569000,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 480,
+          "post_reads": 0,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 0,
+          "reopened": 0
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "shipment_only": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "total": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        }
+      }
+    },
+    "selective": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 0,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 155359000,
+          "post_changed": 0,
+          "post_chronological_minor": 165504000,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 184,
+          "post_reads": 767,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 104,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 0,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 155548000,
+          "post_changed": 96,
+          "post_chronological_minor": 165504000,
+          "post_losses": 49,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 209,
+          "post_reads": 763,
+          "post_wait_minor": 170921000,
+          "post_wins": 41,
+          "post_wrong": 102,
+          "reopened": 73
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 11,
+          "days_worse": 13,
+          "interval": [
+            -136.72,
+            12.03
+          ],
+          "mean_day_sim": -59.06,
+          "total_sim": -1890.0
+        },
+        "shipment_only": {
+          "days_better": 24,
+          "days_worse": 8,
+          "interval": [
+            157.5,
+            391.25
+          ],
+          "mean_day_sim": 274.06,
+          "total_sim": 8770.0
+        },
+        "total": {
+          "days_better": 11,
+          "days_worse": 13,
+          "interval": [
+            -136.72,
+            12.03
+          ],
+          "mean_day_sim": -59.06,
+          "total_sim": -1890.0
+        }
+      }
+    },
+    "selective_sample": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 4,
+          "entered": 0,
+          "extra_answers": 74,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 244,
+          "later_minor": 155349500,
+          "post_changed": 0,
+          "post_chronological_minor": 165504000,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 181,
+          "post_reads": 763,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 102,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 3,
+          "entered": 96,
+          "extra_answers": 75,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 251,
+          "later_minor": 155445500,
+          "post_changed": 85,
+          "post_chronological_minor": 165504000,
+          "post_losses": 43,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 200,
+          "post_reads": 774,
+          "post_wait_minor": 170921000,
+          "post_wins": 40,
+          "post_wrong": 100,
+          "reopened": 72
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 16,
+          "days_worse": 10,
+          "interval": [
+            -107.34,
+            41.25
+          ],
+          "mean_day_sim": -30.0,
+          "total_sim": -960.0
+        },
+        "shipment_only": {
+          "days_better": 25,
+          "days_worse": 7,
+          "interval": [
+            182.34,
+            427.19
+          ],
+          "mean_day_sim": 306.09,
+          "total_sim": 9795.0
+        },
+        "total": {
+          "days_better": 16,
+          "days_worse": 10,
+          "interval": [
+            -107.34,
+            41.25
+          ],
+          "mean_day_sim": -30.0,
+          "total_sim": -960.0
+        }
+      }
+    },
+    "six_hours": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 24,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156184500,
+          "post_changed": 0,
+          "post_chronological_minor": 164351000,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 309,
+          "post_reads": 176,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 24,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 27,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156072500,
+          "post_changed": 83,
+          "post_chronological_minor": 164351000,
+          "post_losses": 39,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 317,
+          "post_reads": 175,
+          "post_wait_minor": 170921000,
+          "post_wins": 44,
+          "post_wrong": 21,
+          "reopened": 71
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 16,
+          "days_worse": 12,
+          "interval": [
+            -10.78,
+            80.62
+          ],
+          "mean_day_sim": 35.0,
+          "total_sim": 1120.0
+        },
+        "shipment_only": {
+          "days_better": 24,
+          "days_worse": 3,
+          "interval": [
+            71.41,
+            152.19
+          ],
+          "mean_day_sim": 110.16,
+          "total_sim": 3525.0
+        },
+        "total": {
+          "days_better": 16,
+          "days_worse": 12,
+          "interval": [
+            -10.78,
+            80.62
+          ],
+          "mean_day_sim": 35.0,
+          "total_sim": 1120.0
+        }
+      }
+    },
+    "timely": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 26,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 1,
+          "independent_requests": 0,
+          "later_minor": 155171000,
+          "post_changed": 0,
+          "post_chronological_minor": 163725500,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 147,
+          "post_reads": 809,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 99,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 26,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 1,
+          "independent_requests": 0,
+          "later_minor": 155152500,
+          "post_changed": 52,
+          "post_chronological_minor": 163725500,
+          "post_losses": 23,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 154,
+          "post_reads": 833,
+          "post_wait_minor": 170921000,
+          "post_wins": 27,
+          "post_wrong": 94,
+          "reopened": 70
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 13,
+          "days_worse": 10,
+          "interval": [
+            -38.44,
+            50.62
+          ],
+          "mean_day_sim": 5.78,
+          "total_sim": 185.0
+        },
+        "shipment_only": {
+          "days_better": 27,
+          "days_worse": 5,
+          "interval": [
+            246.88,
+            562.97
+          ],
+          "mean_day_sim": 397.66,
+          "total_sim": 12725.0
+        },
+        "total": {
+          "days_better": 13,
+          "days_worse": 10,
+          "interval": [
+            -38.44,
+            50.62
+          ],
+          "mean_day_sim": 5.78,
+          "total_sim": 185.0
+        }
+      }
+    },
+    "twelve_hours": {
+      "counts": {
+        "accuracy": {
+          "changed_pauses": 5,
+          "entered": 0,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 32,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156425000,
+          "post_changed": 0,
+          "post_chronological_minor": 165202000,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 443,
+          "post_reads": 0,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 0,
+          "reopened": 0
+        },
+        "restart": {
+          "changed_pauses": 8,
+          "entered": 96,
+          "extra_answers": 0,
+          "first_minor": 8381500,
+          "first_probes": 64,
+          "healthy_pauses": 0,
+          "independent_requests": 0,
+          "later_minor": 156425000,
+          "post_changed": 0,
+          "post_chronological_minor": 165202000,
+          "post_losses": 0,
+          "post_no_reads_minor": 164806500,
+          "post_probes": 472,
+          "post_reads": 0,
+          "post_wait_minor": 170921000,
+          "post_wins": 0,
+          "post_wrong": 0,
+          "reopened": 0
+        }
+      },
+      "improvement": {
+        "first": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "later": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "shipment_only": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        },
+        "total": {
+          "days_better": 0,
+          "days_worse": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "mean_day_sim": 0.0,
+          "total_sim": 0.0
+        }
+      }
+    }
+  }
+}
