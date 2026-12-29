@@ -222,7 +222,16 @@ class FeedbackPlanner:
     checks: tuple[Check, ...] = field(default=(), init=False)
     health: dict[str, Health] = field(default_factory=dict, init=False)
 
-    def assess(self, shipments: tuple[Shipment, ...], budget_minor: int, *, now: datetime) -> Plan:
+    def assess(
+        self,
+        shipments: tuple[Shipment, ...],
+        budget_minor: int,
+        *,
+        now: datetime,
+        max_probes: int = 2,
+    ) -> Plan:
+        if type(max_probes) is not int or max_probes not in (1, 2):
+            raise ValueError("expected one or two verification slots")
         self.checks = ()
         self.health = {}
         if len({s.tenant_id for s in shipments}) > 1:
@@ -247,7 +256,8 @@ class FeedbackPlanner:
 
         decision = plan(shipments, budget_minor, now=now, read=fetch, evidence=evidence)
         # Lock the actions before probing. Prioritize regions with more delay cost at risk.
-        spare = 2 - len(decision.steps)
+        # Limit only verification work. Never constrain reads used to form the plan.
+        spare = min(max_probes, 2 - len(decision.steps))
         if spare and any(h.reason == "restarting" for h in self.health.values()):
             exposure: dict[str, int] = {}
             for fact in shipments:

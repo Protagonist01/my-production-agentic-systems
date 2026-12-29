@@ -2,6 +2,7 @@
 
 import json
 from collections import Counter
+from copy import deepcopy
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 
@@ -30,6 +31,16 @@ MODES = (
 # Both switches default off in the original comparison.
 POLICIES = ("v1", "accuracy", "quiet", "both")
 RESTART_PAIR = ("accuracy", "restart")
+PROBE_ARMS = (*RESTART_PAIR, "one", "opening")
+
+
+@dataclass(frozen=True)
+class ProbeDecision:
+    seed: int
+    cost: int
+    plan: Plan
+    probes: tuple[str, ...]
+    wrong: tuple[str, ...]
 
 
 @dataclass
@@ -137,9 +148,12 @@ def simulate(
     *,
     policies: tuple[str, ...] = POLICIES,
     idle_hours: int = 0,
+    probe_log: dict[tuple[str, str], list[ProbeDecision]] | None = None,
 ) -> dict[tuple[str, str], Counter[str]]:
     """Each policy receives only its own checks. Share the exogenous incidents."""
-    paired_restart = policies == RESTART_PAIR
+    paired_restart = policies in (RESTART_PAIR, PROBE_ARMS)
+    if probe_log is not None and policies != PROBE_ARMS:
+        raise ValueError("probe logging requires matched probe arms")
     if not paired_restart and (
         not policies or policies[0] != "v1" or set(policies) - set(POLICIES)
     ):
@@ -160,17 +174,17 @@ def simulate(
                 {
                     k: SourceTrust(
                         v,
-                        penalize_errors=policy in ("accuracy", "both", "restart"),
+                        penalize_errors=paired_restart or policy in ("accuracy", "both"),
                         protect_quiet=policy in ("quiet", "both"),
-                        cautious_restart=policy == "restart",
+                        cautious_restart=policy in ("restart", "one", "opening"),
                     )
                     for k, v in initial.items()
                 },
                 read,
             ),
         )
-        for mode in modes
-        for policy in policies
+        for mode in (modes[:1] if policies == PROBE_ARMS else modes)
+        for policy in (RESTART_PAIR if policies == PROBE_ARMS else policies)
     }
     for hour in range(hours):
         seed = incident_seed + index * HOURS + hour
@@ -201,6 +215,14 @@ def simulate(
         wait = checked_cost(world, Plan(do_nothing(facts), (), {}))
         cache = {}
         reference: dict[str, tuple[Plan, int]] = {}
+        if policies == PROBE_ARMS and hour == CHANGE:
+            # Every arm had the same timely warmup. Fork the complete state,
+            # including outstanding verdicts, before the first cap difference.
+            arms = {
+                (m, p): deepcopy(arms[modes[0], "accuracy" if p == "accuracy" else "restart"])
+                for m in modes
+                for p in policies
+            }
         for (mode, policy), trial in arms.items():
             trial.deliver(now, hour)
             # The chronological planner ignores pending checks. Cache only identical
@@ -210,7 +232,8 @@ def simulate(
             if key not in cache:
                 cache[key] = ReliablePlanner(history, read).assess(facts, budget, now=now)
             previous = cache[key]
-            decision = trial.candidate.assess(facts, budget, now=now)
+            cap = 1 if policy == "one" or (policy == "opening" and hour > CHANGE) else 2
+            decision = trial.candidate.assess(facts, budget, now=now, max_probes=cap)
             before = checked_cost(world, previous)
             after = checked_cost(world, decision)
             if paired_restart:
@@ -220,7 +243,7 @@ def simulate(
                 if hour < CHANGE or idle_hours == 0:
                     if decision != comparator:
                         raise ValueError("policies diverged before restart")
-                elif hour == CHANGE and policy == "restart":
+                elif hour == CHANGE and policy != "accuracy":
                     if decision != shipment_plan:
                         raise ValueError("first plan used unverified reports")
                 if hour >= CHANGE:
@@ -275,6 +298,16 @@ def simulate(
             if paired_restart and hour < CHANGE:
                 schedule = "timely"
             trial.schedule(now, seed, schedule, truth, reports, decision, previous)
+            if probe_log is not None and hour >= CHANGE:
+                probes = tuple(c.report.region for c in trial.candidate.checks if c.probe)
+                if len(probes) > cap:
+                    raise ValueError("probe limit exceeded")
+                wrong = tuple(
+                    s.region for s in decision.steps if (s.signal == "clear") != truth[s.region]
+                )
+                probe_log.setdefault((mode, policy), []).append(
+                    ProbeDecision(seed, after, decision, probes, wrong)
+                )
     if paired_restart:
         for arm in arms.values():
             arm.counts.update(entered=len(arm.restarting), reopened=len(arm.reopened))
