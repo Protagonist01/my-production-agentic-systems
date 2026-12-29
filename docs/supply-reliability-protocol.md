@@ -48,3 +48,19 @@ introduced. These are proposed study assumptions.
   percentile intervals for mean SIM saved per incident (5,000 resamples,
   seed 530). Keep negative results. No thresholds adjusted after viewing results.
   No deployment decision or claim of external accuracy follows.
+
+## Separate follow-up frozen after viewing v3
+
+The combined policy lost to waiting when reliable sources abruptly reversed.
+Keep v2 hours and compare the v3 trust-only variant with and without pausing
+a feed after three wrong calls among the latest four (including three straight
+misses). Pauses last through the stream. A fresh independent audit is required
+to restore trust. Only queried reports receive independent simulated verification
+30 minutes later. This is an availability assumption, not a live integration.
+
+Compare 24 independent streams of 20 hourly incidents, seeds 78000–78479,
+each with an initial stable audit from a separate seed 77000–77023. In one
+condition keep 90% accurate reporting. In the other invert those same reports
+from incident six onward. Count false pauses and foregone queries. Resample
+whole streams in pairs (same interval method), compare savings against static
+trust, and retain waiting, no-read and v2 controls. No tuning on these streams.

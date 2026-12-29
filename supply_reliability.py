@@ -1,13 +1,13 @@
 """Supply v3. Historical source reliability is server-owned, never model-provided."""
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 from fractions import Fraction
 
 from supply_chain.action_contracts import Action, Option, Shipment
 
-from supply_adaptive import Evidence, Plan, Read, Signal, plan, value
+from supply_adaptive import Evidence, Observation, Plan, Read, Signal, plan, value
 
 
 @dataclass(frozen=True)
@@ -22,10 +22,40 @@ class Audit:
     reported_clear_when_clear: int
     actual_congested: int
     reported_clear_when_congested: int
+    recent: tuple[bool, ...] = ()
+    last_report: datetime | None = None
+    last_check: datetime | None = None
+
+    @property
+    def paused(self) -> bool:
+        return self.recent.count(False) >= 3
+
+    def verified(self, report: Observation, actual: Signal, *, checked_at: datetime) -> "Audit":
+        """Trusted, chronological post-incident evidence. Reopening requires a new audit."""
+        if (
+            self.paused
+            or (self.tenant, self.region, self.source)
+            != (report.tenant, report.region, report.source)
+            or report.signal not in ("clear", "congested")
+            or actual not in ("clear", "congested")
+            or checked_at.utcoffset() is None
+            or report.observed_at.utcoffset() is None
+            or not (self.last_report or self.through) < report.observed_at < checked_at
+            or checked_at <= (self.last_check or self.through)
+        ):
+            raise ValueError("expected a new verified observation for this active source")
+        return replace(
+            self,
+            recent=(*self.recent[-3:], report.signal == actual),
+            last_report=report.observed_at,
+            last_check=checked_at,
+        )
 
     def usable(self, tenant: str, region: str, now: datetime) -> Evidence | None:
         if (
             not self.source
+            or self.paused
+            or (self.last_check is not None and self.last_check >= now)
             or (self.tenant, self.region) != (tenant, region)
             or self.through.utcoffset() is None
             or now.utcoffset() is None
