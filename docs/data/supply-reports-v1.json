@@ -1,0 +1,215 @@
+[
+  {
+    "answer": {
+      "quote": "The truck queue has dispersed and both inbound lanes are moving normally.",
+      "signal": "clear"
+    },
+    "elapsed_ms": 3117,
+    "index": 0,
+    "model": "gemini-3.5-flash-lite",
+    "request_sha256": "e216f5483fc1b5b5bd7fc57940c7c4e7bc93b18f8b511c416029ef8f62b63194",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 107,
+      "model_calls": 1,
+      "output_tokens": 30,
+      "schema_version": 1
+    }
+  },
+  {
+    "answer": {
+      "quote": "Trailers are backing up outside the depot after a crane failure.",
+      "signal": "congested"
+    },
+    "elapsed_ms": 5400,
+    "index": 1,
+    "model": "gemini-3.5-flash-lite",
+    "request_sha256": "afab766bcbb5752f80617f3afed88c59edeab3abfba058cc727d65b810810a20",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 107,
+      "model_calls": 1,
+      "output_tokens": 26,
+      "schema_version": 1
+    }
+  },
+  {
+    "answer": {
+      "quote": "",
+      "signal": "unknown"
+    },
+    "elapsed_ms": 3578,
+    "index": 2,
+    "model": "gemini-3.5-flash-lite",
+    "request_sha256": "ea0a0d89f093e48699f191b622c620ebc3d2372ed9fdc63797d9047fb864ad4d",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 105,
+      "model_calls": 1,
+      "output_tokens": 17,
+      "schema_version": 1
+    }
+  },
+  {
+    "answer": {
+      "quote": "The corridor is now running at normal capacity.",
+      "signal": "clear"
+    },
+    "elapsed_ms": 2449,
+    "index": 3,
+    "model": "gemini-3.5-flash-lite",
+    "request_sha256": "86d44b555dc622b03008ed2a588c62618eae295eec7d96d0edcb40a4ecee1966",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 109,
+      "model_calls": 1,
+      "output_tokens": 20,
+      "schema_version": 1
+    }
+  },
+  {
+    "answer": {
+      "quote": "The westbound interchange remains gridlocked despite the reopening.",
+      "signal": "congested"
+    },
+    "elapsed_ms": 3766,
+    "index": 4,
+    "model": "gemini-3.5-flash-lite",
+    "request_sha256": "72a9e8477e1ca44f9af978e2c2445fea4ebd71f7ca6a8a98df06f436b593dbad",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 104,
+      "model_calls": 1,
+      "output_tokens": 20,
+      "schema_version": 1
+    }
+  },
+  {
+    "elapsed_ms": 2249,
+    "error": "HTTP 503",
+    "index": 5,
+    "model": "gemini-3.5-flash-lite",
+    "request_sha256": "b2b451bbddafa3bb2ffb6cacd485101415118ee2acc15bcb35eb228e35bd3b3e",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": null,
+      "model_calls": 1,
+      "output_tokens": null,
+      "schema_version": 1
+    }
+  },
+  {
+    "answer": {
+      "quote": "Drivers are passing through the checkpoint without delays.",
+      "signal": "clear"
+    },
+    "elapsed_ms": 3502,
+    "index": 6,
+    "model": "gemini-3.5-flash-lite",
+    "request_sha256": "b96292d91ca784e8526deff76ac7c52062073a4ce13166d7d89aaeb194d0a2f0",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 103,
+      "model_calls": 1,
+      "output_tokens": 26,
+      "schema_version": 1
+    }
+  },
+  {
+    "answer": {
+      "quote": "Freight is being held at the pass until crews remove debris.",
+      "signal": "congested"
+    },
+    "elapsed_ms": 4649,
+    "index": 7,
+    "model": "gemini-3.5-flash-lite",
+    "request_sha256": "d494036c23da16394efc8ca1f1e6ecb31b69bbc41967479f8a2978b8c6c634e4",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 106,
+      "model_calls": 1,
+      "output_tokens": 31,
+      "schema_version": 1
+    }
+  },
+  {
+    "answer": {
+      "quote": "",
+      "signal": "unknown"
+    },
+    "elapsed_ms": 4535,
+    "index": 8,
+    "model": "gemini-3.5-flash-lite",
+    "request_sha256": "f2fbc36eb7b2357b9914840a833472f3d687987ecca044d791c2097e39ed52de",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 110,
+      "model_calls": 1,
+      "output_tokens": 17,
+      "schema_version": 1
+    }
+  },
+  {
+    "answer": {
+      "quote": "No bottlenecks remain on the freight corridor.",
+      "signal": "clear"
+    },
+    "elapsed_ms": 2567,
+    "index": 9,
+    "model": "gemini-3.5-flash-lite",
+    "request_sha256": "d6e2ccbba6baf16b464e2c8c9d2deb3b0fdda3ddbe31894e01985b3fb84054e8",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 102,
+      "model_calls": 1,
+      "output_tokens": 25,
+      "schema_version": 1
+    }
+  },
+  {
+    "answer": {
+      "quote": "Turnaround now takes twice as long as usual at the terminal.",
+      "signal": "congested"
+    },
+    "elapsed_ms": 2296,
+    "index": 10,
+    "model": "gemini-3.5-flash-lite",
+    "request_sha256": "2c38522ad8d02020045bcd3c98d7c490ca371c3cd72d8917c59498a8dcbbc318",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 107,
+      "model_calls": 1,
+      "output_tokens": 26,
+      "schema_version": 1
+    }
+  },
+  {
+    "answer": {
+      "quote": "",
+      "signal": "unknown"
+    },
+    "elapsed_ms": 2000,
+    "index": 11,
+    "model": "gemini-3.5-flash-lite",
+    "request_sha256": "266a77fe1f8332589ddc50473f073f5647e4bc442d4471c1fc00bcf46db25965",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 110,
+      "model_calls": 1,
+      "output_tokens": 10,
+      "schema_version": 1
+    }
+  }
+]
