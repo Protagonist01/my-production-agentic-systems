@@ -99,6 +99,9 @@ The gain came from changing how much the agent relied on reports.
 
 ## Next decision
 
+See the [follow-up comparison](supply-trust-factorial-results.md) for the
+separate and combined effects of both proposed changes on fresh incidents.
+
 Test two changes separately and together on fresh streams. First, give a
 confirmed error an immediate accuracy penalty and ensure it cannot raise
 effective trust. Second, distinguish a quiet lane with no overdue requests

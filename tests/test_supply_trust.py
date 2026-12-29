@@ -11,7 +11,9 @@ from supply_adaptive import Observation, plan
 from supply_reliability import Audit
 from supply_reliability_study import REGIONS, feed, incident
 from supply_trust import HOUR, Check, FeedbackPlanner, SourceTrust, discount
-from supply_trust_study import HOURS, MODES, SHOCKS, STREAMS, stream
+from supply_trust_comparison import AUDITS, DAYS, INCIDENTS, summarize
+from supply_trust_comparison import MODES as COMPARISON_MODES
+from supply_trust_study import HOURS, MODES, POLICIES, SHOCKS, STREAMS, simulate, stream
 
 
 def source():
@@ -167,3 +169,95 @@ def test_frozen_evidence_accounting():
                 assert (
                     t.get("healthy_pauses", 0) == t.get("changed_pauses", 0) == t["recovered"] == 0
                 )
+
+
+@pytest.mark.parametrize("quiet", [False, True])
+@pytest.mark.parametrize("age", [0.75, 1, 4, 10])
+def test_mistake_penalizes_even_if_it_would_clear_the_queue(quiet, age):
+    missing, wrong = (
+        SourceTrust(source().audit, penalize_errors=True, protect_quiet=quiet) for _ in range(2)
+    )
+    for s in (missing, wrong):
+        s.record(report(0), NOW)
+        s.verify(report(0), "clear", received=NOW + HOUR / 2)
+        s.record(report(1), NOW + HOUR)
+    at = NOW + (1 + age - 0.1) * HOUR
+    assert wrong.verify(report(1), "congested", received=at)
+    assert not wrong.verify(report(1), "congested", received=at)
+    expected = health(missing, 1 + age)
+    actual = health(wrong, 1 + age)
+    assert actual.mistakes == 1 and actual.weight == expected.weight / 2
+    assert actual.checked == expected.checked + int(age >= 1)
+    if age >= 1:
+        assert not actual.idle_decay_waived
+
+
+def test_recovery_requires_newer_success_and_respects_pause():
+    s = SourceTrust(source().audit, penalize_errors=True, protect_quiet=True)
+    for i in range(4):
+        s.record(report(i), NOW + i * HOUR)
+    for i in (2, 1, 0):
+        s.verify(report(i), "clear" if i == 0 else "congested", received=NOW + 4 * HOUR)
+    assert health(s, 5).mistakes == 2
+    s.verify(report(3), "clear", received=NOW + 6 * HOUR)
+    assert health(s, 7).mistakes == 0 and health(s, 7).weight == 1
+    # Clearing the penalty does not erase the two errors from the last four.
+    s.record(report(8), NOW + 8 * HOUR)
+    s.verify(report(8), "congested", received=NOW + 8.5 * HOUR)
+    assert s.paused
+    with pytest.raises(ValueError):
+        s.record(report(9), NOW + 9 * HOUR)
+    assert health(s, 22).reason == "paused"
+
+
+def test_quiet_waiver_requires_no_overdue_checks_in_entire_history():
+    for missing in (True, False):
+        s = SourceTrust(source().audit, protect_quiet=True)
+        for i in range(9):
+            s.record(report(i), NOW + i * HOUR)
+            if i or not missing:
+                s.verify(report(i), "clear", received=NOW + (i + 0.5) * HOUR)
+        result = health(s, 18)
+        assert result.due == result.checked == 8
+        assert result.idle_decay_waived == (not missing)
+        assert result.weight == int(not missing)
+        assert health(s, 145).evidence is None
+
+
+def test_offline_arms_are_paired_isolated_and_independent_of_iteration_order():
+    args = (888, "one_region", 7, ("timely",), AUDITS, INCIDENTS)
+    rows = simulate(*args, idle_hours=9)
+    assert simulate(*args, idle_hours=9, policies=("v1", "both", "quiet", "accuracy")) == rows
+    assert rows["timely", "quiet"]["waived"] > 0
+    assert rows["timely", "v1"]["waived"] == 0
+    assert rows["timely", "v1"]["penalized"] == 0
+    rows["timely", "both"]["wait_minor"] += 1
+    with pytest.raises(ValueError, match="unpaired control"):
+        summarize([rows], "timely")
+
+
+def test_factorial_evidence_accounts_for_every_read_and_paired_cost():
+    evidence = json.loads(Path("docs/data/supply-trust-factorial-v2.json").read_text())
+    assert set(evidence) == set(SHOCKS)
+    for cells in evidence.values():
+        assert set(cells) == {*COMPARISON_MODES, "gap"}
+        for mode, cell in cells.items():
+            costs = {p: cell[p]["counts"]["candidate_minor"] for p in POLICIES}
+            for p in POLICIES:
+                c = cell[p]["counts"]
+                assert c["v1_wins"] + c["v1_losses"] <= c["v1_changed"] <= DAYS * HOURS
+                assert c["reads"] + c["probes"] <= 2 * DAYS * HOURS
+                assert c["reads"] + c["probes"] == c["omitted"] + c["in_flight"] + c["delivered"]
+                if p in ("v1", "quiet"):
+                    assert c["penalized"] == 0
+                if p in ("v1", "accuracy"):
+                    assert c["waived"] == 0
+                for baseline, delta in cell[p]["versus"].items():
+                    assert delta["total_sim"] == (costs[baseline] - costs[p]) / 100
+                    assert delta["days_better"] + delta["days_worse"] <= DAYS
+            assert (
+                cell["interaction"]["total_sim"]
+                == (costs["accuracy"] + costs["quiet"] - costs["v1"] - costs["both"]) / 100
+            )
+            if mode == "missing":
+                assert len(set(costs.values())) == 1
