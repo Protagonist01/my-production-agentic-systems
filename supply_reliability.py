@@ -113,7 +113,8 @@ class ReliablePlanner:
 
     audits: Mapping[str, Audit]
     read: Read | None
-    adjust_hours: bool = True
+    # Refitted hours remain an experimental comparator after the reversal stress test.
+    adjust_hours: bool = False
 
     def assess(self, shipments: tuple[Shipment, ...], budget_minor: int, *, now: datetime) -> Plan:
         evidence = {}

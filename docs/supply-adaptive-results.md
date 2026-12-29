@@ -1,5 +1,8 @@
 # Supply intervention decisions | SIM development study
 
+Follow the [ten losses, source reliability changes and fresh evaluation](supply-reliability-results.md)
+for the subsequent investigation. The figures below remain the original comparison.
+
 **Keep the candidate in shadow mode.** At different shipment priorities it reduces
 total simulated cost. In the equal-cost and misleading-report tests it can make
 matters worse. No commercial savings, live model benefit or deployment claim follows.

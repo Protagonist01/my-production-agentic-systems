@@ -1,0 +1,45 @@
+{
+  "length": 20,
+  "release_allowed": false,
+  "scenarios": {
+    "reversal": {
+      "mean_savings_per_stream_sim": [
+        698.33,
+        1105.83
+      ],
+      "streams_improved": 24,
+      "streams_worse": 0,
+      "totals": {
+        "monitored": 134313000,
+        "no_reads": 133941500,
+        "paused": 72,
+        "paused_before_change": 0,
+        "reads": 461,
+        "static_reads": 932,
+        "v2": 137796000,
+        "wait": 139860000,
+        "weighted": 136471500
+      }
+    },
+    "stable": {
+      "mean_savings_per_stream_sim": [
+        -14.79,
+        41.46
+      ],
+      "streams_improved": 2,
+      "streams_worse": 1,
+      "totals": {
+        "monitored": 131597500,
+        "no_reads": 133941500,
+        "paused": 4,
+        "paused_before_change": 0,
+        "reads": 920,
+        "static_reads": 930,
+        "v2": 130678500,
+        "wait": 139860000,
+        "weighted": 131619500
+      }
+    }
+  },
+  "streams": 24
+}

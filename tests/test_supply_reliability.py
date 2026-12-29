@@ -9,6 +9,7 @@ from supply_chain.action_contracts import POLICY, Shipment
 from supply_chain.simulator import NOW
 
 from supply_adaptive import Observation
+from supply_feedback_study import stream
 from supply_loss_review import review
 from supply_reliability import HOURS, Audit, ReliablePlanner
 from supply_reliability_study import MODES, SEEDS, compare, feed, incident
@@ -104,12 +105,54 @@ def test_quoted_report_moves_plan_with_bounded_trust_and_no_model_confidence():
     assert not p.assess((FACT,), 0, now=NOW).steps
 
 
+def test_lagged_feedback_pauses_only_after_three_verified_misses():
+    audit = AUDIT
+    for index, actual in enumerate(("congested", "clear", "congested", "congested")):
+        t = NOW + timedelta(hours=index)
+        report = replace(REPORT, observed_at=t, expires_at=t + timedelta(minutes=10))
+        audit = audit.verified(report, actual, checked_at=t + timedelta(minutes=30))
+        assert audit.paused == (index == 3)
+        assert audit.usable("simulated", "north", t + timedelta(minutes=5)) is None
+        assert (audit.usable("simulated", "north", t + timedelta(hours=1)) is None) == audit.paused
+    assert audit.recent == (False, True, False, False)
+    with pytest.raises(ValueError):
+        audit.verified(
+            replace(REPORT, observed_at=NOW + timedelta(hours=5)),
+            "clear",
+            checked_at=NOW + timedelta(hours=6),
+        )
+
+
+def test_replayed_wrong_source_and_out_of_order_feedback_cannot_pause_feed():
+    checked = NOW + timedelta(minutes=30)
+    audit = AUDIT.verified(REPORT, "congested", checked_at=checked)
+    for report in (REPORT, replace(REPORT, source="wrong", observed_at=checked)):
+        with pytest.raises(ValueError):
+            audit.verified(report, "congested", checked_at=checked + timedelta(hours=1))
+    assert not audit.paused
+
+
 def test_hidden_outcomes_cannot_reach_decisions():
     world, truth = incident(53001)
     audits, reports = feed(53001, "mixed", truth)
     plans = compare(world, audits, reports)
     assert plans == compare(replace(world, hidden=()), audits, reports)
     assert len(plans["v3"].steps) <= 2
+    candidate = ReliablePlanner(audits, lambda tenant, region: reports[region])
+    assert (
+        candidate.assess(world.agent_input(), POLICY.event_cap_minor, now=NOW)
+        == plans["trust_only"]
+    )
+
+
+def test_chronological_reversal_suspends_sources_without_new_queries():
+    row = stream(0, True)
+    assert row["paused"] == 3
+    assert row["reads"] < row["static_reads"]
+    results = json.loads((FILES / "supply-feedback-v1.json").read_bytes())
+    assert not results["release_allowed"]
+    assert results["scenarios"]["stable"]["totals"]["paused"] == 4
+    assert results["scenarios"]["reversal"]["streams_improved"] == 24
 
 
 def test_frozen_totals_keep_stress_denominators_and_control_paths():

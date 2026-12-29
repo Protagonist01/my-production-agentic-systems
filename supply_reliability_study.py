@@ -117,9 +117,9 @@ def compare(
         "v2_prior": plan(facts, budget, now=NOW),
         "v2": plan(facts, budget, now=NOW, read=read),
         "trust_only": ReliablePlanner(history, read, False).assess(facts, budget, now=NOW),
-        "hours_only": ReliablePlanner({}, None).assess(facts, budget, now=NOW),
+        "hours_only": ReliablePlanner({}, None, True).assess(facts, budget, now=NOW),
         "hours_full_trust": plan(facts, budget, now=NOW, read=read, estimates=calibrated),
-        "v3": ReliablePlanner(history, read).assess(facts, budget, now=NOW),
+        "v3": ReliablePlanner(history, read, True).assess(facts, budget, now=NOW),
     }
 
 
