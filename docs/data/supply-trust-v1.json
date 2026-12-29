@@ -1,0 +1,1531 @@
+{
+  "all_regions": {
+    "blackout": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            -199.79,
+            67.71
+          ],
+          "mean_sim": -66.25,
+          "net_sim": -1590.0,
+          "streams_better": 9,
+          "streams_worse": 15
+        },
+        "previous": {
+          "interval": [
+            487.08,
+            920.62
+          ],
+          "mean_sim": 688.33,
+          "net_sim": 16520.0,
+          "streams_better": 22,
+          "streams_worse": 2
+        },
+        "wait": {
+          "interval": [
+            2100.62,
+            3238.12
+          ],
+          "mean_sim": 2665.0,
+          "net_sim": 63960.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 110,
+        "candidate_minor": 160162500,
+        "changed_pauses": 66,
+        "changed_plans": 338,
+        "delivered": 251,
+        "discounted": 832,
+        "ever_stale": 72,
+        "gain_minor": 2500000,
+        "in_flight": 5,
+        "loss_minor": 848000,
+        "losses": 110,
+        "no_reads_minor": 160003500,
+        "omitted": 339,
+        "paused": 360,
+        "previous_changed_pauses": 71,
+        "previous_dropped": 0,
+        "previous_minor": 161814500,
+        "previous_reads": 809,
+        "previous_wrong_reads": 513,
+        "probes": 145,
+        "reads": 450,
+        "recovered": 72,
+        "stale": 426,
+        "wait_minor": 166558500,
+        "wins": 220,
+        "wrong_reads": 205
+      }
+    },
+    "half_six_hours": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            -100.83,
+            116.88
+          ],
+          "mean_sim": 8.75,
+          "net_sim": 210.0,
+          "streams_better": 11,
+          "streams_worse": 13
+        },
+        "previous": {
+          "interval": [
+            709.79,
+            1157.71
+          ],
+          "mean_sim": 926.04,
+          "net_sim": 22225.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        },
+        "wait": {
+          "interval": [
+            2190.42,
+            3304.58
+          ],
+          "mean_sim": 2740.0,
+          "net_sim": 65760.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 110,
+        "candidate_minor": 159982500,
+        "changed_pauses": 15,
+        "changed_plans": 386,
+        "delivered": 232,
+        "discounted": 803,
+        "ever_stale": 72,
+        "gain_minor": 3078500,
+        "in_flight": 56,
+        "loss_minor": 856000,
+        "losses": 109,
+        "no_reads_minor": 160003500,
+        "omitted": 282,
+        "paused": 71,
+        "previous_changed_pauses": 53,
+        "previous_dropped": 0,
+        "previous_minor": 162205000,
+        "previous_reads": 962,
+        "previous_wrong_reads": 638,
+        "probes": 199,
+        "reads": 371,
+        "recovered": 55,
+        "stale": 744,
+        "wait_minor": 166558500,
+        "wins": 266,
+        "wrong_reads": 144
+      }
+    },
+    "jitter": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            -377.5,
+            -119.58
+          ],
+          "mean_sim": -249.17,
+          "net_sim": -5980.0,
+          "streams_better": 4,
+          "streams_worse": 20
+        },
+        "previous": {
+          "interval": [
+            165.42,
+            374.17
+          ],
+          "mean_sim": 271.04,
+          "net_sim": 6505.0,
+          "streams_better": 19,
+          "streams_worse": 5
+        },
+        "wait": {
+          "interval": [
+            1949.17,
+            3027.5
+          ],
+          "mean_sim": 2482.08,
+          "net_sim": 59570.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 186,
+        "candidate_minor": 160601500,
+        "changed_pauses": 70,
+        "changed_plans": 215,
+        "delivered": 588,
+        "discounted": 792,
+        "ever_stale": 17,
+        "gain_minor": 1179500,
+        "in_flight": 8,
+        "late_accepted": 164,
+        "loss_minor": 529000,
+        "losses": 73,
+        "no_reads_minor": 160003500,
+        "paused": 697,
+        "previous_changed_pauses": 71,
+        "previous_dropped": 199,
+        "previous_minor": 161252000,
+        "previous_reads": 726,
+        "previous_wrong_reads": 431,
+        "probes": 15,
+        "reads": 581,
+        "recovered": 10,
+        "stale": 53,
+        "wait_minor": 166558500,
+        "wins": 133,
+        "wrong_reads": 312
+      }
+    },
+    "missing": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            55.0,
+            208.33
+          ],
+          "mean_sim": 130.83,
+          "net_sim": 3140.0,
+          "streams_better": 18,
+          "streams_worse": 6
+        },
+        "previous": {
+          "interval": [
+            1206.46,
+            1665.42
+          ],
+          "mean_sim": 1430.42,
+          "net_sim": 34330.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        },
+        "wait": {
+          "interval": [
+            2317.5,
+            3433.54
+          ],
+          "mean_sim": 2862.08,
+          "net_sim": 68690.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 110,
+        "candidate_minor": 159689500,
+        "changed_pauses": 0,
+        "changed_plans": 450,
+        "discounted": 504,
+        "ever_stale": 72,
+        "gain_minor": 4213000,
+        "in_flight": 0,
+        "loss_minor": 780000,
+        "losses": 113,
+        "no_reads_minor": 160003500,
+        "omitted": 555,
+        "previous_changed_pauses": 0,
+        "previous_dropped": 0,
+        "previous_minor": 163122500,
+        "previous_reads": 1121,
+        "previous_wrong_reads": 785,
+        "probes": 286,
+        "reads": 269,
+        "recovered": 0,
+        "stale": 1114,
+        "wait_minor": 166558500,
+        "wins": 327,
+        "wrong_reads": 53
+      }
+    },
+    "selective": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            -327.92,
+            -23.96
+          ],
+          "mean_sim": -174.38,
+          "net_sim": -4185.0,
+          "streams_better": 8,
+          "streams_worse": 16
+        },
+        "previous": {
+          "interval": [
+            923.75,
+            1345.21
+          ],
+          "mean_sim": 1125.21,
+          "net_sim": 27005.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        },
+        "wait": {
+          "interval": [
+            2040.0,
+            3080.42
+          ],
+          "mean_sim": 2556.88,
+          "net_sim": 61365.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 281,
+        "candidate_minor": 160422000,
+        "changed_pauses": 0,
+        "changed_plans": 373,
+        "delivered": 309,
+        "discounted": 908,
+        "ever_stale": 69,
+        "gain_minor": 3239000,
+        "in_flight": 3,
+        "loss_minor": 538500,
+        "losses": 90,
+        "no_reads_minor": 160003500,
+        "omitted": 486,
+        "previous_changed_pauses": 1,
+        "previous_dropped": 0,
+        "previous_minor": 163122500,
+        "previous_reads": 1121,
+        "previous_wrong_reads": 786,
+        "probes": 149,
+        "reads": 649,
+        "recovered": 35,
+        "stale": 539,
+        "wait_minor": 166558500,
+        "wins": 270,
+        "wrong_reads": 370
+      }
+    },
+    "selective_sample": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            -466.88,
+            -197.5
+          ],
+          "mean_sim": -329.58,
+          "net_sim": -7910.0,
+          "streams_better": 5,
+          "streams_worse": 19
+        },
+        "previous": {
+          "interval": [
+            785.62,
+            1170.0
+          ],
+          "mean_sim": 970.0,
+          "net_sim": 23280.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        },
+        "unsampled": {
+          "interval": [
+            -282.5,
+            -40.83
+          ],
+          "mean_sim": -155.21,
+          "net_sim": -3725.0,
+          "streams_better": 6,
+          "streams_worse": 17
+        },
+        "wait": {
+          "interval": [
+            1844.79,
+            2962.29
+          ],
+          "mean_sim": 2401.67,
+          "net_sim": 57640.0,
+          "streams_better": 23,
+          "streams_worse": 1
+        }
+      },
+      "totals": {
+        "audited": 326,
+        "candidate_minor": 160794500,
+        "changed_pauses": 22,
+        "changed_plans": 340,
+        "delivered": 403,
+        "discounted": 884,
+        "ever_stale": 46,
+        "extra_answers": 100,
+        "gain_minor": 2796000,
+        "in_flight": 2,
+        "independent_requests": 167,
+        "loss_minor": 468000,
+        "losses": 79,
+        "no_reads_minor": 160003500,
+        "omitted": 396,
+        "paused": 206,
+        "previous_changed_pauses": 1,
+        "previous_dropped": 0,
+        "previous_minor": 163122500,
+        "previous_reads": 1121,
+        "previous_wrong_reads": 786,
+        "probes": 93,
+        "reads": 708,
+        "recovered": 27,
+        "stale": 312,
+        "wait_minor": 166558500,
+        "wins": 247,
+        "wrong_reads": 418
+      }
+    },
+    "six_hours": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            -208.12,
+            8.54
+          ],
+          "mean_sim": -104.79,
+          "net_sim": -2515.0,
+          "streams_better": 7,
+          "streams_worse": 17
+        },
+        "previous": {
+          "interval": [
+            374.17,
+            720.0
+          ],
+          "mean_sim": 541.04,
+          "net_sim": 12985.0,
+          "streams_better": 23,
+          "streams_worse": 1
+        },
+        "wait": {
+          "interval": [
+            2058.12,
+            3200.62
+          ],
+          "mean_sim": 2626.46,
+          "net_sim": 63035.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 110,
+        "candidate_minor": 160255000,
+        "changed_pauses": 58,
+        "changed_plans": 289,
+        "delivered": 502,
+        "discounted": 968,
+        "ever_stale": 70,
+        "gain_minor": 1952500,
+        "in_flight": 40,
+        "loss_minor": 654000,
+        "losses": 97,
+        "no_reads_minor": 160003500,
+        "paused": 329,
+        "previous_changed_pauses": 71,
+        "previous_dropped": 0,
+        "previous_minor": 161553500,
+        "previous_reads": 757,
+        "previous_wrong_reads": 462,
+        "probes": 73,
+        "reads": 469,
+        "recovered": 64,
+        "stale": 321,
+        "wait_minor": 166558500,
+        "wins": 185,
+        "wrong_reads": 233
+      }
+    },
+    "timely": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            -217.92,
+            0.42
+          ],
+          "mean_sim": -108.54,
+          "net_sim": -2605.0,
+          "streams_better": 9,
+          "streams_worse": 15
+        },
+        "previous": {
+          "interval": [
+            -34.17,
+            60.0
+          ],
+          "mean_sim": 10.62,
+          "net_sim": 255.0,
+          "streams_better": 6,
+          "streams_worse": 3
+        },
+        "wait": {
+          "interval": [
+            2104.38,
+            3163.96
+          ],
+          "mean_sim": 2622.71,
+          "net_sim": 62945.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 553,
+        "candidate_minor": 160264000,
+        "changed_pauses": 72,
+        "changed_plans": 19,
+        "delivered": 505,
+        "discounted": 204,
+        "ever_stale": 2,
+        "gain_minor": 79000,
+        "in_flight": 0,
+        "loss_minor": 53500,
+        "losses": 7,
+        "no_reads_minor": 160003500,
+        "paused": 969,
+        "previous_changed_pauses": 72,
+        "previous_dropped": 0,
+        "previous_minor": 160289500,
+        "previous_reads": 499,
+        "previous_wrong_reads": 236,
+        "probes": 2,
+        "reads": 503,
+        "recovered": 2,
+        "stale": 2,
+        "wait_minor": 166558500,
+        "wins": 11,
+        "wrong_reads": 236
+      }
+    }
+  },
+  "healthy": {
+    "blackout": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            334.58,
+            566.88
+          ],
+          "mean_sim": 444.58,
+          "net_sim": 10670.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        },
+        "previous": {
+          "interval": [
+            -700.42,
+            -433.12
+          ],
+          "mean_sim": -566.04,
+          "net_sim": -13585.0,
+          "streams_better": 0,
+          "streams_worse": 24
+        },
+        "wait": {
+          "interval": [
+            2619.17,
+            3748.54
+          ],
+          "mean_sim": 3175.83,
+          "net_sim": 76220.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 141,
+        "candidate_minor": 158936500,
+        "changed_plans": 372,
+        "delivered": 418,
+        "discounted": 1147,
+        "ever_stale": 72,
+        "gain_minor": 761000,
+        "healthy_pauses": 3,
+        "in_flight": 43,
+        "loss_minor": 2119500,
+        "losses": 241,
+        "no_reads_minor": 160003500,
+        "omitted": 338,
+        "paused": 13,
+        "previous_dropped": 0,
+        "previous_healthy_pauses": 3,
+        "previous_minor": 157578000,
+        "previous_reads": 1117,
+        "previous_wrong_reads": 123,
+        "probes": 147,
+        "reads": 652,
+        "recovered": 72,
+        "stale": 427,
+        "wait_minor": 166558500,
+        "wins": 115,
+        "wrong_reads": 83
+      }
+    },
+    "half_six_hours": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            148.12,
+            362.5
+          ],
+          "mean_sim": 251.04,
+          "net_sim": 6025.0,
+          "streams_better": 20,
+          "streams_worse": 4
+        },
+        "previous": {
+          "interval": [
+            -929.58,
+            -623.12
+          ],
+          "mean_sim": -776.46,
+          "net_sim": -18635.0,
+          "streams_better": 0,
+          "streams_worse": 24
+        },
+        "wait": {
+          "interval": [
+            2415.42,
+            3572.08
+          ],
+          "mean_sim": 2982.29,
+          "net_sim": 71575.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 110,
+        "candidate_minor": 159401000,
+        "changed_plans": 422,
+        "delivered": 234,
+        "discounted": 837,
+        "ever_stale": 72,
+        "gain_minor": 866500,
+        "healthy_pauses": 0,
+        "in_flight": 61,
+        "loss_minor": 2730000,
+        "losses": 282,
+        "no_reads_minor": 160003500,
+        "omitted": 296,
+        "previous_dropped": 0,
+        "previous_healthy_pauses": 2,
+        "previous_minor": 157537500,
+        "previous_reads": 1119,
+        "previous_wrong_reads": 122,
+        "probes": 208,
+        "reads": 383,
+        "recovered": 58,
+        "stale": 781,
+        "wait_minor": 166558500,
+        "wins": 124,
+        "wrong_reads": 45
+      }
+    },
+    "jitter": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            568.33,
+            899.38
+          ],
+          "mean_sim": 728.12,
+          "net_sim": 17475.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        },
+        "previous": {
+          "interval": [
+            -440.0,
+            -144.58
+          ],
+          "mean_sim": -288.12,
+          "net_sim": -6915.0,
+          "streams_better": 7,
+          "streams_worse": 17
+        },
+        "wait": {
+          "interval": [
+            2891.04,
+            4040.0
+          ],
+          "mean_sim": 3459.38,
+          "net_sim": 83025.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 225,
+        "candidate_minor": 158256000,
+        "changed_plans": 291,
+        "delivered": 837,
+        "discounted": 1385,
+        "ever_stale": 26,
+        "gain_minor": 727000,
+        "healthy_pauses": 4,
+        "in_flight": 136,
+        "late_accepted": 229,
+        "loss_minor": 1418500,
+        "losses": 181,
+        "no_reads_minor": 160003500,
+        "paused": 19,
+        "previous_dropped": 348,
+        "previous_healthy_pauses": 1,
+        "previous_minor": 157564500,
+        "previous_reads": 1120,
+        "previous_wrong_reads": 123,
+        "probes": 27,
+        "reads": 946,
+        "recovered": 25,
+        "stale": 99,
+        "wait_minor": 166558500,
+        "wins": 96,
+        "wrong_reads": 112
+      }
+    },
+    "missing": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            93.75,
+            251.46
+          ],
+          "mean_sim": 170.83,
+          "net_sim": 4100.0,
+          "streams_better": 20,
+          "streams_worse": 4
+        },
+        "previous": {
+          "interval": [
+            -1012.92,
+            -700.83
+          ],
+          "mean_sim": -855.21,
+          "net_sim": -20525.0,
+          "streams_better": 0,
+          "streams_worse": 24
+        },
+        "wait": {
+          "interval": [
+            2355.42,
+            3474.17
+          ],
+          "mean_sim": 2902.08,
+          "net_sim": 69650.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 110,
+        "candidate_minor": 159593500,
+        "changed_plans": 432,
+        "discounted": 504,
+        "ever_stale": 72,
+        "gain_minor": 881500,
+        "healthy_pauses": 0,
+        "in_flight": 0,
+        "loss_minor": 2934000,
+        "losses": 294,
+        "no_reads_minor": 160003500,
+        "omitted": 554,
+        "previous_dropped": 0,
+        "previous_healthy_pauses": 0,
+        "previous_minor": 157541000,
+        "previous_reads": 1123,
+        "previous_wrong_reads": 124,
+        "probes": 286,
+        "reads": 268,
+        "recovered": 0,
+        "stale": 1114,
+        "wait_minor": 166558500,
+        "wins": 123,
+        "wrong_reads": 33
+      }
+    },
+    "selective": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            632.92,
+            994.58
+          ],
+          "mean_sim": 806.25,
+          "net_sim": 19350.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        },
+        "previous": {
+          "interval": [
+            -362.71,
+            -84.38
+          ],
+          "mean_sim": -219.79,
+          "net_sim": -5275.0,
+          "streams_better": 8,
+          "streams_worse": 16
+        },
+        "wait": {
+          "interval": [
+            2976.67,
+            4117.5
+          ],
+          "mean_sim": 3537.5,
+          "net_sim": 84900.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 447,
+        "candidate_minor": 158068500,
+        "changed_plans": 221,
+        "delivered": 818,
+        "discounted": 1199,
+        "ever_stale": 25,
+        "gain_minor": 606500,
+        "healthy_pauses": 0,
+        "in_flight": 37,
+        "loss_minor": 1134000,
+        "losses": 137,
+        "no_reads_minor": 160003500,
+        "omitted": 195,
+        "previous_dropped": 0,
+        "previous_healthy_pauses": 0,
+        "previous_minor": 157541000,
+        "previous_reads": 1123,
+        "previous_wrong_reads": 124,
+        "probes": 26,
+        "reads": 1024,
+        "recovered": 19,
+        "stale": 82,
+        "wait_minor": 166558500,
+        "wins": 78,
+        "wrong_reads": 119
+      }
+    },
+    "selective_sample": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            660.21,
+            1000.62
+          ],
+          "mean_sim": 822.71,
+          "net_sim": 19745.0,
+          "streams_better": 23,
+          "streams_worse": 1
+        },
+        "previous": {
+          "interval": [
+            -347.71,
+            -63.54
+          ],
+          "mean_sim": -203.33,
+          "net_sim": -4880.0,
+          "streams_better": 7,
+          "streams_worse": 17
+        },
+        "unsampled": {
+          "interval": [
+            -29.38,
+            60.83
+          ],
+          "mean_sim": 16.46,
+          "net_sim": 395.0,
+          "streams_better": 6,
+          "streams_worse": 9
+        },
+        "wait": {
+          "interval": [
+            2976.04,
+            4141.25
+          ],
+          "mean_sim": 3553.96,
+          "net_sim": 85295.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 570,
+        "candidate_minor": 158029000,
+        "changed_plans": 195,
+        "delivered": 872,
+        "discounted": 1082,
+        "ever_stale": 22,
+        "extra_answers": 39,
+        "gain_minor": 563000,
+        "healthy_pauses": 0,
+        "in_flight": 36,
+        "independent_requests": 214,
+        "loss_minor": 1051000,
+        "losses": 126,
+        "no_reads_minor": 160003500,
+        "omitted": 159,
+        "previous_dropped": 0,
+        "previous_healthy_pauses": 0,
+        "previous_minor": 157541000,
+        "previous_reads": 1123,
+        "previous_wrong_reads": 124,
+        "probes": 23,
+        "reads": 1044,
+        "recovered": 17,
+        "stale": 76,
+        "wait_minor": 166558500,
+        "wins": 65,
+        "wrong_reads": 119
+      }
+    },
+    "six_hours": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            225.83,
+            440.83
+          ],
+          "mean_sim": 330.83,
+          "net_sim": 7940.0,
+          "streams_better": 22,
+          "streams_worse": 2
+        },
+        "previous": {
+          "interval": [
+            -845.83,
+            -551.46
+          ],
+          "mean_sim": -698.75,
+          "net_sim": -16770.0,
+          "streams_better": 0,
+          "streams_worse": 24
+        },
+        "wait": {
+          "interval": [
+            2487.5,
+            3663.33
+          ],
+          "mean_sim": 3062.08,
+          "net_sim": 73490.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 110,
+        "candidate_minor": 159209500,
+        "changed_plans": 402,
+        "delivered": 519,
+        "discounted": 1186,
+        "ever_stale": 72,
+        "gain_minor": 820000,
+        "healthy_pauses": 1,
+        "in_flight": 134,
+        "loss_minor": 2497000,
+        "losses": 265,
+        "no_reads_minor": 160003500,
+        "paused": 2,
+        "previous_dropped": 0,
+        "previous_healthy_pauses": 2,
+        "previous_minor": 157532500,
+        "previous_reads": 1119,
+        "previous_wrong_reads": 123,
+        "probes": 94,
+        "reads": 559,
+        "recovered": 72,
+        "stale": 430,
+        "wait_minor": 166558500,
+        "wins": 123,
+        "wrong_reads": 65
+      }
+    },
+    "timely": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            792.08,
+            1167.08
+          ],
+          "mean_sim": 975.0,
+          "net_sim": 23400.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        },
+        "previous": {
+          "interval": [
+            -68.12,
+            45.62
+          ],
+          "mean_sim": -17.29,
+          "net_sim": -415.0,
+          "streams_better": 10,
+          "streams_worse": 11
+        },
+        "wait": {
+          "interval": [
+            3124.79,
+            4304.38
+          ],
+          "mean_sim": 3706.25,
+          "net_sim": 88950.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 1179,
+        "candidate_minor": 157663500,
+        "changed_plans": 61,
+        "delivered": 1062,
+        "discounted": 498,
+        "ever_stale": 13,
+        "gain_minor": 177000,
+        "healthy_pauses": 3,
+        "in_flight": 46,
+        "loss_minor": 218500,
+        "losses": 33,
+        "no_reads_minor": 160003500,
+        "paused": 16,
+        "previous_dropped": 0,
+        "previous_healthy_pauses": 4,
+        "previous_minor": 157622000,
+        "previous_reads": 1114,
+        "previous_wrong_reads": 122,
+        "probes": 12,
+        "reads": 1096,
+        "recovered": 11,
+        "stale": 35,
+        "wait_minor": 166558500,
+        "wins": 25,
+        "wrong_reads": 119
+      }
+    }
+  },
+  "one_region": {
+    "blackout": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            174.38,
+            437.08
+          ],
+          "mean_sim": 304.79,
+          "net_sim": 7315.0,
+          "streams_better": 19,
+          "streams_worse": 4
+        },
+        "previous": {
+          "interval": [
+            -343.12,
+            4.17
+          ],
+          "mean_sim": -168.96,
+          "net_sim": -4055.0,
+          "streams_better": 10,
+          "streams_worse": 14
+        },
+        "wait": {
+          "interval": [
+            2457.5,
+            3625.0
+          ],
+          "mean_sim": 3036.04,
+          "net_sim": 72865.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 132,
+        "candidate_minor": 159272000,
+        "changed_pauses": 20,
+        "changed_plans": 365,
+        "delivered": 376,
+        "discounted": 1060,
+        "ever_stale": 72,
+        "gain_minor": 1210500,
+        "healthy_pauses": 1,
+        "in_flight": 40,
+        "loss_minor": 1616000,
+        "losses": 205,
+        "no_reads_minor": 160003500,
+        "omitted": 338,
+        "paused": 111,
+        "previous_changed_pauses": 24,
+        "previous_dropped": 0,
+        "previous_healthy_pauses": 3,
+        "previous_minor": 158866500,
+        "previous_reads": 1070,
+        "previous_wrong_reads": 258,
+        "probes": 148,
+        "reads": 606,
+        "recovered": 72,
+        "stale": 425,
+        "wait_minor": 166558500,
+        "wins": 149,
+        "wrong_reads": 122
+      }
+    },
+    "half_six_hours": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            20.83,
+            246.88
+          ],
+          "mean_sim": 131.67,
+          "net_sim": 3160.0,
+          "streams_better": 15,
+          "streams_worse": 9
+        },
+        "previous": {
+          "interval": [
+            -454.17,
+            -39.38
+          ],
+          "mean_sim": -246.25,
+          "net_sim": -5910.0,
+          "streams_better": 8,
+          "streams_worse": 16
+        },
+        "wait": {
+          "interval": [
+            2307.92,
+            3442.08
+          ],
+          "mean_sim": 2862.92,
+          "net_sim": 68710.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 110,
+        "candidate_minor": 159687500,
+        "changed_pauses": 6,
+        "changed_plans": 417,
+        "delivered": 234,
+        "discounted": 824,
+        "ever_stale": 72,
+        "gain_minor": 1458500,
+        "healthy_pauses": 0,
+        "in_flight": 59,
+        "loss_minor": 2049500,
+        "losses": 227,
+        "no_reads_minor": 160003500,
+        "omitted": 289,
+        "paused": 30,
+        "previous_changed_pauses": 17,
+        "previous_dropped": 0,
+        "previous_healthy_pauses": 2,
+        "previous_minor": 159096500,
+        "previous_reads": 1091,
+        "previous_wrong_reads": 287,
+        "probes": 204,
+        "reads": 378,
+        "recovered": 56,
+        "stale": 764,
+        "wait_minor": 166558500,
+        "wins": 177,
+        "wrong_reads": 86
+      }
+    },
+    "jitter": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            240.42,
+            608.33
+          ],
+          "mean_sim": 423.96,
+          "net_sim": 10175.0,
+          "streams_better": 20,
+          "streams_worse": 4
+        },
+        "previous": {
+          "interval": [
+            -291.04,
+            -28.12
+          ],
+          "mean_sim": -159.38,
+          "net_sim": -3825.0,
+          "streams_better": 6,
+          "streams_worse": 18
+        },
+        "wait": {
+          "interval": [
+            2599.58,
+            3725.0
+          ],
+          "mean_sim": 3155.21,
+          "net_sim": 75725.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 217,
+        "candidate_minor": 158986000,
+        "changed_pauses": 22,
+        "changed_plans": 269,
+        "delivered": 784,
+        "discounted": 1204,
+        "ever_stale": 19,
+        "gain_minor": 773000,
+        "healthy_pauses": 3,
+        "in_flight": 112,
+        "late_accepted": 220,
+        "loss_minor": 1155500,
+        "losses": 147,
+        "no_reads_minor": 160003500,
+        "paused": 241,
+        "previous_changed_pauses": 22,
+        "previous_dropped": 328,
+        "previous_healthy_pauses": 2,
+        "previous_minor": 158603500,
+        "previous_reads": 1066,
+        "previous_wrong_reads": 226,
+        "probes": 18,
+        "reads": 878,
+        "recovered": 16,
+        "stale": 66,
+        "wait_minor": 166558500,
+        "wins": 110,
+        "wrong_reads": 181
+      }
+    },
+    "missing": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            63.75,
+            224.58
+          ],
+          "mean_sim": 142.08,
+          "net_sim": 3410.0,
+          "streams_better": 19,
+          "streams_worse": 5
+        },
+        "previous": {
+          "interval": [
+            -351.88,
+            177.5
+          ],
+          "mean_sim": -84.79,
+          "net_sim": -2035.0,
+          "streams_better": 11,
+          "streams_worse": 13
+        },
+        "wait": {
+          "interval": [
+            2330.0,
+            3443.33
+          ],
+          "mean_sim": 2873.33,
+          "net_sim": 68960.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 110,
+        "candidate_minor": 159662500,
+        "changed_pauses": 0,
+        "changed_plans": 435,
+        "discounted": 504,
+        "ever_stale": 72,
+        "gain_minor": 1831000,
+        "healthy_pauses": 0,
+        "in_flight": 0,
+        "loss_minor": 2034500,
+        "losses": 229,
+        "no_reads_minor": 160003500,
+        "omitted": 554,
+        "previous_changed_pauses": 0,
+        "previous_dropped": 0,
+        "previous_healthy_pauses": 0,
+        "previous_minor": 159459000,
+        "previous_reads": 1124,
+        "previous_wrong_reads": 337,
+        "probes": 286,
+        "reads": 268,
+        "recovered": 0,
+        "stale": 1114,
+        "wait_minor": 166558500,
+        "wins": 196,
+        "wrong_reads": 44
+      }
+    },
+    "selective": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            368.54,
+            718.33
+          ],
+          "mean_sim": 543.54,
+          "net_sim": 13045.0,
+          "streams_better": 21,
+          "streams_worse": 3
+        },
+        "previous": {
+          "interval": [
+            110.0,
+            525.42
+          ],
+          "mean_sim": 316.67,
+          "net_sim": 7600.0,
+          "streams_better": 18,
+          "streams_worse": 6
+        },
+        "wait": {
+          "interval": [
+            2728.33,
+            3838.75
+          ],
+          "mean_sim": 3274.79,
+          "net_sim": 78595.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 407,
+        "candidate_minor": 158699000,
+        "changed_pauses": 0,
+        "changed_plans": 294,
+        "delivered": 691,
+        "discounted": 1074,
+        "ever_stale": 30,
+        "gain_minor": 1657500,
+        "healthy_pauses": 0,
+        "in_flight": 29,
+        "loss_minor": 897500,
+        "losses": 116,
+        "no_reads_minor": 160003500,
+        "omitted": 280,
+        "previous_changed_pauses": 0,
+        "previous_dropped": 0,
+        "previous_healthy_pauses": 0,
+        "previous_minor": 159459000,
+        "previous_reads": 1124,
+        "previous_wrong_reads": 337,
+        "probes": 58,
+        "reads": 942,
+        "recovered": 12,
+        "stale": 247,
+        "wait_minor": 166558500,
+        "wins": 170,
+        "wrong_reads": 180
+      }
+    },
+    "selective_sample": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            319.17,
+            693.75
+          ],
+          "mean_sim": 505.0,
+          "net_sim": 12120.0,
+          "streams_better": 19,
+          "streams_worse": 5
+        },
+        "previous": {
+          "interval": [
+            83.12,
+            477.08
+          ],
+          "mean_sim": 278.12,
+          "net_sim": 6675.0,
+          "streams_better": 18,
+          "streams_worse": 6
+        },
+        "unsampled": {
+          "interval": [
+            -84.17,
+            5.83
+          ],
+          "mean_sim": -38.54,
+          "net_sim": -925.0,
+          "streams_better": 5,
+          "streams_worse": 14
+        },
+        "wait": {
+          "interval": [
+            2668.96,
+            3814.79
+          ],
+          "mean_sim": 3236.25,
+          "net_sim": 77670.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 516,
+        "candidate_minor": 158791500,
+        "changed_pauses": 7,
+        "changed_plans": 270,
+        "delivered": 764,
+        "discounted": 999,
+        "ever_stale": 23,
+        "extra_answers": 59,
+        "gain_minor": 1472000,
+        "healthy_pauses": 0,
+        "in_flight": 30,
+        "independent_requests": 211,
+        "loss_minor": 804500,
+        "losses": 110,
+        "no_reads_minor": 160003500,
+        "omitted": 227,
+        "paused": 74,
+        "previous_changed_pauses": 0,
+        "previous_dropped": 0,
+        "previous_healthy_pauses": 0,
+        "previous_minor": 159459000,
+        "previous_reads": 1124,
+        "previous_wrong_reads": 337,
+        "probes": 31,
+        "reads": 990,
+        "recovered": 13,
+        "stale": 139,
+        "wait_minor": 166558500,
+        "wins": 154,
+        "wrong_reads": 209
+      }
+    },
+    "six_hours": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            59.38,
+            281.46
+          ],
+          "mean_sim": 169.17,
+          "net_sim": 4060.0,
+          "streams_better": 15,
+          "streams_worse": 9
+        },
+        "previous": {
+          "interval": [
+            -558.33,
+            -187.5
+          ],
+          "mean_sim": -374.38,
+          "net_sim": -8985.0,
+          "streams_better": 6,
+          "streams_worse": 18
+        },
+        "wait": {
+          "interval": [
+            2332.5,
+            3483.33
+          ],
+          "mean_sim": 2900.42,
+          "net_sim": 69610.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 110,
+        "candidate_minor": 159597500,
+        "changed_pauses": 21,
+        "changed_plans": 388,
+        "delivered": 512,
+        "discounted": 1111,
+        "ever_stale": 72,
+        "gain_minor": 1085000,
+        "healthy_pauses": 1,
+        "in_flight": 106,
+        "loss_minor": 1983500,
+        "losses": 220,
+        "no_reads_minor": 160003500,
+        "paused": 112,
+        "previous_changed_pauses": 24,
+        "previous_dropped": 0,
+        "previous_healthy_pauses": 1,
+        "previous_minor": 158699000,
+        "previous_reads": 1066,
+        "previous_wrong_reads": 238,
+        "probes": 89,
+        "reads": 529,
+        "recovered": 71,
+        "stale": 395,
+        "wait_minor": 166558500,
+        "wins": 155,
+        "wrong_reads": 120
+      }
+    },
+    "timely": {
+      "improvement": {
+        "no_reads": {
+          "interval": [
+            503.75,
+            908.12
+          ],
+          "mean_sim": 706.88,
+          "net_sim": 16965.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        },
+        "previous": {
+          "interval": [
+            -28.54,
+            33.33
+          ],
+          "mean_sim": -1.46,
+          "net_sim": -35.0,
+          "streams_better": 4,
+          "streams_worse": 6
+        },
+        "wait": {
+          "interval": [
+            2852.5,
+            4030.62
+          ],
+          "mean_sim": 3438.12,
+          "net_sim": 82515.0,
+          "streams_better": 24,
+          "streams_worse": 0
+        }
+      },
+      "totals": {
+        "audited": 1078,
+        "candidate_minor": 158307000,
+        "changed_pauses": 23,
+        "changed_plans": 20,
+        "delivered": 984,
+        "discounted": 313,
+        "ever_stale": 3,
+        "gain_minor": 61500,
+        "healthy_pauses": 3,
+        "in_flight": 41,
+        "loss_minor": 65000,
+        "losses": 11,
+        "no_reads_minor": 160003500,
+        "paused": 326,
+        "previous_changed_pauses": 24,
+        "previous_dropped": 0,
+        "previous_healthy_pauses": 3,
+        "previous_minor": 158303500,
+        "previous_reads": 1029,
+        "previous_wrong_reads": 173,
+        "probes": 2,
+        "reads": 1023,
+        "recovered": 2,
+        "stale": 11,
+        "wait_minor": 166558500,
+        "wins": 9,
+        "wrong_reads": 172
+      }
+    }
+  }
+}

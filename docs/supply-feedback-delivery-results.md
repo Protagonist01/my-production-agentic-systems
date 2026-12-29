@@ -86,6 +86,9 @@ does not constitute an independent replication.
 
 ## Engineering decision
 
+The [feedback-aware follow-up](supply-trust-results.md) tests the proposed
+discount, recovery and sampling behavior on fresh simulated incidents.
+
 Keep this candidate in shadow mode. Next compare a temporary reduction in report
 weight as outstanding verification ages against static trust and ignoring reports.
 Measure foregone healthy-feed benefits as well as avoided bad interventions.
