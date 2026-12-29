@@ -63,12 +63,39 @@ class SourceTrust:
     audit: Audit
     penalize_errors: bool = field(default=False, kw_only=True)
     protect_quiet: bool = field(default=False, kw_only=True)
+    cautious_restart: bool = field(default=False, kw_only=True)
     requests: dict[datetime, Check] = field(default_factory=dict, init=False)
     _answers: dict[datetime, Signal] = field(default_factory=dict, init=False)
     _mistakes: set[datetime] = field(default_factory=set, init=False)
     _clock: datetime | None = field(default=None, init=False)
     _last_receipt: datetime | None = field(default=None, init=False)
     paused: bool = field(default=False, init=False)
+    _last_decision: datetime | None = field(default=None, init=False)
+    _restart: datetime | None = field(default=None, init=False)
+    _last_probe: datetime | None = field(default=None, init=False)
+
+    def __post_init__(self) -> None:
+        if self.cautious_restart and (not self.penalize_errors or self.protect_quiet):
+            raise ValueError("restart requires the accuracy-only policy")
+
+    def begin_decision(self, tenant: str, region: str, now: datetime) -> Health:
+        """Measure demand gaps independently of incoming checks and health queries."""
+        current = self.health(tenant, region, now)
+        if not self.cautious_restart or current.reason in ("unavailable", "paused"):
+            return current
+        if self._last_decision is not None and now - self._last_decision >= 8 * HOUR:
+            self._restart = now
+            self._last_probe = None
+            current = self.health(tenant, region, now)
+        self._last_decision = now
+        return current
+
+    def reserve_probe(self, now: datetime) -> bool:
+        """Rate limit attempts even if a read times out or returns invalid data."""
+        if self._restart is None or (self._last_probe and now - self._last_probe < 4 * HOUR):
+            return False
+        self._last_probe = now
+        return True
 
     def _advance(self, at: datetime) -> None:
         if at.utcoffset() is None or (self._clock and at < self._clock):
@@ -86,6 +113,10 @@ class SourceTrust:
             or report.signal not in ("clear", "congested")
             or report.observed_at.utcoffset() is None
             or report.expires_at.utcoffset() is None
+            or (
+                self._restart is not None
+                and (not probe or now - report.observed_at > timedelta(minutes=5))
+            )
             or not (audit.last_report or audit.through)
             < report.observed_at
             <= now
@@ -126,6 +157,16 @@ class SourceTrust:
             self.requests[k].report.signal == self._answers[k] for k in sorted(self._answers)[-4:]
         )
         self.paused |= recent[-4:].count(False) >= 3
+        if (
+            self._restart is not None
+            and check.probe
+            and check.requested >= self._restart
+            and actual == report.signal
+            and not self._mistakes
+            and received - key < 8 * HOUR
+            and not self.paused
+        ):
+            self._restart = None
         return True
 
     @property
@@ -140,6 +181,8 @@ class SourceTrust:
         base = self.audit.usable(tenant, region, now)
         if base is None or self.paused or len(self.requests) >= 64:
             return Health("paused" if self.paused else "unavailable")
+        if self._restart is not None:
+            return Health("restarting", mistakes=len(self._mistakes))
         if not self.requests:
             return Health("audited", Fraction(1), evidence=base)
         matured = [k for k, c in self.requests.items() if now - c.requested >= HOUR]
@@ -182,9 +225,11 @@ class FeedbackPlanner:
     def assess(self, shipments: tuple[Shipment, ...], budget_minor: int, *, now: datetime) -> Plan:
         self.checks = ()
         self.health = {}
+        if len({s.tenant_id for s in shipments}) > 1:
+            raise ValueError("mixed tenant portfolio")
         for fact in shipments:
-            if fact.region in self.sources:
-                self.health[fact.region] = self.sources[fact.region].health(
+            if fact.region in self.sources and fact.region not in self.health:
+                self.health[fact.region] = self.sources[fact.region].begin_decision(
                     fact.tenant_id, fact.region, now
                 )
         evidence = {r: h.evidence for r, h in self.health.items() if h.evidence is not None}
@@ -201,8 +246,31 @@ class FeedbackPlanner:
             return report
 
         decision = plan(shipments, budget_minor, now=now, read=fetch, evidence=evidence)
-        # A spare read may obtain a verification sample, never change today's plan.
-        if len(decision.steps) < 2:
+        # Lock the actions before probing. Prioritize regions with more delay cost at risk.
+        spare = 2 - len(decision.steps)
+        if spare and any(h.reason == "restarting" for h in self.health.values()):
+            exposure: dict[str, int] = {}
+            for fact in shipments:
+                region = fact.region
+                if region not in self.health or self.health[region].reason != "restarting":
+                    continue
+                if fact.shipment_id in decision.withheld or len(options(fact, now)) < 2:
+                    continue
+                exposure[region] = (
+                    exposure.get(region, 0)
+                    + fact.estimated_delay_hours * fact.delay_cost_minor_per_hour
+                )
+            for region in sorted(exposure, key=lambda r: (-exposure[r], r)):
+                if not spare:
+                    break
+                if self.sources[region].reserve_probe(now):
+                    spare -= 1
+                    try:
+                        fetch(shipments[0].tenant_id, region, True)
+                    except (OSError, TypeError, ValueError):
+                        pass
+        # The original stale-source policy uses at most one remaining read.
+        if spare:
             candidates = []
             for fact in shipments:
                 region = fact.region

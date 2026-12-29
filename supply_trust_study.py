@@ -29,6 +29,7 @@ MODES = (
 
 # Both switches default off in the original comparison.
 POLICIES = ("v1", "accuracy", "quiet", "both")
+RESTART_PAIR = ("accuracy", "restart")
 
 
 @dataclass
@@ -39,6 +40,8 @@ class Trial:
     counts: Counter[str] = field(default_factory=Counter)
     stale: set[str] = field(default_factory=set)
     recovered: set[str] = field(default_factory=set)
+    restarting: set[str] = field(default_factory=set)
+    reopened: set[str] = field(default_factory=set)
 
     def deliver(self, now: datetime, hour: int) -> None:
         self.current.deliver(now, hour)
@@ -136,7 +139,10 @@ def simulate(
     idle_hours: int = 0,
 ) -> dict[tuple[str, str], Counter[str]]:
     """Each policy receives only its own checks. Share the exogenous incidents."""
-    if not policies or policies[0] != "v1" or set(policies) - set(POLICIES):
+    paired_restart = policies == RESTART_PAIR
+    if not paired_restart and (
+        not policies or policies[0] != "v1" or set(policies) - set(POLICIES)
+    ):
         raise ValueError("expected v1 first and known policies")
     flipped = {"healthy": set(), "one_region": {REGIONS[index % 3]}, "all_regions": set(REGIONS)}[
         shock
@@ -154,8 +160,9 @@ def simulate(
                 {
                     k: SourceTrust(
                         v,
-                        penalize_errors=policy in ("accuracy", "both"),
+                        penalize_errors=policy in ("accuracy", "both", "restart"),
                         protect_quiet=policy in ("quiet", "both"),
+                        cautious_restart=policy == "restart",
                     )
                     for k, v in initial.items()
                 },
@@ -189,7 +196,8 @@ def simulate(
             for r in REGIONS
         }
         budget = POLICY.event_cap_minor
-        no_reads = checked_cost(world, plan(facts, budget, now=now))
+        shipment_plan = plan(facts, budget, now=now)
+        no_reads = checked_cost(world, shipment_plan)
         wait = checked_cost(world, Plan(do_nothing(facts), (), {}))
         cache = {}
         reference: dict[str, tuple[Plan, int]] = {}
@@ -205,7 +213,41 @@ def simulate(
             decision = trial.candidate.assess(facts, budget, now=now)
             before = checked_cost(world, previous)
             after = checked_cost(world, decision)
-            if len(policies) > 1:
+            if paired_restart:
+                if policy == "accuracy":
+                    reference[mode] = decision, after
+                comparator, cost = reference[mode]
+                if hour < CHANGE or idle_hours == 0:
+                    if decision != comparator:
+                        raise ValueError("policies diverged before restart")
+                elif hour == CHANGE and policy == "restart":
+                    if decision != shipment_plan:
+                        raise ValueError("first plan used unverified reports")
+                if hour >= CHANGE:
+                    for region, h in trial.candidate.health.items():
+                        if h.reason == "restarting":
+                            trial.restarting.add(region)
+                        elif h.evidence is not None and region in trial.restarting:
+                            trial.reopened.add(region)
+                    trial.counts.update(
+                        first_minor=after if hour == CHANGE else 0,
+                        first_probes=sum(c.probe for c in trial.candidate.checks)
+                        if hour == CHANGE
+                        else 0,
+                        later_minor=after if hour > CHANGE else 0,
+                        post_reads=len(decision.steps),
+                        post_wrong=sum(
+                            (s.signal == "clear") != truth[s.region] for s in decision.steps
+                        ),
+                        post_probes=sum(c.probe for c in trial.candidate.checks),
+                        post_changed=int(decision.actions != comparator.actions),
+                        post_wins=int(after < cost),
+                        post_losses=int(after > cost),
+                        post_no_reads_minor=no_reads,
+                        post_wait_minor=wait,
+                        post_chronological_minor=before,
+                    )
+            elif len(policies) > 1:
                 if policy == "v1":
                     reference[mode] = decision, after
                 original, cost = reference[mode]
@@ -230,7 +272,12 @@ def simulate(
             trial.counts["loss_minor"] += max(0, after - before)
             trial.counts["gain_minor"] += max(0, before - after)
             schedule = ("missing" if hour < 12 else "timely") if mode == "blackout" else mode
+            if paired_restart and hour < CHANGE:
+                schedule = "timely"
             trial.schedule(now, seed, schedule, truth, reports, decision, previous)
+    if paired_restart:
+        for arm in arms.values():
+            arm.counts.update(entered=len(arm.restarting), reopened=len(arm.reopened))
     return {key: t.finish(flipped) for key, t in arms.items()}
 
 
