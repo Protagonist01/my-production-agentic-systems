@@ -1,0 +1,210 @@
+"""Opt-in Supply planner with scoped, bounded, in-memory verification history."""
+
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta
+from fractions import Fraction
+from hashlib import sha256
+
+from supply_chain.action_contracts import Action, ReviewRequired, Shipment, options
+
+from supply_adaptive import Evidence, Observation, Plan, Read, Signal, plan
+from supply_reliability import Audit
+
+HOUR = timedelta(hours=1)
+
+
+@dataclass(frozen=True)
+class Check:
+    report: Observation
+    requested: datetime
+    probe: bool
+
+    @property
+    def sample(self) -> bool:
+        """Select before any outcome is known, using server-side request identity."""
+        key = (
+            self.report.tenant,
+            self.report.region,
+            self.report.source,
+            int(self.requested.timestamp()),
+        )
+        return sha256(repr(key).encode()).digest()[0] < 64
+
+
+@dataclass(frozen=True)
+class Health:
+    reason: str
+    weight: Fraction = Fraction(0)
+    due: int = 0
+    checked: int = 0
+    evidence: Evidence | None = None
+
+
+def discount(evidence: Evidence, weight: Fraction) -> Evidence:
+    """Move each posterior toward the planner's 1:2 prior without changing signal odds."""
+    if not 0 <= weight <= 1:
+        raise ValueError("invalid weight")
+    n, d = weight.as_integer_ratio()
+
+    def mix(row: tuple[int, int]) -> tuple[int, int]:
+        prior = (d - n) * sum(row)
+        return 3 * n * row[0] + prior, 3 * n * row[1] + 2 * prior
+
+    return Evidence(evidence.source, mix(evidence.clear), mix(evidence.congested))
+
+
+@dataclass
+class SourceTrust:
+    """One audit generation. The server supplies decision and receipt clocks in order."""
+
+    audit: Audit
+    requests: dict[datetime, Check] = field(default_factory=dict, init=False)
+    _answers: dict[datetime, Signal] = field(default_factory=dict, init=False)
+    _clock: datetime | None = field(default=None, init=False)
+    _last_receipt: datetime | None = field(default=None, init=False)
+    paused: bool = field(default=False, init=False)
+
+    def _advance(self, at: datetime) -> None:
+        if at.utcoffset() is None or (self._clock and at < self._clock):
+            raise ValueError("expected monotone server time")
+        self._clock = at
+
+    def record(self, report: Observation, now: datetime, *, probe: bool = False) -> Check:
+        self._advance(now)
+        audit = self.audit
+        if (
+            self.paused
+            or len(self.requests) >= 64
+            or audit.usable(report.tenant, report.region, now) is None
+            or report.source != audit.source
+            or report.signal not in ("clear", "congested")
+            or report.observed_at.utcoffset() is None
+            or report.expires_at.utcoffset() is None
+            or not (audit.last_report or audit.through)
+            < report.observed_at
+            <= now
+            < report.expires_at
+            or report.observed_at in self.requests
+        ):
+            raise ValueError("expected a fresh report for this active audit")
+        check = Check(report, now, probe)
+        self.requests[report.observed_at] = check
+        return check
+
+    def verify(self, report: Observation, actual: Signal, *, received: datetime) -> bool:
+        """Called only by a trusted verifier. Distinct reports may settle out of order."""
+        key = report.observed_at
+        check = self.requests.get(key)
+        if (
+            check is None
+            or check.report != report
+            or actual not in ("clear", "congested")
+            or received.utcoffset() is None
+            or received <= check.requested
+        ):
+            raise ValueError("unmatched verification")
+        if key in self._answers:
+            if actual != self._answers[key]:
+                raise ValueError("conflicting verification")
+            return False
+        self._advance(received)
+        self._last_receipt = received
+        self._answers[key] = actual
+        recent = self.audit.recent + tuple(
+            self.requests[k].report.signal == self._answers[k] for k in sorted(self._answers)[-4:]
+        )
+        self.paused |= recent[-4:].count(False) >= 3
+        return True
+
+    @property
+    def newest_verified(self) -> datetime | None:
+        return max(self._answers, default=None)
+
+    def health(self, tenant: str, region: str, now: datetime) -> Health:
+        # Same-tick deliveries cannot influence a decision. Require a later clock tick.
+        if self._last_receipt == now:
+            raise ValueError("decide before same-tick deliveries")
+        self._advance(now)
+        base = self.audit.usable(tenant, region, now)
+        if base is None or self.paused or len(self.requests) >= 64:
+            return Health("paused" if self.paused else "unavailable")
+        if not self.requests:
+            return Health("audited", Fraction(1), evidence=base)
+        due = [k for k, c in self.requests.items() if now - c.requested >= HOUR][-8:]
+        checked = sum(k in self._answers for k in due)
+        coverage = Fraction(2 + checked, 2 + len(due))
+        # A late check attests to conditions when the report was read, not today.
+        anchor = self.newest_verified or next(iter(self.requests))
+        freshness = min(
+            Fraction(1),
+            max(Fraction(0), Fraction((anchor + 8 * HOUR - now) // timedelta(seconds=1), 21600)),
+        )
+        weight = coverage * freshness
+        if weight == 0:
+            return Health("stale", weight, len(due), checked)
+        return Health(
+            "audited" if weight == 1 else "discounted",
+            weight,
+            len(due),
+            checked,
+            discount(base, weight) if weight < 1 else base,
+        )
+
+
+@dataclass
+class FeedbackPlanner:
+    """Opt-in workflow planner. Dispatch checks separately, after assessment."""
+
+    sources: Mapping[str, SourceTrust]
+    read: Read
+    checks: tuple[Check, ...] = field(default=(), init=False)
+    health: dict[str, Health] = field(default_factory=dict, init=False)
+
+    def assess(self, shipments: tuple[Shipment, ...], budget_minor: int, *, now: datetime) -> Plan:
+        self.checks = ()
+        self.health = {}
+        for fact in shipments:
+            if fact.region in self.sources:
+                self.health[fact.region] = self.sources[fact.region].health(
+                    fact.tenant_id, fact.region, now
+                )
+        evidence = {r: h.evidence for r, h in self.health.items() if h.evidence is not None}
+
+        def fetch(tenant: str, region: str, probe: bool = False) -> Observation | None:
+            report = self.read(tenant, region)
+            if not isinstance(report, Observation) or (tenant, region) != (
+                report.tenant,
+                report.region,
+            ):
+                return None
+            check = self.sources[region].record(report, now, probe=probe)
+            self.checks += (check,)
+            return report
+
+        decision = plan(shipments, budget_minor, now=now, read=fetch, evidence=evidence)
+        # A spare read may obtain a verification sample, never change today's plan.
+        if len(decision.steps) < 2:
+            candidates = []
+            for fact in shipments:
+                region = fact.region
+                if region not in self.health or self.health[region].reason != "stale":
+                    continue
+                last = next(reversed(self.sources[region].requests.values())).requested
+                try:
+                    if now - last >= 4 * HOUR and len(options(fact, now)) > 1:
+                        candidates.append((last, region, fact.tenant_id))
+                except ReviewRequired:
+                    continue
+            if candidates:
+                _, region, tenant = min(candidates)
+                try:
+                    fetch(tenant, region, True)
+                except (OSError, TypeError, ValueError):
+                    pass
+        return decision
+
+    def __call__(
+        self, shipments: tuple[Shipment, ...], budget_minor: int, *, now: datetime
+    ) -> dict[str, Action]:
+        return self.assess(shipments, budget_minor, now=now).actions
