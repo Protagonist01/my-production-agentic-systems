@@ -30,6 +30,7 @@ class Bulletin:
     observed_at: datetime
     expires_at: datetime
     text: str
+    source: str = ""
 
 
 def request(text: str) -> ModelRequest:
@@ -74,6 +75,6 @@ def report_reader(
         ):
             return None
         signal = interpret(item.text, generate(request(item.text)))
-        return Observation(tenant, region, item.observed_at, item.expires_at, signal)
+        return Observation(tenant, region, item.observed_at, item.expires_at, signal, item.source)
 
     return read

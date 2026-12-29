@@ -3,6 +3,7 @@
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import datetime
+from fractions import Fraction
 from typing import Literal
 
 from supply_chain.action_contracts import POLICY, Action, Option, ReviewRequired, Shipment, options
@@ -22,6 +23,7 @@ class Observation:
     observed_at: datetime
     expires_at: datetime
     signal: Signal
+    source: str = ""
 
 
 Read = Callable[[str, str], Observation | None]
@@ -32,6 +34,7 @@ class Step:
     region: str
     signal: Signal
     changed: tuple[str, ...]
+    clear_probability: float | None = None
 
 
 @dataclass(frozen=True)
@@ -57,12 +60,29 @@ def value(fact: Shipment, option: Option, signal: Signal) -> int:
     return saved * fact.delay_cost_minor_per_hour - 9 * option.cost_minor
 
 
+@dataclass(frozen=True)
+class Evidence:
+    """Relative joint masses (actual clear, actual congested) by observed signal."""
+
+    source: str
+    clear: tuple[int, int]
+    congested: tuple[int, int]
+
+    def posterior(self, signal: Signal) -> Fraction:
+        if signal == "unknown":
+            return Fraction(1, 3)
+        row = self.clear if signal == "clear" else self.congested
+        return Fraction(row[0], sum(row))
+
+
 def plan(
     shipments: tuple[Shipment, ...],
     budget_minor: int,
     *,
     now: datetime,
     read: Read | None = None,
+    evidence: Mapping[str, Evidence] | None = None,
+    estimates: Callable[[Shipment, Option, Signal], int] = value,
 ) -> Plan:
     """Spend a bounded observation budget only when it can improve the plan."""
     if len(shipments) > 12 or len({s.shipment_id for s in shipments}) != len(shipments):
@@ -79,13 +99,20 @@ def plan(
         except ReviewRequired as exc:
             withheld[fact.shipment_id] = str(exc)
 
-    def optimize(signals: Mapping[str, Signal]) -> tuple[int, dict[str, Action]]:
+    def optimize(signals: Mapping[str, Signal]) -> tuple[Fraction, dict[str, Action]]:
         # Maximize expected gain across the portfolio. Prefer less spend on ties.
-        states: dict[int, tuple[int, tuple[Action, ...]]] = {0: (0, ())}
+        states: dict[int, tuple[Fraction, tuple[Action, ...]]] = {0: (Fraction(0), ())}
         for fact, choices in rows:
-            updated: dict[int, tuple[int, tuple[Action, ...]]] = {}
+            updated: dict[int, tuple[Fraction, tuple[Action, ...]]] = {}
             for option in choices:
-                gain = value(fact, option, signals.get(fact.region, "unknown"))
+                signal = signals.get(fact.region, "unknown")
+                if evidence is None or signal == "unknown":
+                    gain = Fraction(estimates(fact, option, signal))
+                else:
+                    p = evidence[fact.region].posterior(signal)
+                    gain = p * estimates(fact, option, "clear") + (1 - p) * estimates(
+                        fact, option, "congested"
+                    )
                 if option.action != "wait" and gain <= 0:
                     continue
                 for spent, (score, path) in states.items():
@@ -106,12 +133,19 @@ def plan(
     regions = {s.region for s, choices in rows if len(choices) > 1}
     while read is not None and len(steps) < 2:
         # Recompute marginal value after each observation, including budget displacement.
-        best_gain = 0
+        best_gain = Fraction(0)
         selected = None
         for region in sorted(regions - known.keys()):
+            if evidence is not None and region not in evidence:
+                continue
             clear, _ = optimize({**known, region: "clear"})
             slow, _ = optimize({**known, region: "congested"})
-            gain = clear + 2 * slow - 3 * score
+            a, b = (
+                (1, 2)
+                if evidence is None
+                else (sum(evidence[region].clear), sum(evidence[region].congested))
+            )
+            gain = (a * clear + b * slow) / (a + b) - score
             if gain > best_gain:
                 best_gain, selected = gain, region
         if selected is None:
@@ -124,6 +158,7 @@ def plan(
                 isinstance(observation, Observation)
                 and observation.tenant == tenant
                 and observation.region == selected
+                and (evidence is None or observation.source == evidence[selected].source)
                 and observation.observed_at <= now < observation.expires_at
                 and observation.signal in ("clear", "congested")
             ):
@@ -134,7 +169,8 @@ def plan(
         previous = actions
         score, actions = optimize(known)
         changed = tuple(k for k, a in actions.items() if previous[k] != a)
-        steps.append(Step(selected, signal, changed))
+        probability = None if evidence is None else float(evidence[selected].posterior(signal))
+        steps.append(Step(selected, signal, changed, probability))
     return Plan(actions, tuple(steps), withheld)
 
 
