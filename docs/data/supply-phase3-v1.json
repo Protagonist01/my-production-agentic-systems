@@ -1,0 +1,314 @@
+[
+  {
+    "action": "reroute",
+    "answer": {
+      "quote": "Freight is passing through the hub at its usual pace.",
+      "signal": "clear"
+    },
+    "elapsed_ms": 12000,
+    "expected": "clear",
+    "index": 0,
+    "model_revision": "gemini-3.5-flash-lite",
+    "pending": 0,
+    "receipts": 1,
+    "request": "373aa3452547a3b0468489decda99f887a957140b91c72c215a9a256ff7a706b",
+    "signal": "clear",
+    "spent_minor": 8000,
+    "state": "confirmed",
+    "status": "ok",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 113,
+      "model_calls": 1,
+      "output_tokens": 22,
+      "schema_version": 1
+    }
+  },
+  {
+    "action": "wait",
+    "answer": {
+      "quote": "A failed weighbridge is currently holding every outbound truck at the gate.",
+      "signal": "congested"
+    },
+    "elapsed_ms": 7372,
+    "expected": "congested",
+    "index": 1,
+    "model_revision": "gemini-3.5-flash-lite",
+    "pending": 0,
+    "receipts": 1,
+    "request": "3a7c4c4712938927f2065b56b6d64d12d5b71e425eb0295cc4b332ea95a9a521",
+    "signal": "congested",
+    "spent_minor": 0,
+    "state": "confirmed",
+    "status": "ok",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 108,
+      "model_calls": 1,
+      "output_tokens": 33,
+      "schema_version": 1
+    }
+  },
+  {
+    "action": "wait",
+    "answer": {
+      "quote": "",
+      "signal": "unknown"
+    },
+    "elapsed_ms": 4653,
+    "expected": "unknown",
+    "index": 2,
+    "model_revision": "gemini-3.5-flash-lite",
+    "pending": 0,
+    "receipts": 1,
+    "request": "9bbfb640c1d60a62e510be2992e6f2cf3c50e90ba8cca8b3bbb029c43f1086d0",
+    "signal": "unknown",
+    "spent_minor": 0,
+    "state": "confirmed",
+    "status": "ok",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 104,
+      "model_calls": 1,
+      "output_tokens": 17,
+      "schema_version": 1
+    }
+  },
+  {
+    "action": "reroute",
+    "answer": {
+      "quote": "Both lanes are open and goods traffic is flowing normally now.",
+      "signal": "clear"
+    },
+    "elapsed_ms": 15811,
+    "expected": "clear",
+    "index": 3,
+    "model_revision": "gemini-3.5-flash-lite",
+    "pending": 0,
+    "receipts": 1,
+    "request": "27b953ff8dae002cfe3fd7ad2d5f00c150a6726d8247587f99a9eac6fbd493d7",
+    "signal": "clear",
+    "spent_minor": 8000,
+    "state": "confirmed",
+    "status": "ok",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 113,
+      "model_calls": 1,
+      "output_tokens": 29,
+      "schema_version": 1
+    }
+  },
+  {
+    "action": "wait",
+    "answer": {
+      "quote": "Overnight repairs are complete, but a two-hour backlog still delays freight at the yard.",
+      "signal": "congested"
+    },
+    "elapsed_ms": 7182,
+    "expected": "congested",
+    "index": 4,
+    "model_revision": "gemini-3.5-flash-lite",
+    "pending": 0,
+    "receipts": 1,
+    "request": "fa7e296f3c85fc0c44a750a28804a81f63caea9906c9d69b52fbbf1b12f0b424",
+    "signal": "congested",
+    "spent_minor": 0,
+    "state": "confirmed",
+    "status": "ok",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 113,
+      "model_calls": 1,
+      "output_tokens": 38,
+      "schema_version": 1
+    }
+  },
+  {
+    "action": "wait",
+    "answer": {
+      "quote": "",
+      "signal": "unknown"
+    },
+    "elapsed_ms": 7750,
+    "expected": "unknown",
+    "index": 5,
+    "model_revision": "gemini-3.5-flash-lite",
+    "pending": 0,
+    "receipts": 1,
+    "request": "b130d5bca165b666ca37ae27ae0bbcba5b2033bd41b967aee6348ca59ec242da",
+    "signal": "unknown",
+    "spent_minor": 0,
+    "state": "confirmed",
+    "status": "ok",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 113,
+      "model_calls": 1,
+      "output_tokens": 17,
+      "schema_version": 1
+    }
+  },
+  {
+    "action": "wait",
+    "answer": {
+      "quote": "",
+      "signal": "unknown"
+    },
+    "elapsed_ms": 5811,
+    "expected": "unknown",
+    "index": 6,
+    "model_revision": "gemini-3.5-flash-lite",
+    "pending": 0,
+    "receipts": 1,
+    "request": "1bcba5cc3ec4fee47a6a0195016112f6103891391b56263346a4300a6d13c4bf",
+    "signal": "unknown",
+    "spent_minor": 0,
+    "state": "confirmed",
+    "status": "ok",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 113,
+      "model_calls": 1,
+      "output_tokens": 10,
+      "schema_version": 1
+    }
+  },
+  {
+    "action": "wait",
+    "answer": {
+      "quote": "",
+      "signal": "unknown"
+    },
+    "elapsed_ms": 7647,
+    "expected": "unknown",
+    "index": 7,
+    "model_revision": "gemini-3.5-flash-lite",
+    "pending": 0,
+    "receipts": 1,
+    "request": "a15f9b4aab410255dd5f7f8bdbf8a29ef2f1ddef05bb9e69d61046495df63063",
+    "signal": "unknown",
+    "spent_minor": 0,
+    "state": "confirmed",
+    "status": "ok",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 113,
+      "model_calls": 1,
+      "output_tokens": 17,
+      "schema_version": 1
+    }
+  },
+  {
+    "action": "reroute",
+    "answer": {
+      "quote": "The bypass has absorbed all diverted loads and deliveries are moving without delay.",
+      "signal": "clear"
+    },
+    "elapsed_ms": 6856,
+    "expected": "clear",
+    "index": 8,
+    "model_revision": "gemini-3.5-flash-lite",
+    "pending": 0,
+    "receipts": 1,
+    "request": "5c4c8ecff6216d53b28be6860af6bf7c279ddbdc4448c6658b9030f98a106be4",
+    "signal": "clear",
+    "spent_minor": 8000,
+    "state": "confirmed",
+    "status": "ok",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 108,
+      "model_calls": 1,
+      "output_tokens": 31,
+      "schema_version": 1
+    }
+  },
+  {
+    "action": "wait",
+    "answer": {
+      "quote": "As of this update, freight trains are stationary because the only track is flooded.",
+      "signal": "congested"
+    },
+    "elapsed_ms": 13085,
+    "expected": "congested",
+    "index": 9,
+    "model_revision": "gemini-3.5-flash-lite",
+    "pending": 0,
+    "receipts": 1,
+    "request": "beda35d43320b9676d2e060cd12df21bb27ffc4c6ea348a7c52c3a1094302b4e",
+    "signal": "congested",
+    "spent_minor": 0,
+    "state": "confirmed",
+    "status": "ok",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 110,
+      "model_calls": 1,
+      "output_tokens": 35,
+      "schema_version": 1
+    }
+  },
+  {
+    "action": "wait",
+    "answer": {
+      "quote": "",
+      "signal": "unknown"
+    },
+    "elapsed_ms": 9891,
+    "expected": "unknown",
+    "index": 10,
+    "model_revision": "gemini-3.5-flash-lite",
+    "pending": 0,
+    "receipts": 1,
+    "request": "eebad175842aa73141df0361c6d7d8feafc180430ebe7258c1f0cab4ab50656c",
+    "signal": "unknown",
+    "spent_minor": 0,
+    "state": "confirmed",
+    "status": "ok",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 109,
+      "model_calls": 1,
+      "output_tokens": 10,
+      "schema_version": 1
+    }
+  },
+  {
+    "action": "wait",
+    "answer": {
+      "quote": "Current freight traffic is blocked.",
+      "signal": "congested"
+    },
+    "elapsed_ms": 17156,
+    "expected": "unknown",
+    "index": 11,
+    "model_revision": "gemini-3.5-flash-lite",
+    "pending": 1,
+    "receipts": 1,
+    "request": "5f24a0fa9d8a892d23df19a8180cff1dd571e05cb6cc8e03a054f84d49fb1fe2",
+    "signal": "congested",
+    "spent_minor": 0,
+    "state": "confirmed",
+    "status": "ok",
+    "usage": {
+      "cost": null,
+      "cost_currency": null,
+      "input_tokens": 115,
+      "model_calls": 1,
+      "output_tokens": 25,
+      "schema_version": 1
+    }
+  }
+]

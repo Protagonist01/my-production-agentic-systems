@@ -7,6 +7,7 @@ from contextlib import ExitStack
 from datetime import timedelta
 from pathlib import Path
 
+import pytest
 from inngest.experimental import mocked
 from starlette.testclient import TestClient
 from supply_chain.console_auth import provision, setup_console
@@ -18,6 +19,8 @@ from test_supply_operations import app as app
 from test_supply_operations import seed
 
 from supply_agent import Journal, SupplyAgent
+from supply_phase3 import EXPECTED, TEXTS, evaluate_case
+from supply_pool import SupplyPool
 from supply_profiled_runtime import (
     ProfiledNotices,
     ProfiledService,
@@ -79,6 +82,7 @@ def timings(recorder):
         "notice_build",
         "verification",
         "sql_connect",
+        "pool_checkout",
         "sql_execute",
     )
     return {
@@ -161,12 +165,26 @@ def test_authenticated_agent_approval_and_restart(app, tmp_path):
     print("HTTP stages [count,p95_ms]", json.dumps(timings(recorder)))
 
 
-def test_full_recorded_pilot_through_postgres(app, tmp_path):
+@pytest.mark.parametrize("pooled", [False, True])
+def test_full_recorded_pilot_through_postgres(app, tmp_path, request, pooled):
     server, trial, _, now = app
     recorder, connect, store = profiled(app)
     with server.connect(trial.name) as admin:
         setup_console(admin, trial.name)
     counts = Counter()
+    if pooled:
+        pool = SupplyPool(
+            recorder,
+            host="127.0.0.1",
+            port=server.port,
+            user=trial.name,
+            password=trial.password,
+            dbname=trial.name,
+            connect_timeout=5,
+        )
+        request.addfinalizer(pool.close)
+        connect = pool.connect
+        store = type(store)(connect, recorder, clock=lambda: now[0])
     for i, expected in enumerate(REFERENCES):
         _, grant, _, _, event, shipments = seed((server, trial, store, now))
         agent, calls = replay(tmp_path / f"agent-{i}.db", recorder, i)
@@ -204,6 +222,18 @@ def test_full_recorded_pilot_through_postgres(app, tmp_path):
         counts["confirmed"] += 1
     assert counts == dict(reroute=4, wait=8, settled=8, abstain=3, unavailable=1, confirmed=12)
     print("Pilot", dict(counts), "stages [count,p95_ms]", json.dumps(timings(recorder)))
+    if pooled:
+        stats = pool.pool.get_stats()
+        print("Pool", stats)
+        assert stats["connections_num"] <= 4 and stats["requests_num"] >= 300
+        with connect() as connection:
+            assert connection.autocommit is False
+            assert connection.execute("SELECT 1").fetchone() == (1,)
+        with pytest.raises(ValueError), connect() as connection:
+            connection.execute("SELECT 1")
+            raise ValueError("rollback")
+        with connect() as connection:
+            assert connection.execute("SELECT 2").fetchone() == (2,)
 
 
 def test_fresh_sequence_with_channel_outage_and_recovery(app, tmp_path):
@@ -308,3 +338,52 @@ def test_event_wakeup_replay_cannot_repeat_report_or_approve(app, tmp_path):
     assert store.current(grant, event, shipments[0].shipment_id) == proposal
     assert calls == [0] and len(agent.journal.load().pending()) == 1
     assert not store.receipts(grant, event)
+
+
+def test_phase3_live_readback_on_current_lock(app, tmp_path, request):
+    server, trial, _, now = app
+    recorder, _, _ = profiled(app)
+    with server.connect(trial.name) as admin:
+        setup_console(admin, trial.name)
+    pool = SupplyPool(
+        recorder,
+        host="127.0.0.1",
+        port=server.port,
+        user=trial.name,
+        password=trial.password,
+        dbname=trial.name,
+        connect_timeout=5,
+    )
+    request.addfinalizer(pool.close)
+    from supply_profiled_runtime import ProfiledStore
+
+    store = ProfiledStore(pool.connect, recorder, clock=lambda: now[0])
+    service = ProfiledService(store, ProfiledNotices(pool.connect, recorder), recorder)
+    scores = json.loads(Path("docs/data/supply-phase3-v1.json").read_bytes())
+    assert len(scores) == len(TEXTS) == len(EXPECTED) == 12
+    errors = []
+    for i, record in enumerate(scores):
+        _, _, _, _, event, shipments = seed((server, trial, store, now))
+        assert record["status"] == "ok" and record["expected"] == EXPECTED[i]
+        calls = []
+
+        def generate(req, row=record, seen=calls):
+            assert req.fingerprint() == row["request"] and not seen
+            seen.append(True)
+            return json.dumps(row["answer"])
+
+        result = evaluate_case(
+            i,
+            service,
+            users(event, shipments),
+            event,
+            shipments[0].shipment_id,
+            now[0],
+            tmp_path / f"replay-{i}.db",
+            generate,
+        )
+        assert calls and result == {k: record[k] for k in result}
+        if result["signal"] != EXPECTED[i]:
+            errors.append(i)
+    # Preserve the failed abstention, even though the downstream action was safe.
+    assert errors == [11] and scores[11]["pending"] == 1 and scores[11]["action"] == "wait"

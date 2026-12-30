@@ -2,11 +2,12 @@
 
 import json
 import sqlite3
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 from agent_harness.contracts import ModelRequest
 from supply_chain.action_contracts import Action, Shipment
@@ -95,10 +96,11 @@ class Journal:
             return True
 
     def _restore(self, db: sqlite3.Connection) -> History:
+        return self.replay(db.execute("SELECT * FROM log ORDER BY rowid"))
+
+    def replay(self, rows: Iterable[tuple[Any, ...]]) -> History:
         state = History({a.region: SourceTrust(a, penalize_errors=True) for a in self.audits})
-        for region, observed, expires, signal, probe, requested, actual, received in db.execute(
-            "SELECT * FROM log ORDER BY rowid"
-        ):
+        for region, observed, expires, signal, probe, requested, actual, received in rows:
             tracker = state.sources[region]
             at = datetime.fromisoformat(observed)
             if received is None:

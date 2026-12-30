@@ -47,6 +47,7 @@ STAGES = (
     "notice_read",
     "database_context",
     "sql_connect",
+    "pool_checkout",
     "sql_execute",
     "sql_lock_statement",
     "sql_fetch",
