@@ -5,6 +5,9 @@ shipment-only optimizer available as the fallback and benchmark. Leave the
 opening-only restart experimental. This is a design recommendation, with
 no change to runtime defaults, action authorization or release status.
 
+See the [Phase 2 integration and workflow evaluation](supply-agent-workflow.md)
+for the opt-in implementation, restart behavior and database readback.
+
 ## Why this architecture
 
 1. The [planner](../supply_adaptive.py) starts with the best feasible plan

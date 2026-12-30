@@ -169,6 +169,9 @@ class SourceTrust:
             self._restart = None
         return True
 
+    def pending(self) -> tuple[Check, ...]:
+        return tuple(check for t, check in self.requests.items() if t not in self._answers)
+
     @property
     def newest_verified(self) -> datetime | None:
         return max(self._answers, default=None)
