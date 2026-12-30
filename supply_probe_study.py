@@ -168,11 +168,44 @@ def evaluate(fresh: bool, show_losses: bool = False) -> list[Row]:
     return records
 
 
+def loss_summary(records: list[Row]) -> list[Row]:
+    """Publish counts only. Keep incident-level traces in the local CSV."""
+    groups: dict[tuple[str, str], Counter[str]] = {}
+    seen = set()
+    for row in records:
+        key = str(row["shock"]), str(row["delivery"])
+        identity = (*key, int(row["seed"]))
+        original, one, two = (int(row[k + "_minor"]) for k in ("accuracy", "one", "two"))
+        if identity in seen or two <= original or not row["changed_from_accuracy"]:
+            raise ValueError("invalid or repeated loss")
+        seen.add(identity)
+        counts = groups.setdefault(key, Counter())
+        counts.update(
+            removed=int(one <= original),
+            reduced=int(original < one < two),
+            unchanged=int(one == two),
+            worse=int(one > two),
+        )
+    return [dict(shock=s, delivery=m, **c) for (s, m), c in sorted(groups.items())]
+
+
+def aggregate_json(report: str, records: list[Row]) -> str:
+    rows = loss_summary(records) if report == "losses" else records
+    return "[\n" + ",\n".join(json.dumps(r, sort_keys=True) for r in rows) + "\n]"
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", choices=("losses", "replay", "fresh"))
-    choice = parser.parse_args().report
+    parser.add_argument(
+        "--aggregate", action="store_true", help="emit aggregate JSON for documentation"
+    )
+    args = parser.parse_args()
+    choice = args.report
     records = evaluate(choice == "fresh", choice == "losses")
+    if args.aggregate:
+        print(aggregate_json(choice, records))
+        raise SystemExit(0)
     writer = csv.DictWriter(sys.stdout, fieldnames=list(records[0]), lineterminator=chr(10))
     writer.writeheader()
     writer.writerows(records)

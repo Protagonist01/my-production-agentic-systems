@@ -1,0 +1,20 @@
+[
+{"delivery": "half_six_hours", "reduced": 0, "removed": 2, "shock": "all_regions", "unchanged": 1, "worse": 0},
+{"delivery": "jitter", "reduced": 0, "removed": 5, "shock": "all_regions", "unchanged": 10, "worse": 0},
+{"delivery": "selective", "reduced": 0, "removed": 12, "shock": "all_regions", "unchanged": 14, "worse": 1},
+{"delivery": "selective_sample", "reduced": 0, "removed": 15, "shock": "all_regions", "unchanged": 16, "worse": 1},
+{"delivery": "six_hours", "reduced": 0, "removed": 4, "shock": "all_regions", "unchanged": 4, "worse": 0},
+{"delivery": "timely", "reduced": 0, "removed": 5, "shock": "all_regions", "unchanged": 7, "worse": 0},
+{"delivery": "half_six_hours", "reduced": 0, "removed": 18, "shock": "healthy", "unchanged": 16, "worse": 2},
+{"delivery": "jitter", "reduced": 3, "removed": 50, "shock": "healthy", "unchanged": 30, "worse": 1},
+{"delivery": "selective", "reduced": 6, "removed": 36, "shock": "healthy", "unchanged": 29, "worse": 2},
+{"delivery": "selective_sample", "reduced": 4, "removed": 18, "shock": "healthy", "unchanged": 40, "worse": 0},
+{"delivery": "six_hours", "reduced": 0, "removed": 27, "shock": "healthy", "unchanged": 19, "worse": 3},
+{"delivery": "timely", "reduced": 3, "removed": 17, "shock": "healthy", "unchanged": 19, "worse": 2},
+{"delivery": "half_six_hours", "reduced": 0, "removed": 14, "shock": "one_region", "unchanged": 9, "worse": 1},
+{"delivery": "jitter", "reduced": 1, "removed": 43, "shock": "one_region", "unchanged": 16, "worse": 0},
+{"delivery": "selective", "reduced": 1, "removed": 31, "shock": "one_region", "unchanged": 16, "worse": 1},
+{"delivery": "selective_sample", "reduced": 1, "removed": 26, "shock": "one_region", "unchanged": 15, "worse": 1},
+{"delivery": "six_hours", "reduced": 1, "removed": 24, "shock": "one_region", "unchanged": 12, "worse": 2},
+{"delivery": "timely", "reduced": 1, "removed": 8, "shock": "one_region", "unchanged": 13, "worse": 1}
+]

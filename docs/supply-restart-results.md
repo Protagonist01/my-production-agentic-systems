@@ -1,5 +1,8 @@
 # Supply restart after a long idle period
 
+The [follow-up replay and fresh comparison](supply-probe-results.md)
+isolates the contribution of a second verification request.
+
 **Keep the immediate penalty alone as the preferred shadow policy.** The
 first returning plans cost exactly the same in all 24 gap conditions.
 Additional verification changed subsequent decisions, with no clear gain
