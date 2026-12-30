@@ -86,12 +86,19 @@ class Trial:
             if report.signal != step.signal:
                 raise ValueError("different simulated input")
             self.current.schedule(delivery, seed, now, report, actual)
+        self.schedule_checks(now, seed, mode, truth, chosen)
+
+    def schedule_checks(
+        self, now: datetime, seed: int, mode: str, truth: dict[str, bool], chosen: Plan
+    ) -> None:
+        """Schedule only the evidence actually requested by this agent."""
+        delivery = "selective" if mode == "selective_sample" else mode
         if len(chosen.steps) + sum(c.probe for c in self.candidate.checks) > 2:
             raise ValueError("read budget exceeded")
         for check in self.candidate.checks:
             report = check.report
             region = report.region
-            actual = "clear" if truth[region] else "congested"
+            actual: Signal = "clear" if truth[region] else "congested"
             correct = report.signal == actual
             self.counts["probes" if check.probe else "reads"] += 1
             if not check.probe and not correct:
