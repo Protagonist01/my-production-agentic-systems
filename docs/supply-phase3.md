@@ -57,9 +57,45 @@ recordings retain their historical environment bindings. See [replay](replay.md)
 Review the [maintainer's support window](https://github.com/trailofbits/meteorjson)
 before 31 May 2027. Reassess the maintained upstream dependency path then.
 
+## Paired database replay
+
+The two versions processed the same 12 historical Phase 2 cases in order
+on one temporary PostgreSQL trial. Both produced four reviewed reroutes,
+eight waits, 320 SIM in action spend, 12 confirmed states and one receipt
+per incident. These historical cases are separate from the 12 new ones.
+
+| Local measurement | Original | Pool |
+| --- | ---: | ---: |
+| Connection requests | 340 | 340 |
+| Physical connections | 340 | 3 |
+| SQL execute spans | 1,008 | 1,347 |
+| Assessment p95 | 13.26 s | 3.57 s |
+| Planning p95 | 79.74 ms | 89.29 ms |
+| Confirmation p95 | 7.06 s | 2.29 s |
+
+Pooling eliminated 337 connection setups. Session resets added SQL work.
+The pool's p95 checkout took 0.16 ms. The original ran first on a loaded
+Windows Docker host. With 12 assessments, p95 is the slowest observation.
+Timing differences include cache, scheduling and background load changes.
+Treat reduced connection churn as the reliable result. Repeat an interleaved
+test on the target host before promising latency. Profile board reads and
+notice writes before changing the decision algorithm.
+
+The 12 fresh responses also replayed against the upgraded environment with
+the same signals, actions, receipt counts, pending checks and debits. The
+new lock's local audit passed. The offline strict replay suite passed all
+88 checks on rerun after a local subprocess startup timeout under load.
+
 ## Deployment preparation
 
 See the [Supply Azure runbook](supply-azure.md). The hosted walkthrough
 uses recorded output, so traffic cannot consume new Gemini attempts.
 A verified live rollout, pricing review, role provisioning, network isolation
 and backup recovery remain separate operational steps.
+
+Both Bicep templates compiled. A local linux/amd64 build passed the
+non-root import and absence-of-orjson smoke tests with networking disabled.
+The hosted ASGI adapter exercised authenticated login, trusted origin,
+secure cookies, pending approval, denial of verifier writes by the runtime,
+verified settlement with a separate role and readiness failure on pool
+closure against disposable PostgreSQL. The cloud itself remains untested.
