@@ -184,3 +184,11 @@ Its SHA-256 digest is `d7f6daa66e289b83dd765226f5e7c800b3bb4111a9959f5152463e0b8
 All six invented requests and responses match v17, including the two timeouts.
 Versions 1–17 retain their original bytes and reject the new lock.
 This offline check makes zero model calls.
+
+## JSON dependency maintenance
+
+Version 19 uses the dependency lock at `aaa1e4eeca993e2a8544d5ec49ac054c5a42692a`.
+The six synthetic requests and responses, including both recorded timeouts,
+match version 18 exactly. The exclusive writer created a new fixture. Versions
+1–18 retain their original bytes and must reject the new lock. This fixture
+is independent of the Supply provider evaluation.
