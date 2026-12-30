@@ -105,3 +105,7 @@ and [fresh comparisons](data/supply-probes-fresh.json). In the comparison
 records, `seconds_before` and `seconds_after` count decisions with two
 verification requests. Gross costs use minor units. Intervals apply to
 mean paired SIM per history.
+
+The [Phase 1 decision record](supply-freeze-results.md) compares the
+opening-only variant with the accuracy penalty and shipment-only planner
+on new histories, including verification fees and planning latency.
