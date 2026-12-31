@@ -191,7 +191,7 @@ def test_full_recorded_pilot_through_postgres(app, tmp_path, request, pooled):
         service = ProfiledService(store, ProfiledNotices(connect, recorder), recorder, agent=agent)
         actors = users(event, shipments)
         board = service.assess(actors["operator"], event)
-        assert calls == [i]
+        assert calls == ([] if i == 8 else [i])
         job = board["shipments"][0]
         proposal = job["snapshot"]["proposal"]
         chosen = proposal["command"]["action"]
@@ -361,7 +361,7 @@ def test_phase3_live_readback_on_current_lock(app, tmp_path, request):
     service = ProfiledService(store, ProfiledNotices(pool.connect, recorder), recorder)
     scores = json.loads(Path("docs/data/supply-phase3-v1.json").read_bytes())
     assert len(scores) == len(TEXTS) == len(EXPECTED) == 12
-    errors = []
+    historical_errors = []
     for i, record in enumerate(scores):
         _, _, _, _, event, shipments = seed((server, trial, store, now))
         assert record["status"] == "ok" and record["expected"] == EXPECTED[i]
@@ -382,8 +382,14 @@ def test_phase3_live_readback_on_current_lock(app, tmp_path, request):
             tmp_path / f"replay-{i}.db",
             generate,
         )
-        assert calls and result == {k: record[k] for k in result}
-        if result["signal"] != EXPECTED[i]:
-            errors.append(i)
-    # Preserve the failed abstention, even though the downstream action was safe.
-    assert errors == [11] and scores[11]["pending"] == 1 and scores[11]["action"] == "wait"
+        assert record["answer"]["signal"] == record["signal"]
+        if record["signal"] != EXPECTED[i]:
+            historical_errors.append(i)
+        assert calls == ([] if i in (6, 11) else [True])
+        assert result["signal"] == EXPECTED[i]
+        assert result["pending"] == 0
+        for field in ("index", "action", "spent_minor", "state", "receipts"):
+            assert result[field] == record[field]
+    # Preserve the live failure separately from today's guarded replay.
+    assert historical_errors == [11] and scores[11]["pending"] == 1
+    assert scores[11]["action"] == "wait" and scores[11]["spent_minor"] == 0

@@ -1,5 +1,6 @@
 """Bounded demo database leases for the existing with-connect() store contract."""
 
+from time import monotonic, sleep
 from types import TracebackType
 from typing import Any
 
@@ -65,4 +66,13 @@ class SupplyPool:
             return conn
 
     def close(self) -> None:
+        # psycopg queues session resets. Closing before those jobs run can
+        # discard a pending return while PostgreSQL still sees its session.
+        # Allow a bounded drain after the server stops accepting new work.
+        deadline = monotonic() + 3
+        while not self.pool.closed and monotonic() < deadline:
+            stats = self.pool.get_stats()
+            if stats["pool_available"] == stats["pool_size"]:
+                break
+            sleep(0.01)
         self.pool.close()
