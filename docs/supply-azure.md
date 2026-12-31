@@ -24,6 +24,14 @@ role can append regional outcomes. No transaction is held during the model call.
 
 ## Rollout rehearsal
 
+The manual [Supply image workflow](../.github/workflows/supply-azure-image.yml)
+accepts the current main SHA after successful push CI. It builds the image,
+checks non-root startup and scans the saved archive for high and critical
+vulnerabilities before publishing to GHCR. Use the digest printed by that
+run. Verify pull access from the app environment before starting the
+30-minute bulletin clock. A published package alone establishes neither
+Azure access nor successful deployment.
+
 1. Build for linux/amd64 from the workspace root. Check the exact lock, the
    non-root user, image inventory and vulnerability scan. Publish only after
    approval to a registry the environment is authorized to pull from.
@@ -90,3 +98,27 @@ its cookies. Local tests cannot establish private DNS, certificate trust,
 cloud performance, host-loss recovery or registry access. Those checks
 require a deployed revision. This package makes no carrier bookings,
 payments or delivery claims.
+
+## Phase 4 verification
+
+The [host test](../tests/integration/test_supply_host.py) runs the HTTPS
+adapter against disposable PostgreSQL. It checks three separate sessions,
+refused operator self-review, reviewer approval, duplicate application,
+one ledger entry, an 80 SIM debit, confirmation and a notice. It reconstructs
+the adapter, signs in again and checks persisted state. It also verifies
+separate authority for report settlement and probe behavior after shutdown.
+Rebuilding the adapter locally does not exercise an Azure revision restart.
+
+The [report guard](../supply_reports.py) screens the whole scoped bulletin
+before dispatch, including text outside the selected quote. Recognized
+control commands result in an unknown observation and consume the existing
+incident read slot without a model call or pending source judgment. The
+[replay test](../tests/integration/test_supply_agent_workflow.py) retains the
+original Phase 3 failure and distinguishes guarded results from model answers.
+Case 12 still waits at zero SIM. Its misleading congestion signal and pending
+check disappear. The Phase 3 live model score remains 11/12.
+
+The guard covers selected English command patterns after Unicode normalization.
+It may miss paraphrases or reject legitimate text resembling instructions.
+Keep hosted inputs fixed to the recorded scenario. Assess broader variations
+and false positives before considering a free-text feed.
