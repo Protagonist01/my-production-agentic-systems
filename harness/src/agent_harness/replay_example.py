@@ -14,8 +14,8 @@ from agent_harness.recording import Recording, RecordingProvenance, load_recordi
 from agent_harness.replay import ReplayBinding, ReplayMismatch, StrictReplayGateway
 
 # Updated only through explicit fixture review; never learn a trusted pin from the input file.
-INVENTED_DIGEST = "d7f6daa66e289b83dd765226f5e7c800b3bb4111a9959f5152463e0b864793a2"
-INVENTED_RESOURCE = "resources/replay/invented-v18.json"
+INVENTED_DIGEST = "7bbf799eae15c6322abb776b2fdb71b98cafc7f6ffa9801936f7aa82db085c95"
+INVENTED_RESOURCE = "resources/replay/invented-v19.json"
 
 
 class NetworkDisabledError(RuntimeError):

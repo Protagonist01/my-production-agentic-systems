@@ -1,5 +1,25 @@
 # Repository instructions
 
+## Supply Phase 3 closeout
+
+The additional 12 Gemini Free attempts authorized for the Phase 3 Supply
+evaluation are exhausted. All 12 were reserved and settled, with no retries.
+Include the private `supply-phase3-12-v1` and `supply-new-12-report-pilot-v1`
+sidecars separately alongside the historical shared ledger in any future
+aggregate reconciliation. No unused historical allowances were consumed.
+The replay evidence is in docs/data/supply-phase3-v1.json. The Azure package
+uses a fixed recording and has no live provider allowance. Deployment
+preparation does not provision cloud resources.
+
+## Supply bulletin pilot closeout
+
+The separate grant of 12 new Gemini Free attempts for invented disruption reports
+is exhausted. All 12 were reserved and settled, including one HTTP 503. Include
+the private `supply-new-12-report-pilot-v1` sidecar alongside the historical
+shared ledger in any future aggregate attempt reconciliation. No previous slots
+were reused. Replay offline with `python supply_report_pilot.py`. No additional
+provider calls, activation or release follow from this pilot.
+
 Don't assume anything. Ask for clarifications on things you don't understand.
 
 ## Five-agent Azure deployment decision (2026-11-27)

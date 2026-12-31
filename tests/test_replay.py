@@ -714,6 +714,7 @@ def test_replay_cli_runs_without_credentials_or_services(tmp_path):
         ("invented-v15.json", "cb357119ee4890891772547fba17f8fe841fc0099118a0baf51e432643d465d3"),
         ("invented-v16.json", "66f9b217963d64c435f0d8780fcd91815ceead174fa57def040a77f85f0af15d"),
         ("invented-v17.json", "a04d5a39ee77d2b6ce1f5fd551806b7381214c36c8dd99355f8a1b7b2b3d5fdc"),
+        ("invented-v18.json", "d7f6daa66e289b83dd765226f5e7c800b3bb4111a9959f5152463e0b864793a2"),
     ],
 )
 def test_historical_fixture_is_unchanged_and_refuses_current_dependency_lock(filename, pin):

@@ -33,6 +33,7 @@ from supply_chain.operations import ConnectionFactory, OperationStore
 from supply_chain.simulator import allocate
 from supply_chain.workflow import Planner, SupplyWorkflow
 
+from supply_agent import SupplyAgent
 from supply_profiling import Recorder
 
 
@@ -176,7 +177,15 @@ class ProfiledWorkflow(SupplyWorkflow):
 
 
 class ProfiledService(ConsoleService):
-    def __init__(self, store: OperationStore, notices: NoticeStore, recorder: Recorder):
+    def __init__(
+        self,
+        store: OperationStore,
+        notices: NoticeStore,
+        recorder: Recorder,
+        *,
+        agent: SupplyAgent | None = None,
+    ):
+        self.agent = agent
         self.recorder = recorder
         super().__init__(store, notices)
 
@@ -191,7 +200,10 @@ class ProfiledService(ConsoleService):
             with self.recorder.phase("scope_check"):
                 grant = principal.grant(event)
             with self.recorder.incident(principal.tenant_id, event):
-                ProfiledWorkflow(self.store, self.recorder).run(
+                planner: Planner = (
+                    self.agent.planner(principal.tenant_id, event) if self.agent else allocate
+                )
+                ProfiledWorkflow(self.store, self.recorder, planner).run(
                     grant, event, "console-" + secrets.token_hex(12)
                 )
                 return self.board(principal, event)
@@ -229,7 +241,13 @@ class ProfiledHTTP:
 
 
 def application(
-    connect: ConnectionFactory, recorder: Recorder, *, origin: str, trial_id: str, clock: Any = None
+    connect: ConnectionFactory,
+    recorder: Recorder,
+    *,
+    origin: str,
+    trial_id: str,
+    clock: Any = None,
+    agent: SupplyAgent | None = None,
 ) -> ASGIApp:
     with recorder.phase("startup"):
         app = create_app(
@@ -237,6 +255,7 @@ def application(
                 ProfiledStore(connect, recorder, clock=clock),
                 ProfiledNotices(connect, recorder),
                 recorder,
+                agent=agent,
             ),
             ProfiledAuth(connect, recorder),
             origin=origin,

@@ -1,0 +1,1135 @@
+{
+  "incidents_per_mode": 128,
+  "modes": {
+    "always_clear": {
+      "mean_savings_interval_sim": {
+        "hours_full_trust": [
+          7.3,
+          58.12
+        ],
+        "hours_only": [
+          0.0,
+          0.0
+        ],
+        "v2": [
+          15.16,
+          72.93
+        ],
+        "wait": [
+          98.75,
+          209.38
+        ]
+      },
+      "totals": {
+        "hours_full_trust": {
+          "changes": 229,
+          "delay_minor": 29732500,
+          "intervention_minor": 4734000,
+          "losses": 52,
+          "paid": 798,
+          "reads": 256,
+          "shipments": 1536,
+          "ties": 0,
+          "total_minor": 34466500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 76,
+          "worst_excess_minor": 80500,
+          "wrong_signals": 161
+        },
+        "hours_only": {
+          "changes": 0,
+          "delay_minor": 31137000,
+          "intervention_minor": 2904000,
+          "losses": 40,
+          "paid": 363,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 5,
+          "total_minor": 34041000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 83,
+          "worst_excess_minor": 64500,
+          "wrong_signals": 0
+        },
+        "trust_only": {
+          "changes": 0,
+          "delay_minor": 30249500,
+          "intervention_minor": 3670000,
+          "losses": 43,
+          "paid": 515,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 0,
+          "total_minor": 33919500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 85,
+          "worst_excess_minor": 77000,
+          "wrong_signals": 0
+        },
+        "v2": {
+          "changes": 217,
+          "delay_minor": 29044000,
+          "intervention_minor": 5570000,
+          "losses": 55,
+          "paid": 871,
+          "reads": 255,
+          "shipments": 1536,
+          "ties": 1,
+          "total_minor": 34614000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 72,
+          "worst_excess_minor": 82500,
+          "wrong_signals": 156
+        },
+        "v2_prior": {
+          "changes": 0,
+          "delay_minor": 30249500,
+          "intervention_minor": 3670000,
+          "losses": 43,
+          "paid": 515,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 0,
+          "total_minor": 33919500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 85,
+          "worst_excess_minor": 77000,
+          "wrong_signals": 0
+        },
+        "v3": {
+          "changes": 0,
+          "delay_minor": 31137000,
+          "intervention_minor": 2904000,
+          "losses": 40,
+          "paid": 363,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 5,
+          "total_minor": 34041000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 83,
+          "worst_excess_minor": 64500,
+          "wrong_signals": 0
+        },
+        "wait": {
+          "changes": 0,
+          "delay_minor": 36002000,
+          "intervention_minor": 0,
+          "losses": 0,
+          "paid": 0,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 128,
+          "total_minor": 36002000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 0,
+          "worst_excess_minor": 0,
+          "wrong_signals": 0
+        }
+      }
+    },
+    "flat": {
+      "mean_savings_interval_sim": {
+        "hours_full_trust": [
+          6.64,
+          25.86
+        ],
+        "hours_only": [
+          0.31,
+          8.83
+        ],
+        "v2": [
+          32.03,
+          70.08
+        ],
+        "wait": [
+          0.31,
+          8.83
+        ]
+      },
+      "totals": {
+        "hours_full_trust": {
+          "changes": 122,
+          "delay_minor": 19329000,
+          "intervention_minor": 766000,
+          "losses": 46,
+          "paid": 383,
+          "reads": 256,
+          "shipments": 1536,
+          "ties": 43,
+          "total_minor": 20095000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 39,
+          "worst_excess_minor": 19000,
+          "wrong_signals": 73
+        },
+        "hours_only": {
+          "changes": 0,
+          "delay_minor": 19948000,
+          "intervention_minor": 0,
+          "losses": 0,
+          "paid": 0,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 128,
+          "total_minor": 19948000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 0,
+          "worst_excess_minor": 0,
+          "wrong_signals": 0
+        },
+        "trust_only": {
+          "changes": 43,
+          "delay_minor": 19469000,
+          "intervention_minor": 476000,
+          "losses": 10,
+          "paid": 142,
+          "reads": 115,
+          "shipments": 1536,
+          "ties": 89,
+          "total_minor": 19945000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 29,
+          "worst_excess_minor": 28000,
+          "wrong_signals": 12
+        },
+        "v2": {
+          "changes": 122,
+          "delay_minor": 18002000,
+          "intervention_minor": 2532000,
+          "losses": 53,
+          "paid": 432,
+          "reads": 256,
+          "shipments": 1536,
+          "ties": 44,
+          "total_minor": 20534000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 31,
+          "worst_excess_minor": 41000,
+          "wrong_signals": 71
+        },
+        "v2_prior": {
+          "changes": 0,
+          "delay_minor": 19948000,
+          "intervention_minor": 0,
+          "losses": 0,
+          "paid": 0,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 128,
+          "total_minor": 19948000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 0,
+          "worst_excess_minor": 0,
+          "wrong_signals": 0
+        },
+        "v3": {
+          "changes": 43,
+          "delay_minor": 19654000,
+          "intervention_minor": 234000,
+          "losses": 8,
+          "paid": 117,
+          "reads": 115,
+          "shipments": 1536,
+          "ties": 92,
+          "total_minor": 19888000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 28,
+          "worst_excess_minor": 11000,
+          "wrong_signals": 12
+        },
+        "wait": {
+          "changes": 0,
+          "delay_minor": 19948000,
+          "intervention_minor": 0,
+          "losses": 0,
+          "paid": 0,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 128,
+          "total_minor": 19948000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 0,
+          "worst_excess_minor": 0,
+          "wrong_signals": 0
+        }
+      }
+    },
+    "inverted": {
+      "mean_savings_interval_sim": {
+        "hours_full_trust": [
+          188.01,
+          261.95
+        ],
+        "hours_only": [
+          0.0,
+          0.0
+        ],
+        "v2": [
+          112.73,
+          164.77
+        ],
+        "wait": [
+          98.75,
+          209.38
+        ]
+      },
+      "totals": {
+        "hours_full_trust": {
+          "changes": 218,
+          "delay_minor": 33721000,
+          "intervention_minor": 3188000,
+          "losses": 74,
+          "paid": 532,
+          "reads": 256,
+          "shipments": 1536,
+          "ties": 14,
+          "total_minor": 36909000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 40,
+          "worst_excess_minor": 80500,
+          "wrong_signals": 234
+        },
+        "hours_only": {
+          "changes": 0,
+          "delay_minor": 31137000,
+          "intervention_minor": 2904000,
+          "losses": 40,
+          "paid": 363,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 5,
+          "total_minor": 34041000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 83,
+          "worst_excess_minor": 64500,
+          "wrong_signals": 0
+        },
+        "trust_only": {
+          "changes": 0,
+          "delay_minor": 30249500,
+          "intervention_minor": 3670000,
+          "losses": 43,
+          "paid": 515,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 0,
+          "total_minor": 33919500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 85,
+          "worst_excess_minor": 77000,
+          "wrong_signals": 0
+        },
+        "v2": {
+          "changes": 196,
+          "delay_minor": 31430000,
+          "intervention_minor": 4384000,
+          "losses": 65,
+          "paid": 653,
+          "reads": 255,
+          "shipments": 1536,
+          "ties": 2,
+          "total_minor": 35814000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 61,
+          "worst_excess_minor": 82500,
+          "wrong_signals": 229
+        },
+        "v2_prior": {
+          "changes": 0,
+          "delay_minor": 30249500,
+          "intervention_minor": 3670000,
+          "losses": 43,
+          "paid": 515,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 0,
+          "total_minor": 33919500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 85,
+          "worst_excess_minor": 77000,
+          "wrong_signals": 0
+        },
+        "v3": {
+          "changes": 0,
+          "delay_minor": 31137000,
+          "intervention_minor": 2904000,
+          "losses": 40,
+          "paid": 363,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 5,
+          "total_minor": 34041000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 83,
+          "worst_excess_minor": 64500,
+          "wrong_signals": 0
+        },
+        "wait": {
+          "changes": 0,
+          "delay_minor": 36002000,
+          "intervention_minor": 0,
+          "losses": 0,
+          "paid": 0,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 128,
+          "total_minor": 36002000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 0,
+          "worst_excess_minor": 0,
+          "wrong_signals": 0
+        }
+      }
+    },
+    "missing": {
+      "mean_savings_interval_sim": {
+        "hours_full_trust": [
+          0.0,
+          0.0
+        ],
+        "hours_only": [
+          0.0,
+          0.0
+        ],
+        "v2": [
+          -25.51,
+          6.09
+        ],
+        "wait": [
+          98.75,
+          209.38
+        ]
+      },
+      "totals": {
+        "hours_full_trust": {
+          "changes": 0,
+          "delay_minor": 31137000,
+          "intervention_minor": 2904000,
+          "losses": 40,
+          "paid": 363,
+          "reads": 256,
+          "shipments": 1536,
+          "ties": 5,
+          "total_minor": 34041000,
+          "unobserved": 256,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 83,
+          "worst_excess_minor": 64500,
+          "wrong_signals": 0
+        },
+        "hours_only": {
+          "changes": 0,
+          "delay_minor": 31137000,
+          "intervention_minor": 2904000,
+          "losses": 40,
+          "paid": 363,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 5,
+          "total_minor": 34041000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 83,
+          "worst_excess_minor": 64500,
+          "wrong_signals": 0
+        },
+        "trust_only": {
+          "changes": 0,
+          "delay_minor": 30249500,
+          "intervention_minor": 3670000,
+          "losses": 43,
+          "paid": 515,
+          "reads": 180,
+          "shipments": 1536,
+          "ties": 0,
+          "total_minor": 33919500,
+          "unobserved": 180,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 85,
+          "worst_excess_minor": 77000,
+          "wrong_signals": 0
+        },
+        "v2": {
+          "changes": 0,
+          "delay_minor": 30249500,
+          "intervention_minor": 3670000,
+          "losses": 43,
+          "paid": 515,
+          "reads": 255,
+          "shipments": 1536,
+          "ties": 0,
+          "total_minor": 33919500,
+          "unobserved": 255,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 85,
+          "worst_excess_minor": 77000,
+          "wrong_signals": 0
+        },
+        "v2_prior": {
+          "changes": 0,
+          "delay_minor": 30249500,
+          "intervention_minor": 3670000,
+          "losses": 43,
+          "paid": 515,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 0,
+          "total_minor": 33919500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 85,
+          "worst_excess_minor": 77000,
+          "wrong_signals": 0
+        },
+        "v3": {
+          "changes": 0,
+          "delay_minor": 31137000,
+          "intervention_minor": 2904000,
+          "losses": 40,
+          "paid": 363,
+          "reads": 188,
+          "shipments": 1536,
+          "ties": 5,
+          "total_minor": 34041000,
+          "unobserved": 188,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 83,
+          "worst_excess_minor": 64500,
+          "wrong_signals": 0
+        },
+        "wait": {
+          "changes": 0,
+          "delay_minor": 36002000,
+          "intervention_minor": 0,
+          "losses": 0,
+          "paid": 0,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 128,
+          "total_minor": 36002000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 0,
+          "worst_excess_minor": 0,
+          "wrong_signals": 0
+        }
+      }
+    },
+    "mixed": {
+      "mean_savings_interval_sim": {
+        "hours_full_trust": [
+          -0.74,
+          56.48
+        ],
+        "hours_only": [
+          3.28,
+          44.73
+        ],
+        "v2": [
+          -9.92,
+          37.93
+        ],
+        "wait": [
+          120.27,
+          232.73
+        ]
+      },
+      "totals": {
+        "hours_full_trust": {
+          "changes": 207,
+          "delay_minor": 31524000,
+          "intervention_minor": 2576000,
+          "losses": 31,
+          "paid": 415,
+          "reads": 256,
+          "shipments": 1536,
+          "ties": 19,
+          "total_minor": 34100000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 78,
+          "worst_excess_minor": 54500,
+          "wrong_signals": 71
+        },
+        "hours_only": {
+          "changes": 0,
+          "delay_minor": 31137000,
+          "intervention_minor": 2904000,
+          "losses": 40,
+          "paid": 363,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 5,
+          "total_minor": 34041000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 83,
+          "worst_excess_minor": 64500,
+          "wrong_signals": 0
+        },
+        "trust_only": {
+          "changes": 104,
+          "delay_minor": 29937500,
+          "intervention_minor": 3796000,
+          "losses": 46,
+          "paid": 542,
+          "reads": 175,
+          "shipments": 1536,
+          "ties": 0,
+          "total_minor": 33733500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 82,
+          "worst_excess_minor": 64500,
+          "wrong_signals": 27
+        },
+        "v2": {
+          "changes": 195,
+          "delay_minor": 30078000,
+          "intervention_minor": 3838000,
+          "losses": 40,
+          "paid": 551,
+          "reads": 255,
+          "shipments": 1536,
+          "ties": 4,
+          "total_minor": 33916000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 84,
+          "worst_excess_minor": 51000,
+          "wrong_signals": 67
+        },
+        "v2_prior": {
+          "changes": 0,
+          "delay_minor": 30249500,
+          "intervention_minor": 3670000,
+          "losses": 43,
+          "paid": 515,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 0,
+          "total_minor": 33919500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 85,
+          "worst_excess_minor": 77000,
+          "wrong_signals": 0
+        },
+        "v3": {
+          "changes": 121,
+          "delay_minor": 30872000,
+          "intervention_minor": 2862000,
+          "losses": 32,
+          "paid": 402,
+          "reads": 189,
+          "shipments": 1536,
+          "ties": 7,
+          "total_minor": 33734000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 89,
+          "worst_excess_minor": 54500,
+          "wrong_signals": 30
+        },
+        "wait": {
+          "changes": 0,
+          "delay_minor": 36002000,
+          "intervention_minor": 0,
+          "losses": 0,
+          "paid": 0,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 128,
+          "total_minor": 36002000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 0,
+          "worst_excess_minor": 0,
+          "wrong_signals": 0
+        }
+      }
+    },
+    "noisy": {
+      "mean_savings_interval_sim": {
+        "hours_full_trust": [
+          28.16,
+          96.17
+        ],
+        "hours_only": [
+          -7.46,
+          2.15
+        ],
+        "v2": [
+          6.02,
+          56.21
+        ],
+        "wait": [
+          96.6,
+          207.42
+        ]
+      },
+      "totals": {
+        "hours_full_trust": {
+          "changes": 204,
+          "delay_minor": 32061000,
+          "intervention_minor": 2792000,
+          "losses": 43,
+          "paid": 448,
+          "reads": 256,
+          "shipments": 1536,
+          "ties": 14,
+          "total_minor": 34853000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 71,
+          "worst_excess_minor": 64500,
+          "wrong_signals": 118
+        },
+        "hours_only": {
+          "changes": 0,
+          "delay_minor": 31137000,
+          "intervention_minor": 2904000,
+          "losses": 40,
+          "paid": 363,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 5,
+          "total_minor": 34041000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 83,
+          "worst_excess_minor": 64500,
+          "wrong_signals": 0
+        },
+        "trust_only": {
+          "changes": 14,
+          "delay_minor": 30217500,
+          "intervention_minor": 3732000,
+          "losses": 44,
+          "paid": 528,
+          "reads": 28,
+          "shipments": 1536,
+          "ties": 0,
+          "total_minor": 33949500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 84,
+          "worst_excess_minor": 77000,
+          "wrong_signals": 14
+        },
+        "v2": {
+          "changes": 183,
+          "delay_minor": 30599000,
+          "intervention_minor": 3868000,
+          "losses": 48,
+          "paid": 569,
+          "reads": 255,
+          "shipments": 1536,
+          "ties": 4,
+          "total_minor": 34467000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 76,
+          "worst_excess_minor": 77000,
+          "wrong_signals": 118
+        },
+        "v2_prior": {
+          "changes": 0,
+          "delay_minor": 30249500,
+          "intervention_minor": 3670000,
+          "losses": 43,
+          "paid": 515,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 0,
+          "total_minor": 33919500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 85,
+          "worst_excess_minor": 77000,
+          "wrong_signals": 0
+        },
+        "v3": {
+          "changes": 11,
+          "delay_minor": 31131000,
+          "intervention_minor": 2936000,
+          "losses": 40,
+          "paid": 370,
+          "reads": 20,
+          "shipments": 1536,
+          "ties": 5,
+          "total_minor": 34067000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 83,
+          "worst_excess_minor": 64500,
+          "wrong_signals": 12
+        },
+        "wait": {
+          "changes": 0,
+          "delay_minor": 36002000,
+          "intervention_minor": 0,
+          "losses": 0,
+          "paid": 0,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 128,
+          "total_minor": 36002000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 0,
+          "worst_excess_minor": 0,
+          "wrong_signals": 0
+        }
+      }
+    },
+    "stable": {
+      "mean_savings_interval_sim": {
+        "hours_full_trust": [
+          -18.67,
+          12.07
+        ],
+        "hours_only": [
+          29.49,
+          83.55
+        ],
+        "v2": [
+          -19.69,
+          17.23
+        ],
+        "wait": [
+          158.32,
+          263.24
+        ]
+      },
+      "totals": {
+        "hours_full_trust": {
+          "changes": 207,
+          "delay_minor": 30912500,
+          "intervention_minor": 2368000,
+          "losses": 19,
+          "paid": 377,
+          "reads": 256,
+          "shipments": 1536,
+          "ties": 22,
+          "total_minor": 33280500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 87,
+          "worst_excess_minor": 39500,
+          "wrong_signals": 24
+        },
+        "hours_only": {
+          "changes": 0,
+          "delay_minor": 31137000,
+          "intervention_minor": 2904000,
+          "losses": 40,
+          "paid": 363,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 5,
+          "total_minor": 34041000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 83,
+          "worst_excess_minor": 64500,
+          "wrong_signals": 0
+        },
+        "trust_only": {
+          "changes": 161,
+          "delay_minor": 29744500,
+          "intervention_minor": 3822000,
+          "losses": 37,
+          "paid": 564,
+          "reads": 252,
+          "shipments": 1536,
+          "ties": 2,
+          "total_minor": 33566500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 89,
+          "worst_excess_minor": 64500,
+          "wrong_signals": 21
+        },
+        "v2": {
+          "changes": 192,
+          "delay_minor": 29608000,
+          "intervention_minor": 3698000,
+          "losses": 33,
+          "paid": 538,
+          "reads": 255,
+          "shipments": 1536,
+          "ties": 5,
+          "total_minor": 33306000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 90,
+          "worst_excess_minor": 47000,
+          "wrong_signals": 21
+        },
+        "v2_prior": {
+          "changes": 0,
+          "delay_minor": 30249500,
+          "intervention_minor": 3670000,
+          "losses": 43,
+          "paid": 515,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 0,
+          "total_minor": 33919500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 85,
+          "worst_excess_minor": 77000,
+          "wrong_signals": 0
+        },
+        "v3": {
+          "changes": 183,
+          "delay_minor": 30682500,
+          "intervention_minor": 2634000,
+          "losses": 24,
+          "paid": 393,
+          "reads": 256,
+          "shipments": 1536,
+          "ties": 11,
+          "total_minor": 33316500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 93,
+          "worst_excess_minor": 45000,
+          "wrong_signals": 24
+        },
+        "wait": {
+          "changes": 0,
+          "delay_minor": 36002000,
+          "intervention_minor": 0,
+          "losses": 0,
+          "paid": 0,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 128,
+          "total_minor": 36002000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 0,
+          "worst_excess_minor": 0,
+          "wrong_signals": 0
+        }
+      }
+    },
+    "sudden_flip": {
+      "mean_savings_interval_sim": {
+        "hours_full_trust": [
+          32.66,
+          81.48
+        ],
+        "hours_only": [
+          -185.98,
+          -128.36
+        ],
+        "v2": [
+          -56.48,
+          -3.55
+        ],
+        "wait": [
+          -50.04,
+          44.22
+        ]
+      },
+      "totals": {
+        "hours_full_trust": {
+          "changes": 215,
+          "delay_minor": 33712000,
+          "intervention_minor": 3058000,
+          "losses": 69,
+          "paid": 509,
+          "reads": 256,
+          "shipments": 1536,
+          "ties": 19,
+          "total_minor": 36770000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 40,
+          "worst_excess_minor": 80500,
+          "wrong_signals": 233
+        },
+        "hours_only": {
+          "changes": 0,
+          "delay_minor": 31137000,
+          "intervention_minor": 2904000,
+          "losses": 40,
+          "paid": 363,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 5,
+          "total_minor": 34041000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 83,
+          "worst_excess_minor": 64500,
+          "wrong_signals": 0
+        },
+        "trust_only": {
+          "changes": 178,
+          "delay_minor": 30789000,
+          "intervention_minor": 4454000,
+          "losses": 58,
+          "paid": 667,
+          "reads": 253,
+          "shipments": 1536,
+          "ties": 1,
+          "total_minor": 35243000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 69,
+          "worst_excess_minor": 82500,
+          "wrong_signals": 234
+        },
+        "v2": {
+          "changes": 200,
+          "delay_minor": 31324500,
+          "intervention_minor": 4350000,
+          "losses": 60,
+          "paid": 639,
+          "reads": 255,
+          "shipments": 1536,
+          "ties": 4,
+          "total_minor": 35674500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 64,
+          "worst_excess_minor": 82500,
+          "wrong_signals": 235
+        },
+        "v2_prior": {
+          "changes": 0,
+          "delay_minor": 30249500,
+          "intervention_minor": 3670000,
+          "losses": 43,
+          "paid": 515,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 0,
+          "total_minor": 33919500,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 85,
+          "worst_excess_minor": 77000,
+          "wrong_signals": 0
+        },
+        "v3": {
+          "changes": 197,
+          "delay_minor": 32790000,
+          "intervention_minor": 3264000,
+          "losses": 62,
+          "paid": 516,
+          "reads": 256,
+          "shipments": 1536,
+          "ties": 9,
+          "total_minor": 36054000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 57,
+          "worst_excess_minor": 80500,
+          "wrong_signals": 232
+        },
+        "wait": {
+          "changes": 0,
+          "delay_minor": 36002000,
+          "intervention_minor": 0,
+          "losses": 0,
+          "paid": 0,
+          "reads": 0,
+          "shipments": 1536,
+          "ties": 128,
+          "total_minor": 36002000,
+          "unobserved": 0,
+          "unresolved": 0,
+          "unsafe": 0,
+          "wins": 0,
+          "worst_excess_minor": 0,
+          "wrong_signals": 0
+        }
+      }
+    }
+  },
+  "protocol": "supply-reliability-v3",
+  "release_allowed": false
+}

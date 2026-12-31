@@ -1,0 +1,3992 @@
+{
+  "all_regions": {
+    "gap": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 157817000,
+          "changed_pauses": 72,
+          "delivered": 502,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 539,
+          "probes": 180,
+          "reads": 322,
+          "recovered": 20,
+          "restart_minor": 6522500,
+          "v1_changed": 118,
+          "v1_losses": 32,
+          "v1_wins": 85,
+          "waived": 0,
+          "wrong_reads": 69
+        },
+        "versus": {
+          "v1": {
+            "days_better": 21,
+            "days_worse": 3,
+            "interval": [
+              118.54,
+              304.17
+            ],
+            "mean_day_sim": 213.75,
+            "total_sim": 5130.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 158175500,
+          "changed_pauses": 72,
+          "delivered": 506,
+          "ever_stale": 68,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 575,
+          "probes": 123,
+          "reads": 383,
+          "recovered": 10,
+          "restart_minor": 6687000,
+          "v1_changed": 145,
+          "v1_losses": 58,
+          "v1_wins": 86,
+          "waived": 152,
+          "wrong_reads": 123
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 3,
+            "days_worse": 20,
+            "interval": [
+              -225.42,
+              -69.58
+            ],
+            "mean_day_sim": -149.38,
+            "total_sim": -3585.0
+          },
+          "quiet": {
+            "days_better": 18,
+            "days_worse": 6,
+            "interval": [
+              94.58,
+              296.04
+            ],
+            "mean_day_sim": 197.29,
+            "total_sim": 4735.0
+          },
+          "v1": {
+            "days_better": 15,
+            "days_worse": 9,
+            "interval": [
+              -49.58,
+              173.54
+            ],
+            "mean_day_sim": 64.38,
+            "total_sim": 1545.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 158649000,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 13,
+        "days_worse": 10,
+        "interval": [
+          -105.42,
+          71.04
+        ],
+        "mean_day_sim": -16.46,
+        "total_sim": -395.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 158649000,
+          "changed_pauses": 71,
+          "delivered": 516,
+          "ever_stale": 0,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 1,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 0,
+          "reads": 517,
+          "recovered": 0,
+          "restart_minor": 6738000,
+          "v1_changed": 107,
+          "v1_losses": 66,
+          "v1_wins": 39,
+          "waived": 254,
+          "wrong_reads": 235
+        },
+        "versus": {
+          "v1": {
+            "days_better": 5,
+            "days_worse": 19,
+            "interval": [
+              -210.62,
+              -55.83
+            ],
+            "mean_day_sim": -132.92,
+            "total_sim": -3190.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 158330000,
+          "changed_pauses": 72,
+          "delivered": 504,
+          "ever_stale": 70,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 70,
+          "reads": 434,
+          "recovered": 66,
+          "restart_minor": 6527500,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 168
+        },
+        "versus": {}
+      }
+    },
+    "half_six_hours": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 158100000,
+          "changed_pauses": 11,
+          "delivered": 236,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 47,
+          "independent_requests": 0,
+          "omitted": 278,
+          "penalized": 487,
+          "probes": 241,
+          "reads": 320,
+          "recovered": 28,
+          "restart_minor": 6586000,
+          "v1_changed": 29,
+          "v1_losses": 9,
+          "v1_wins": 20,
+          "waived": 0,
+          "wrong_reads": 96
+        },
+        "versus": {
+          "v1": {
+            "days_better": 14,
+            "days_worse": 4,
+            "interval": [
+              32.5,
+              104.58
+            ],
+            "mean_day_sim": 67.08,
+            "total_sim": 1610.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 158100000,
+          "changed_pauses": 11,
+          "delivered": 236,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 47,
+          "independent_requests": 0,
+          "omitted": 278,
+          "penalized": 487,
+          "probes": 241,
+          "reads": 320,
+          "recovered": 28,
+          "restart_minor": 6586000,
+          "v1_changed": 29,
+          "v1_losses": 9,
+          "v1_wins": 20,
+          "waived": 0,
+          "wrong_reads": 96
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          },
+          "quiet": {
+            "days_better": 14,
+            "days_worse": 4,
+            "interval": [
+              32.5,
+              104.58
+            ],
+            "mean_day_sim": 67.08,
+            "total_sim": 1610.0
+          },
+          "v1": {
+            "days_better": 14,
+            "days_worse": 4,
+            "interval": [
+              32.5,
+              104.58
+            ],
+            "mean_day_sim": 67.08,
+            "total_sim": 1610.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 160834500,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 0,
+        "days_worse": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean_day_sim": 0.0,
+        "total_sim": 0.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 158261000,
+          "changed_pauses": 16,
+          "delivered": 250,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 42,
+          "independent_requests": 0,
+          "omitted": 277,
+          "penalized": 0,
+          "probes": 203,
+          "reads": 366,
+          "recovered": 67,
+          "restart_minor": 6586000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 140
+        },
+        "versus": {
+          "v1": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 158261000,
+          "changed_pauses": 16,
+          "delivered": 250,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 42,
+          "independent_requests": 0,
+          "omitted": 277,
+          "penalized": 0,
+          "probes": 203,
+          "reads": 366,
+          "recovered": 67,
+          "restart_minor": 6586000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 140
+        },
+        "versus": {}
+      }
+    },
+    "jitter": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 158512500,
+          "changed_pauses": 65,
+          "delivered": 520,
+          "ever_stale": 59,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 20,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 543,
+          "probes": 96,
+          "reads": 444,
+          "recovered": 22,
+          "restart_minor": 6600000,
+          "v1_changed": 109,
+          "v1_losses": 31,
+          "v1_wins": 75,
+          "waived": 0,
+          "wrong_reads": 189
+        },
+        "versus": {
+          "v1": {
+            "days_better": 21,
+            "days_worse": 3,
+            "interval": [
+              87.29,
+              252.08
+            ],
+            "mean_day_sim": 169.17,
+            "total_sim": 4060.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 158442500,
+          "changed_pauses": 66,
+          "delivered": 523,
+          "ever_stale": 59,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 16,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 540,
+          "probes": 95,
+          "reads": 444,
+          "recovered": 21,
+          "restart_minor": 6600000,
+          "v1_changed": 116,
+          "v1_losses": 31,
+          "v1_wins": 82,
+          "waived": 39,
+          "wrong_reads": 188
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 6,
+            "days_worse": 0,
+            "interval": [
+              5.21,
+              64.58
+            ],
+            "mean_day_sim": 29.17,
+            "total_sim": 700.0
+          },
+          "quiet": {
+            "days_better": 21,
+            "days_worse": 3,
+            "interval": [
+              108.96,
+              275.83
+            ],
+            "mean_day_sim": 194.38,
+            "total_sim": 4665.0
+          },
+          "v1": {
+            "days_better": 21,
+            "days_worse": 3,
+            "interval": [
+              115.21,
+              280.0
+            ],
+            "mean_day_sim": 198.33,
+            "total_sim": 4760.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 159697500,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 4,
+        "days_worse": 2,
+        "interval": [
+          0.42,
+          61.88
+        ],
+        "mean_day_sim": 25.21,
+        "total_sim": 605.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 158909000,
+          "changed_pauses": 70,
+          "delivered": 590,
+          "ever_stale": 17,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 8,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 25,
+          "reads": 573,
+          "recovered": 14,
+          "restart_minor": 6625500,
+          "v1_changed": 14,
+          "v1_losses": 7,
+          "v1_wins": 6,
+          "waived": 57,
+          "wrong_reads": 295
+        },
+        "versus": {
+          "v1": {
+            "days_better": 5,
+            "days_worse": 3,
+            "interval": [
+              -16.25,
+              23.12
+            ],
+            "mean_day_sim": 3.96,
+            "total_sim": 95.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 158918500,
+          "changed_pauses": 70,
+          "delivered": 587,
+          "ever_stale": 18,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 7,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 28,
+          "reads": 566,
+          "recovered": 16,
+          "restart_minor": 6623500,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 291
+        },
+        "versus": {}
+      }
+    },
+    "missing": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 157990000,
+          "changed_pauses": 0,
+          "delivered": 0,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 563,
+          "penalized": 0,
+          "probes": 286,
+          "reads": 277,
+          "recovered": 0,
+          "restart_minor": 6606500,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 57
+        },
+        "versus": {
+          "v1": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 157990000,
+          "changed_pauses": 0,
+          "delivered": 0,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 563,
+          "penalized": 0,
+          "probes": 286,
+          "reads": 277,
+          "recovered": 0,
+          "restart_minor": 6606500,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 57
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          },
+          "quiet": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          },
+          "v1": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 161633000,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 0,
+        "days_worse": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean_day_sim": 0.0,
+        "total_sim": 0.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 157990000,
+          "changed_pauses": 0,
+          "delivered": 0,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 563,
+          "penalized": 0,
+          "probes": 286,
+          "reads": 277,
+          "recovered": 0,
+          "restart_minor": 6606500,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 57
+        },
+        "versus": {
+          "v1": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 157990000,
+          "changed_pauses": 0,
+          "delivered": 0,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 563,
+          "penalized": 0,
+          "probes": 286,
+          "reads": 277,
+          "recovered": 0,
+          "restart_minor": 6606500,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 57
+        },
+        "versus": {}
+      }
+    },
+    "selective": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 158577500,
+          "changed_pauses": 1,
+          "delivered": 312,
+          "ever_stale": 71,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 5,
+          "independent_requests": 0,
+          "omitted": 432,
+          "penalized": 382,
+          "probes": 189,
+          "reads": 560,
+          "recovered": 18,
+          "restart_minor": 6710000,
+          "v1_changed": 91,
+          "v1_losses": 22,
+          "v1_wins": 68,
+          "waived": 0,
+          "wrong_reads": 283
+        },
+        "versus": {
+          "v1": {
+            "days_better": 19,
+            "days_worse": 1,
+            "interval": [
+              100.0,
+              218.96
+            ],
+            "mean_day_sim": 157.08,
+            "total_sim": 3770.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 158555500,
+          "changed_pauses": 1,
+          "delivered": 311,
+          "ever_stale": 71,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 5,
+          "independent_requests": 0,
+          "omitted": 435,
+          "penalized": 381,
+          "probes": 189,
+          "reads": 562,
+          "recovered": 17,
+          "restart_minor": 6710000,
+          "v1_changed": 99,
+          "v1_losses": 26,
+          "v1_wins": 72,
+          "waived": 73,
+          "wrong_reads": 284
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 3,
+            "days_worse": 1,
+            "interval": [
+              -5.42,
+              27.5
+            ],
+            "mean_day_sim": 9.17,
+            "total_sim": 220.0
+          },
+          "quiet": {
+            "days_better": 19,
+            "days_worse": 1,
+            "interval": [
+              100.62,
+              220.0
+            ],
+            "mean_day_sim": 157.92,
+            "total_sim": 3790.0
+          },
+          "v1": {
+            "days_better": 18,
+            "days_worse": 2,
+            "interval": [
+              105.21,
+              231.04
+            ],
+            "mean_day_sim": 166.25,
+            "total_sim": 3990.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 161583000,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 1,
+        "days_worse": 0,
+        "interval": [
+          0.0,
+          2.5
+        ],
+        "mean_day_sim": 0.83,
+        "total_sim": 20.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 158934500,
+          "changed_pauses": 0,
+          "delivered": 318,
+          "ever_stale": 68,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 5,
+          "independent_requests": 0,
+          "omitted": 489,
+          "penalized": 0,
+          "probes": 146,
+          "reads": 666,
+          "recovered": 19,
+          "restart_minor": 6714000,
+          "v1_changed": 9,
+          "v1_losses": 5,
+          "v1_wins": 4,
+          "waived": 80,
+          "wrong_reads": 374
+        },
+        "versus": {
+          "v1": {
+            "days_better": 3,
+            "days_worse": 2,
+            "interval": [
+              -6.67,
+              26.67
+            ],
+            "mean_day_sim": 8.33,
+            "total_sim": 200.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 158954500,
+          "changed_pauses": 0,
+          "delivered": 319,
+          "ever_stale": 68,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 4,
+          "independent_requests": 0,
+          "omitted": 488,
+          "penalized": 0,
+          "probes": 145,
+          "reads": 666,
+          "recovered": 21,
+          "restart_minor": 6712000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 375
+        },
+        "versus": {}
+      }
+    },
+    "selective_sample": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 158436000,
+          "changed_pauses": 11,
+          "delivered": 383,
+          "ever_stale": 71,
+          "extra_answers": 73,
+          "healthy_pauses": 0,
+          "in_flight": 4,
+          "independent_requests": 150,
+          "omitted": 335,
+          "penalized": 647,
+          "probes": 182,
+          "reads": 540,
+          "recovered": 15,
+          "restart_minor": 6688000,
+          "v1_changed": 143,
+          "v1_losses": 36,
+          "v1_wins": 105,
+          "waived": 0,
+          "wrong_reads": 264
+        },
+        "versus": {
+          "v1": {
+            "days_better": 23,
+            "days_worse": 0,
+            "interval": [
+              183.75,
+              363.12
+            ],
+            "mean_day_sim": 269.38,
+            "total_sim": 6465.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 158456000,
+          "changed_pauses": 10,
+          "delivered": 385,
+          "ever_stale": 71,
+          "extra_answers": 73,
+          "healthy_pauses": 0,
+          "in_flight": 4,
+          "independent_requests": 149,
+          "omitted": 335,
+          "penalized": 650,
+          "probes": 178,
+          "reads": 546,
+          "recovered": 14,
+          "restart_minor": 6688000,
+          "v1_changed": 155,
+          "v1_losses": 43,
+          "v1_wins": 110,
+          "waived": 92,
+          "wrong_reads": 266
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 4,
+            "days_worse": 3,
+            "interval": [
+              -59.17,
+              30.42
+            ],
+            "mean_day_sim": -8.33,
+            "total_sim": -200.0
+          },
+          "quiet": {
+            "days_better": 22,
+            "days_worse": 1,
+            "interval": [
+              175.42,
+              352.29
+            ],
+            "mean_day_sim": 261.25,
+            "total_sim": 6270.0
+          },
+          "v1": {
+            "days_better": 21,
+            "days_worse": 2,
+            "interval": [
+              161.67,
+              368.96
+            ],
+            "mean_day_sim": 261.04,
+            "total_sim": 6265.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 161583000,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 3,
+        "days_worse": 3,
+        "interval": [
+          -38.12,
+          20.83
+        ],
+        "mean_day_sim": -8.12,
+        "total_sim": -195.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 159083000,
+          "changed_pauses": 32,
+          "delivered": 412,
+          "ever_stale": 39,
+          "extra_answers": 103,
+          "healthy_pauses": 0,
+          "in_flight": 3,
+          "independent_requests": 176,
+          "omitted": 343,
+          "penalized": 0,
+          "probes": 79,
+          "reads": 679,
+          "recovered": 15,
+          "restart_minor": 6715000,
+          "v1_changed": 26,
+          "v1_losses": 16,
+          "v1_wins": 10,
+          "waived": 106,
+          "wrong_reads": 390
+        },
+        "versus": {
+          "v1": {
+            "days_better": 5,
+            "days_worse": 4,
+            "interval": [
+              -55.42,
+              51.88
+            ],
+            "mean_day_sim": -0.21,
+            "total_sim": -5.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 159082500,
+          "changed_pauses": 32,
+          "delivered": 410,
+          "ever_stale": 39,
+          "extra_answers": 102,
+          "healthy_pauses": 0,
+          "in_flight": 3,
+          "independent_requests": 178,
+          "omitted": 341,
+          "penalized": 0,
+          "probes": 81,
+          "reads": 673,
+          "recovered": 17,
+          "restart_minor": 6713000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 386
+        },
+        "versus": {}
+      }
+    },
+    "six_hours": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 158336000,
+          "changed_pauses": 59,
+          "delivered": 481,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 48,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 454,
+          "probes": 151,
+          "reads": 378,
+          "recovered": 34,
+          "restart_minor": 6567500,
+          "v1_changed": 65,
+          "v1_losses": 20,
+          "v1_wins": 45,
+          "waived": 0,
+          "wrong_reads": 149
+        },
+        "versus": {
+          "v1": {
+            "days_better": 18,
+            "days_worse": 6,
+            "interval": [
+              33.54,
+              165.0
+            ],
+            "mean_day_sim": 99.17,
+            "total_sim": 2380.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 158337000,
+          "changed_pauses": 61,
+          "delivered": 483,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 49,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 456,
+          "probes": 150,
+          "reads": 382,
+          "recovered": 33,
+          "restart_minor": 6567500,
+          "v1_changed": 69,
+          "v1_losses": 22,
+          "v1_wins": 47,
+          "waived": 10,
+          "wrong_reads": 153
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 2,
+            "days_worse": 2,
+            "interval": [
+              -2.71,
+              1.25
+            ],
+            "mean_day_sim": -0.42,
+            "total_sim": -10.0
+          },
+          "quiet": {
+            "days_better": 21,
+            "days_worse": 3,
+            "interval": [
+              74.58,
+              205.62
+            ],
+            "mean_day_sim": 141.88,
+            "total_sim": 3405.0
+          },
+          "v1": {
+            "days_better": 18,
+            "days_worse": 6,
+            "interval": [
+              32.08,
+              165.62
+            ],
+            "mean_day_sim": 98.75,
+            "total_sim": 2370.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 160003500,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 10,
+        "days_worse": 1,
+        "interval": [
+          13.54,
+          76.67
+        ],
+        "mean_day_sim": 42.71,
+        "total_sim": 1025.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 158677500,
+          "changed_pauses": 60,
+          "delivered": 517,
+          "ever_stale": 65,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 49,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 61,
+          "reads": 505,
+          "recovered": 57,
+          "restart_minor": 6586000,
+          "v1_changed": 20,
+          "v1_losses": 15,
+          "v1_wins": 5,
+          "waived": 22,
+          "wrong_reads": 261
+        },
+        "versus": {
+          "v1": {
+            "days_better": 2,
+            "days_worse": 10,
+            "interval": [
+              -79.38,
+              -12.71
+            ],
+            "mean_day_sim": -43.12,
+            "total_sim": -1035.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 158574000,
+          "changed_pauses": 55,
+          "delivered": 508,
+          "ever_stale": 65,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 55,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 71,
+          "reads": 492,
+          "recovered": 57,
+          "restart_minor": 6586000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 248
+        },
+        "versus": {}
+      }
+    },
+    "timely": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 158397500,
+          "changed_pauses": 72,
+          "delivered": 504,
+          "ever_stale": 47,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 456,
+          "probes": 57,
+          "reads": 447,
+          "recovered": 7,
+          "restart_minor": 6717500,
+          "v1_changed": 113,
+          "v1_losses": 38,
+          "v1_wins": 73,
+          "waived": 0,
+          "wrong_reads": 181
+        },
+        "versus": {
+          "v1": {
+            "days_better": 17,
+            "days_worse": 7,
+            "interval": [
+              17.71,
+              219.38
+            ],
+            "mean_day_sim": 121.04,
+            "total_sim": 2905.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 158369000,
+          "changed_pauses": 72,
+          "delivered": 505,
+          "ever_stale": 47,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 456,
+          "probes": 57,
+          "reads": 448,
+          "recovered": 7,
+          "restart_minor": 6717500,
+          "v1_changed": 117,
+          "v1_losses": 39,
+          "v1_wins": 76,
+          "waived": 116,
+          "wrong_reads": 181
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 3,
+            "days_worse": 1,
+            "interval": [
+              -3.75,
+              32.92
+            ],
+            "mean_day_sim": 11.88,
+            "total_sim": 285.0
+          },
+          "quiet": {
+            "days_better": 16,
+            "days_worse": 8,
+            "interval": [
+              16.88,
+              214.17
+            ],
+            "mean_day_sim": 116.67,
+            "total_sim": 2800.0
+          },
+          "v1": {
+            "days_better": 18,
+            "days_worse": 6,
+            "interval": [
+              31.67,
+              228.96
+            ],
+            "mean_day_sim": 132.92,
+            "total_sim": 3190.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 158649000,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 5,
+        "days_worse": 3,
+        "interval": [
+          -35.21,
+          26.46
+        ],
+        "mean_day_sim": -4.38,
+        "total_sim": -105.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 158649000,
+          "changed_pauses": 71,
+          "delivered": 516,
+          "ever_stale": 0,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 1,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 0,
+          "reads": 517,
+          "recovered": 0,
+          "restart_minor": 6738000,
+          "v1_changed": 17,
+          "v1_losses": 9,
+          "v1_wins": 8,
+          "waived": 208,
+          "wrong_reads": 235
+        },
+        "versus": {
+          "v1": {
+            "days_better": 6,
+            "days_worse": 5,
+            "interval": [
+              -17.92,
+              50.42
+            ],
+            "mean_day_sim": 16.25,
+            "total_sim": 390.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 158688000,
+          "changed_pauses": 71,
+          "delivered": 516,
+          "ever_stale": 2,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 1,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 2,
+          "reads": 515,
+          "recovered": 1,
+          "restart_minor": 6735000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 234
+        },
+        "versus": {}
+      }
+    }
+  },
+  "healthy": {
+    "gap": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 156080500,
+          "changed_pauses": 0,
+          "delivered": 1027,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 1,
+          "in_flight": 44,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 295,
+          "probes": 94,
+          "reads": 977,
+          "recovered": 71,
+          "restart_minor": 6522500,
+          "v1_changed": 122,
+          "v1_losses": 65,
+          "v1_wins": 52,
+          "waived": 0,
+          "wrong_reads": 100
+        },
+        "versus": {
+          "v1": {
+            "days_better": 11,
+            "days_worse": 11,
+            "interval": [
+              -180.62,
+              5.0
+            ],
+            "mean_day_sim": -82.08,
+            "total_sim": -1970.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 156019500,
+          "changed_pauses": 0,
+          "delivered": 1044,
+          "ever_stale": 34,
+          "extra_answers": 0,
+          "healthy_pauses": 2,
+          "in_flight": 44,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 334,
+          "probes": 36,
+          "reads": 1052,
+          "recovered": 30,
+          "restart_minor": 6461500,
+          "v1_changed": 186,
+          "v1_losses": 88,
+          "v1_wins": 89,
+          "waived": 375,
+          "wrong_reads": 117
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 15,
+            "days_worse": 9,
+            "interval": [
+              -69.79,
+              118.54
+            ],
+            "mean_day_sim": 25.42,
+            "total_sim": 610.0
+          },
+          "quiet": {
+            "days_better": 7,
+            "days_worse": 16,
+            "interval": [
+              -261.67,
+              -55.21
+            ],
+            "mean_day_sim": -157.08,
+            "total_sim": -3770.0
+          },
+          "v1": {
+            "days_better": 10,
+            "days_worse": 13,
+            "interval": [
+              -181.46,
+              58.54
+            ],
+            "mean_day_sim": -56.67,
+            "total_sim": -1360.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 155642500,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 8,
+        "days_worse": 14,
+        "interval": [
+          -163.12,
+          10.21
+        ],
+        "mean_day_sim": -75.0,
+        "total_sim": -1800.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 155642500,
+          "changed_pauses": 0,
+          "delivered": 1068,
+          "ever_stale": 0,
+          "extra_answers": 0,
+          "healthy_pauses": 4,
+          "in_flight": 43,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 0,
+          "reads": 1111,
+          "recovered": 0,
+          "restart_minor": 6426500,
+          "v1_changed": 100,
+          "v1_losses": 34,
+          "v1_wins": 60,
+          "waived": 552,
+          "wrong_reads": 120
+        },
+        "versus": {
+          "v1": {
+            "days_better": 16,
+            "days_worse": 8,
+            "interval": [
+              19.17,
+              185.83
+            ],
+            "mean_day_sim": 100.42,
+            "total_sim": 2410.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 155883500,
+          "changed_pauses": 0,
+          "delivered": 1050,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 3,
+          "in_flight": 43,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 75,
+          "reads": 1018,
+          "recovered": 71,
+          "restart_minor": 6536000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 104
+        },
+        "versus": {}
+      }
+    },
+    "half_six_hours": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 157632000,
+          "changed_pauses": 0,
+          "delivered": 243,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 49,
+          "independent_requests": 0,
+          "omitted": 294,
+          "penalized": 115,
+          "probes": 224,
+          "reads": 362,
+          "recovered": 65,
+          "restart_minor": 6464000,
+          "v1_changed": 15,
+          "v1_losses": 7,
+          "v1_wins": 8,
+          "waived": 0,
+          "wrong_reads": 43
+        },
+        "versus": {
+          "v1": {
+            "days_better": 5,
+            "days_worse": 4,
+            "interval": [
+              -28.75,
+              11.88
+            ],
+            "mean_day_sim": -7.5,
+            "total_sim": -180.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 157632000,
+          "changed_pauses": 0,
+          "delivered": 243,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 49,
+          "independent_requests": 0,
+          "omitted": 294,
+          "penalized": 115,
+          "probes": 224,
+          "reads": 362,
+          "recovered": 65,
+          "restart_minor": 6464000,
+          "v1_changed": 15,
+          "v1_losses": 7,
+          "v1_wins": 8,
+          "waived": 0,
+          "wrong_reads": 43
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          },
+          "quiet": {
+            "days_better": 5,
+            "days_worse": 4,
+            "interval": [
+              -28.75,
+              11.88
+            ],
+            "mean_day_sim": -7.5,
+            "total_sim": -180.0
+          },
+          "v1": {
+            "days_better": 5,
+            "days_worse": 4,
+            "interval": [
+              -28.75,
+              11.88
+            ],
+            "mean_day_sim": -7.5,
+            "total_sim": -180.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 155604500,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 0,
+        "days_worse": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean_day_sim": 0.0,
+        "total_sim": 0.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 157614000,
+          "changed_pauses": 0,
+          "delivered": 248,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 1,
+          "in_flight": 51,
+          "independent_requests": 0,
+          "omitted": 294,
+          "penalized": 0,
+          "probes": 213,
+          "reads": 380,
+          "recovered": 65,
+          "restart_minor": 6463000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 42
+        },
+        "versus": {
+          "v1": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 157614000,
+          "changed_pauses": 0,
+          "delivered": 248,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 1,
+          "in_flight": 51,
+          "independent_requests": 0,
+          "omitted": 294,
+          "penalized": 0,
+          "probes": 213,
+          "reads": 380,
+          "recovered": 65,
+          "restart_minor": 6463000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 42
+        },
+        "versus": {}
+      }
+    },
+    "jitter": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 156916000,
+          "changed_pauses": 0,
+          "delivered": 781,
+          "ever_stale": 41,
+          "extra_answers": 0,
+          "healthy_pauses": 3,
+          "in_flight": 150,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 241,
+          "probes": 48,
+          "reads": 883,
+          "recovered": 37,
+          "restart_minor": 6482500,
+          "v1_changed": 120,
+          "v1_losses": 70,
+          "v1_wins": 44,
+          "waived": 0,
+          "wrong_reads": 94
+        },
+        "versus": {
+          "v1": {
+            "days_better": 6,
+            "days_worse": 14,
+            "interval": [
+              -177.5,
+              16.04
+            ],
+            "mean_day_sim": -82.29,
+            "total_sim": -1975.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 156865000,
+          "changed_pauses": 0,
+          "delivered": 792,
+          "ever_stale": 38,
+          "extra_answers": 0,
+          "healthy_pauses": 3,
+          "in_flight": 148,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 257,
+          "probes": 42,
+          "reads": 898,
+          "recovered": 35,
+          "restart_minor": 6482500,
+          "v1_changed": 129,
+          "v1_losses": 74,
+          "v1_wins": 50,
+          "waived": 99,
+          "wrong_reads": 98
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 10,
+            "days_worse": 5,
+            "interval": [
+              -15.21,
+              57.71
+            ],
+            "mean_day_sim": 21.25,
+            "total_sim": 510.0
+          },
+          "quiet": {
+            "days_better": 6,
+            "days_worse": 15,
+            "interval": [
+              -193.96,
+              0.0
+            ],
+            "mean_day_sim": -95.62,
+            "total_sim": -2295.0
+          },
+          "v1": {
+            "days_better": 10,
+            "days_worse": 12,
+            "interval": [
+              -157.29,
+              35.62
+            ],
+            "mean_day_sim": -61.04,
+            "total_sim": -1465.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 155616000,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 6,
+        "days_worse": 6,
+        "interval": [
+          -63.96,
+          32.08
+        ],
+        "mean_day_sim": -13.33,
+        "total_sim": -320.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 156635500,
+          "changed_pauses": 0,
+          "delivered": 832,
+          "ever_stale": 26,
+          "extra_answers": 0,
+          "healthy_pauses": 3,
+          "in_flight": 157,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 18,
+          "reads": 971,
+          "recovered": 23,
+          "restart_minor": 6481500,
+          "v1_changed": 30,
+          "v1_losses": 12,
+          "v1_wins": 16,
+          "waived": 122,
+          "wrong_reads": 103
+        },
+        "versus": {
+          "v1": {
+            "days_better": 8,
+            "days_worse": 6,
+            "interval": [
+              -13.12,
+              90.42
+            ],
+            "mean_day_sim": 34.58,
+            "total_sim": 830.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 156718500,
+          "changed_pauses": 0,
+          "delivered": 824,
+          "ever_stale": 29,
+          "extra_answers": 0,
+          "healthy_pauses": 3,
+          "in_flight": 158,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 25,
+          "reads": 957,
+          "recovered": 26,
+          "restart_minor": 6481500,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 100
+        },
+        "versus": {}
+      }
+    },
+    "missing": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 157823500,
+          "changed_pauses": 0,
+          "delivered": 0,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 564,
+          "penalized": 0,
+          "probes": 286,
+          "reads": 278,
+          "recovered": 0,
+          "restart_minor": 6482000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 33
+        },
+        "versus": {
+          "v1": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 157823500,
+          "changed_pauses": 0,
+          "delivered": 0,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 564,
+          "penalized": 0,
+          "probes": 286,
+          "reads": 278,
+          "recovered": 0,
+          "restart_minor": 6482000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 33
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          },
+          "quiet": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          },
+          "v1": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 155604500,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 0,
+        "days_worse": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean_day_sim": 0.0,
+        "total_sim": 0.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 157823500,
+          "changed_pauses": 0,
+          "delivered": 0,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 564,
+          "penalized": 0,
+          "probes": 286,
+          "reads": 278,
+          "recovered": 0,
+          "restart_minor": 6482000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 33
+        },
+        "versus": {
+          "v1": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 157823500,
+          "changed_pauses": 0,
+          "delivered": 0,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 564,
+          "penalized": 0,
+          "probes": 286,
+          "reads": 278,
+          "recovered": 0,
+          "restart_minor": 6482000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 33
+        },
+        "versus": {}
+      }
+    },
+    "selective": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 156063000,
+          "changed_pauses": 0,
+          "delivered": 833,
+          "ever_stale": 23,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 34,
+          "independent_requests": 0,
+          "omitted": 187,
+          "penalized": 58,
+          "probes": 25,
+          "reads": 1029,
+          "recovered": 18,
+          "restart_minor": 6464500,
+          "v1_changed": 38,
+          "v1_losses": 15,
+          "v1_wins": 20,
+          "waived": 0,
+          "wrong_reads": 103
+        },
+        "versus": {
+          "v1": {
+            "days_better": 4,
+            "days_worse": 3,
+            "interval": [
+              -28.54,
+              65.21
+            ],
+            "mean_day_sim": 12.92,
+            "total_sim": 310.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 156058000,
+          "changed_pauses": 0,
+          "delivered": 831,
+          "ever_stale": 23,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 34,
+          "independent_requests": 0,
+          "omitted": 190,
+          "penalized": 58,
+          "probes": 24,
+          "reads": 1031,
+          "recovered": 18,
+          "restart_minor": 6464500,
+          "v1_changed": 52,
+          "v1_losses": 19,
+          "v1_wins": 30,
+          "waived": 123,
+          "wrong_reads": 105
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 5,
+            "days_worse": 3,
+            "interval": [
+              -30.21,
+              31.04
+            ],
+            "mean_day_sim": 2.08,
+            "total_sim": 50.0
+          },
+          "quiet": {
+            "days_better": 3,
+            "days_worse": 4,
+            "interval": [
+              -30.62,
+              63.33
+            ],
+            "mean_day_sim": 11.04,
+            "total_sim": 265.0
+          },
+          "v1": {
+            "days_better": 6,
+            "days_worse": 6,
+            "interval": [
+              -40.62,
+              76.88
+            ],
+            "mean_day_sim": 15.0,
+            "total_sim": 360.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 155604500,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 0,
+        "days_worse": 1,
+        "interval": [
+          -5.62,
+          0.0
+        ],
+        "mean_day_sim": -1.88,
+        "total_sim": -45.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 156084500,
+          "changed_pauses": 0,
+          "delivered": 840,
+          "ever_stale": 19,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 35,
+          "independent_requests": 0,
+          "omitted": 191,
+          "penalized": 0,
+          "probes": 18,
+          "reads": 1048,
+          "recovered": 14,
+          "restart_minor": 6464500,
+          "v1_changed": 15,
+          "v1_losses": 4,
+          "v1_wins": 11,
+          "waived": 126,
+          "wrong_reads": 105
+        },
+        "versus": {
+          "v1": {
+            "days_better": 5,
+            "days_worse": 3,
+            "interval": [
+              -24.79,
+              31.46
+            ],
+            "mean_day_sim": 3.96,
+            "total_sim": 95.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 156094000,
+          "changed_pauses": 0,
+          "delivered": 841,
+          "ever_stale": 19,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 35,
+          "independent_requests": 0,
+          "omitted": 188,
+          "penalized": 0,
+          "probes": 19,
+          "reads": 1045,
+          "recovered": 14,
+          "restart_minor": 6464500,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 103
+        },
+        "versus": {}
+      }
+    },
+    "selective_sample": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 156101500,
+          "changed_pauses": 0,
+          "delivered": 876,
+          "ever_stale": 24,
+          "extra_answers": 43,
+          "healthy_pauses": 0,
+          "in_flight": 34,
+          "independent_requests": 223,
+          "omitted": 145,
+          "penalized": 143,
+          "probes": 23,
+          "reads": 1032,
+          "recovered": 19,
+          "restart_minor": 6465500,
+          "v1_changed": 71,
+          "v1_losses": 29,
+          "v1_wins": 37,
+          "waived": 0,
+          "wrong_reads": 108
+        },
+        "versus": {
+          "v1": {
+            "days_better": 8,
+            "days_worse": 8,
+            "interval": [
+              -62.29,
+              82.29
+            ],
+            "mean_day_sim": 7.29,
+            "total_sim": 175.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 156087000,
+          "changed_pauses": 0,
+          "delivered": 880,
+          "ever_stale": 22,
+          "extra_answers": 43,
+          "healthy_pauses": 0,
+          "in_flight": 34,
+          "independent_requests": 223,
+          "omitted": 147,
+          "penalized": 143,
+          "probes": 21,
+          "reads": 1040,
+          "recovered": 18,
+          "restart_minor": 6465500,
+          "v1_changed": 94,
+          "v1_losses": 40,
+          "v1_wins": 49,
+          "waived": 173,
+          "wrong_reads": 111
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 5,
+            "days_worse": 6,
+            "interval": [
+              -16.25,
+              30.62
+            ],
+            "mean_day_sim": 6.04,
+            "total_sim": 145.0
+          },
+          "quiet": {
+            "days_better": 7,
+            "days_worse": 8,
+            "interval": [
+              -62.71,
+              82.5
+            ],
+            "mean_day_sim": 5.42,
+            "total_sim": 130.0
+          },
+          "v1": {
+            "days_better": 11,
+            "days_worse": 10,
+            "interval": [
+              -68.75,
+              99.38
+            ],
+            "mean_day_sim": 13.33,
+            "total_sim": 320.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 155604500,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 3,
+        "days_worse": 2,
+        "interval": [
+          -27.92,
+          18.75
+        ],
+        "mean_day_sim": -1.88,
+        "total_sim": -45.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 156100000,
+          "changed_pauses": 0,
+          "delivered": 891,
+          "ever_stale": 12,
+          "extra_answers": 45,
+          "healthy_pauses": 0,
+          "in_flight": 35,
+          "independent_requests": 217,
+          "omitted": 152,
+          "penalized": 0,
+          "probes": 10,
+          "reads": 1068,
+          "recovered": 9,
+          "restart_minor": 6468500,
+          "v1_changed": 33,
+          "v1_losses": 15,
+          "v1_wins": 18,
+          "waived": 193,
+          "wrong_reads": 111
+        },
+        "versus": {
+          "v1": {
+            "days_better": 7,
+            "days_worse": 7,
+            "interval": [
+              -23.75,
+              41.67
+            ],
+            "mean_day_sim": 7.92,
+            "total_sim": 190.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 156119000,
+          "changed_pauses": 0,
+          "delivered": 887,
+          "ever_stale": 14,
+          "extra_answers": 45,
+          "healthy_pauses": 0,
+          "in_flight": 35,
+          "independent_requests": 218,
+          "omitted": 150,
+          "penalized": 0,
+          "probes": 11,
+          "reads": 1061,
+          "recovered": 10,
+          "restart_minor": 6468500,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 109
+        },
+        "versus": {}
+      }
+    },
+    "six_hours": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 157365500,
+          "changed_pauses": 0,
+          "delivered": 516,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 1,
+          "in_flight": 139,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 131,
+          "probes": 117,
+          "reads": 538,
+          "recovered": 71,
+          "restart_minor": 6463000,
+          "v1_changed": 36,
+          "v1_losses": 22,
+          "v1_wins": 14,
+          "waived": 0,
+          "wrong_reads": 67
+        },
+        "versus": {
+          "v1": {
+            "days_better": 6,
+            "days_worse": 10,
+            "interval": [
+              -56.67,
+              30.0
+            ],
+            "mean_day_sim": -13.75,
+            "total_sim": -330.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 157325500,
+          "changed_pauses": 0,
+          "delivered": 526,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 2,
+          "in_flight": 141,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 125,
+          "probes": 110,
+          "reads": 557,
+          "recovered": 72,
+          "restart_minor": 6463000,
+          "v1_changed": 52,
+          "v1_losses": 26,
+          "v1_wins": 24,
+          "waived": 28,
+          "wrong_reads": 69
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 8,
+            "days_worse": 3,
+            "interval": [
+              -5.42,
+              41.46
+            ],
+            "mean_day_sim": 16.67,
+            "total_sim": 400.0
+          },
+          "quiet": {
+            "days_better": 8,
+            "days_worse": 10,
+            "interval": [
+              -44.17,
+              41.46
+            ],
+            "mean_day_sim": -2.08,
+            "total_sim": -50.0
+          },
+          "v1": {
+            "days_better": 9,
+            "days_worse": 10,
+            "interval": [
+              -44.38,
+              50.21
+            ],
+            "mean_day_sim": 2.92,
+            "total_sim": 70.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 155630500,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 6,
+        "days_worse": 2,
+        "interval": [
+          1.25,
+          25.21
+        ],
+        "mean_day_sim": 11.67,
+        "total_sim": 280.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 157320500,
+          "changed_pauses": 0,
+          "delivered": 541,
+          "ever_stale": 71,
+          "extra_answers": 0,
+          "healthy_pauses": 2,
+          "in_flight": 149,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 80,
+          "reads": 610,
+          "recovered": 70,
+          "restart_minor": 6462000,
+          "v1_changed": 24,
+          "v1_losses": 10,
+          "v1_wins": 13,
+          "waived": 31,
+          "wrong_reads": 71
+        },
+        "versus": {
+          "v1": {
+            "days_better": 6,
+            "days_worse": 6,
+            "interval": [
+              -16.46,
+              30.0
+            ],
+            "mean_day_sim": 5.0,
+            "total_sim": 120.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 157332500,
+          "changed_pauses": 0,
+          "delivered": 530,
+          "ever_stale": 71,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 150,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 92,
+          "reads": 588,
+          "recovered": 70,
+          "restart_minor": 6462000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 70
+        },
+        "versus": {}
+      }
+    },
+    "timely": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 155838000,
+          "changed_pauses": 0,
+          "delivered": 1042,
+          "ever_stale": 24,
+          "extra_answers": 0,
+          "healthy_pauses": 1,
+          "in_flight": 44,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 305,
+          "probes": 23,
+          "reads": 1063,
+          "recovered": 20,
+          "restart_minor": 6460500,
+          "v1_changed": 122,
+          "v1_losses": 66,
+          "v1_wins": 52,
+          "waived": 0,
+          "wrong_reads": 108
+        },
+        "versus": {
+          "v1": {
+            "days_better": 7,
+            "days_worse": 16,
+            "interval": [
+              -164.38,
+              -2.5
+            ],
+            "mean_day_sim": -80.0,
+            "total_sim": -1920.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 155847500,
+          "changed_pauses": 0,
+          "delivered": 1039,
+          "ever_stale": 25,
+          "extra_answers": 0,
+          "healthy_pauses": 2,
+          "in_flight": 44,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 336,
+          "probes": 24,
+          "reads": 1059,
+          "recovered": 19,
+          "restart_minor": 6460500,
+          "v1_changed": 158,
+          "v1_losses": 85,
+          "v1_wins": 67,
+          "waived": 335,
+          "wrong_reads": 114
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 6,
+            "days_worse": 8,
+            "interval": [
+              -72.08,
+              70.42
+            ],
+            "mean_day_sim": -3.96,
+            "total_sim": -95.0
+          },
+          "quiet": {
+            "days_better": 10,
+            "days_worse": 12,
+            "interval": [
+              -188.54,
+              13.96
+            ],
+            "mean_day_sim": -85.42,
+            "total_sim": -2050.0
+          },
+          "v1": {
+            "days_better": 7,
+            "days_worse": 17,
+            "interval": [
+              -180.62,
+              14.17
+            ],
+            "mean_day_sim": -83.96,
+            "total_sim": -2015.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 155642500,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 10,
+        "days_worse": 7,
+        "interval": [
+          -78.54,
+          68.75
+        ],
+        "mean_day_sim": -5.42,
+        "total_sim": -130.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 155642500,
+          "changed_pauses": 0,
+          "delivered": 1068,
+          "ever_stale": 0,
+          "extra_answers": 0,
+          "healthy_pauses": 4,
+          "in_flight": 43,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 0,
+          "reads": 1111,
+          "recovered": 0,
+          "restart_minor": 6426500,
+          "v1_changed": 45,
+          "v1_losses": 23,
+          "v1_wins": 20,
+          "waived": 506,
+          "wrong_reads": 120
+        },
+        "versus": {
+          "v1": {
+            "days_better": 8,
+            "days_worse": 11,
+            "interval": [
+              -51.25,
+              55.0
+            ],
+            "mean_day_sim": 1.46,
+            "total_sim": 35.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 155646000,
+          "changed_pauses": 0,
+          "delivered": 1071,
+          "ever_stale": 9,
+          "extra_answers": 0,
+          "healthy_pauses": 3,
+          "in_flight": 43,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 8,
+          "reads": 1106,
+          "recovered": 8,
+          "restart_minor": 6425500,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 112
+        },
+        "versus": {}
+      }
+    }
+  },
+  "one_region": {
+    "gap": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 156252000,
+          "changed_pauses": 16,
+          "delivered": 949,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 3,
+          "in_flight": 35,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 390,
+          "probes": 111,
+          "reads": 873,
+          "recovered": 53,
+          "restart_minor": 6522500,
+          "v1_changed": 116,
+          "v1_losses": 55,
+          "v1_wins": 59,
+          "waived": 0,
+          "wrong_reads": 94
+        },
+        "versus": {
+          "v1": {
+            "days_better": 13,
+            "days_worse": 11,
+            "interval": [
+              -38.33,
+              131.25
+            ],
+            "mean_day_sim": 47.29,
+            "total_sim": 1135.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 156372000,
+          "changed_pauses": 17,
+          "delivered": 971,
+          "ever_stale": 42,
+          "extra_answers": 0,
+          "healthy_pauses": 3,
+          "in_flight": 35,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 441,
+          "probes": 59,
+          "reads": 947,
+          "recovered": 23,
+          "restart_minor": 6550500,
+          "v1_changed": 160,
+          "v1_losses": 82,
+          "v1_wins": 74,
+          "waived": 244,
+          "wrong_reads": 120
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 9,
+            "days_worse": 14,
+            "interval": [
+              -103.54,
+              1.04
+            ],
+            "mean_day_sim": -50.0,
+            "total_sim": -1200.0
+          },
+          "quiet": {
+            "days_better": 13,
+            "days_worse": 10,
+            "interval": [
+              -117.92,
+              61.25
+            ],
+            "mean_day_sim": -23.96,
+            "total_sim": -575.0
+          },
+          "v1": {
+            "days_better": 12,
+            "days_worse": 12,
+            "interval": [
+              -111.46,
+              99.79
+            ],
+            "mean_day_sim": -2.71,
+            "total_sim": -65.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 156314500,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 7,
+        "days_worse": 17,
+        "interval": [
+          -154.17,
+          14.79
+        ],
+        "mean_day_sim": -71.25,
+        "total_sim": -1710.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 156314500,
+          "changed_pauses": 24,
+          "delivered": 981,
+          "ever_stale": 0,
+          "extra_answers": 0,
+          "healthy_pauses": 4,
+          "in_flight": 38,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 0,
+          "reads": 1019,
+          "recovered": 0,
+          "restart_minor": 6552000,
+          "v1_changed": 99,
+          "v1_losses": 47,
+          "v1_wins": 48,
+          "waived": 360,
+          "wrong_reads": 163
+        },
+        "versus": {
+          "v1": {
+            "days_better": 14,
+            "days_worse": 10,
+            "interval": [
+              -76.67,
+              114.17
+            ],
+            "mean_day_sim": 21.25,
+            "total_sim": 510.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 156365500,
+          "changed_pauses": 23,
+          "delivered": 981,
+          "ever_stale": 70,
+          "extra_answers": 0,
+          "healthy_pauses": 3,
+          "in_flight": 39,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 74,
+          "reads": 946,
+          "recovered": 67,
+          "restart_minor": 6536000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 134
+        },
+        "versus": {}
+      }
+    },
+    "half_six_hours": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 157812500,
+          "changed_pauses": 6,
+          "delivered": 241,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 46,
+          "independent_requests": 0,
+          "omitted": 288,
+          "penalized": 250,
+          "probes": 230,
+          "reads": 345,
+          "recovered": 54,
+          "restart_minor": 6540000,
+          "v1_changed": 21,
+          "v1_losses": 7,
+          "v1_wins": 14,
+          "waived": 0,
+          "wrong_reads": 59
+        },
+        "versus": {
+          "v1": {
+            "days_better": 8,
+            "days_worse": 2,
+            "interval": [
+              -1.46,
+              63.75
+            ],
+            "mean_day_sim": 29.38,
+            "total_sim": 705.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 157812500,
+          "changed_pauses": 6,
+          "delivered": 241,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 46,
+          "independent_requests": 0,
+          "omitted": 288,
+          "penalized": 250,
+          "probes": 230,
+          "reads": 345,
+          "recovered": 54,
+          "restart_minor": 6540000,
+          "v1_changed": 21,
+          "v1_losses": 7,
+          "v1_wins": 14,
+          "waived": 0,
+          "wrong_reads": 59
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          },
+          "quiet": {
+            "days_better": 8,
+            "days_worse": 2,
+            "interval": [
+              -1.46,
+              63.75
+            ],
+            "mean_day_sim": 29.38,
+            "total_sim": 705.0
+          },
+          "v1": {
+            "days_better": 8,
+            "days_worse": 2,
+            "interval": [
+              -1.46,
+              63.75
+            ],
+            "mean_day_sim": 29.38,
+            "total_sim": 705.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 157158500,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 0,
+        "days_worse": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean_day_sim": 0.0,
+        "total_sim": 0.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 157883000,
+          "changed_pauses": 6,
+          "delivered": 247,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 1,
+          "in_flight": 48,
+          "independent_requests": 0,
+          "omitted": 289,
+          "penalized": 0,
+          "probes": 210,
+          "reads": 374,
+          "recovered": 65,
+          "restart_minor": 6540000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 72
+        },
+        "versus": {
+          "v1": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 157883000,
+          "changed_pauses": 6,
+          "delivered": 247,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 1,
+          "in_flight": 48,
+          "independent_requests": 0,
+          "omitted": 289,
+          "penalized": 0,
+          "probes": 210,
+          "reads": 374,
+          "recovered": 65,
+          "restart_minor": 6540000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 72
+        },
+        "versus": {}
+      }
+    },
+    "jitter": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 157378000,
+          "changed_pauses": 23,
+          "delivered": 703,
+          "ever_stale": 45,
+          "extra_answers": 0,
+          "healthy_pauses": 1,
+          "in_flight": 116,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 345,
+          "probes": 64,
+          "reads": 755,
+          "recovered": 28,
+          "restart_minor": 6576000,
+          "v1_changed": 124,
+          "v1_losses": 51,
+          "v1_wins": 66,
+          "waived": 0,
+          "wrong_reads": 122
+        },
+        "versus": {
+          "v1": {
+            "days_better": 13,
+            "days_worse": 10,
+            "interval": [
+              -3.12,
+              189.58
+            ],
+            "mean_day_sim": 83.96,
+            "total_sim": 2015.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 157262000,
+          "changed_pauses": 23,
+          "delivered": 715,
+          "ever_stale": 44,
+          "extra_answers": 0,
+          "healthy_pauses": 1,
+          "in_flight": 118,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 352,
+          "probes": 61,
+          "reads": 772,
+          "recovered": 28,
+          "restart_minor": 6576000,
+          "v1_changed": 131,
+          "v1_losses": 51,
+          "v1_wins": 74,
+          "waived": 65,
+          "wrong_reads": 125
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 8,
+            "days_worse": 2,
+            "interval": [
+              8.75,
+              98.75
+            ],
+            "mean_day_sim": 48.33,
+            "total_sim": 1160.0
+          },
+          "quiet": {
+            "days_better": 16,
+            "days_worse": 7,
+            "interval": [
+              23.75,
+              233.75
+            ],
+            "mean_day_sim": 121.25,
+            "total_sim": 2910.0
+          },
+          "v1": {
+            "days_better": 16,
+            "days_worse": 8,
+            "interval": [
+              37.71,
+              239.79
+            ],
+            "mean_day_sim": 132.29,
+            "total_sim": 3175.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 156746500,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 5,
+        "days_worse": 2,
+        "interval": [
+          -8.96,
+          92.5
+        ],
+        "mean_day_sim": 37.29,
+        "total_sim": 895.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 157553000,
+          "changed_pauses": 24,
+          "delivered": 760,
+          "ever_stale": 20,
+          "extra_answers": 0,
+          "healthy_pauses": 2,
+          "in_flight": 119,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 27,
+          "reads": 852,
+          "recovered": 19,
+          "restart_minor": 6588000,
+          "v1_changed": 21,
+          "v1_losses": 8,
+          "v1_wins": 12,
+          "waived": 90,
+          "wrong_reads": 171
+        },
+        "versus": {
+          "v1": {
+            "days_better": 6,
+            "days_worse": 5,
+            "interval": [
+              -35.0,
+              63.75
+            ],
+            "mean_day_sim": 11.04,
+            "total_sim": 265.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 157579500,
+          "changed_pauses": 24,
+          "delivered": 754,
+          "ever_stale": 21,
+          "extra_answers": 0,
+          "healthy_pauses": 2,
+          "in_flight": 119,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 32,
+          "reads": 841,
+          "recovered": 21,
+          "restart_minor": 6588000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 170
+        },
+        "versus": {}
+      }
+    },
+    "missing": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 157931000,
+          "changed_pauses": 0,
+          "delivered": 0,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 564,
+          "penalized": 0,
+          "probes": 286,
+          "reads": 278,
+          "recovered": 0,
+          "restart_minor": 6558000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 45
+        },
+        "versus": {
+          "v1": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 157931000,
+          "changed_pauses": 0,
+          "delivered": 0,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 564,
+          "penalized": 0,
+          "probes": 286,
+          "reads": 278,
+          "recovered": 0,
+          "restart_minor": 6558000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 45
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          },
+          "quiet": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          },
+          "v1": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 157653000,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 0,
+        "days_worse": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "mean_day_sim": 0.0,
+        "total_sim": 0.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 157931000,
+          "changed_pauses": 0,
+          "delivered": 0,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 564,
+          "penalized": 0,
+          "probes": 286,
+          "reads": 278,
+          "recovered": 0,
+          "restart_minor": 6558000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 45
+        },
+        "versus": {
+          "v1": {
+            "days_better": 0,
+            "days_worse": 0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mean_day_sim": 0.0,
+            "total_sim": 0.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 157931000,
+          "changed_pauses": 0,
+          "delivered": 0,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 0,
+          "independent_requests": 0,
+          "omitted": 564,
+          "penalized": 0,
+          "probes": 286,
+          "reads": 278,
+          "recovered": 0,
+          "restart_minor": 6558000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 45
+        },
+        "versus": {}
+      }
+    },
+    "selective": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 156640500,
+          "changed_pauses": 1,
+          "delivered": 721,
+          "ever_stale": 39,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 29,
+          "independent_requests": 0,
+          "omitted": 258,
+          "penalized": 174,
+          "probes": 66,
+          "reads": 942,
+          "recovered": 21,
+          "restart_minor": 6585500,
+          "v1_changed": 52,
+          "v1_losses": 16,
+          "v1_wins": 34,
+          "waived": 0,
+          "wrong_reads": 162
+        },
+        "versus": {
+          "v1": {
+            "days_better": 12,
+            "days_worse": 2,
+            "interval": [
+              5.42,
+              128.33
+            ],
+            "mean_day_sim": 62.08,
+            "total_sim": 1490.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 156664000,
+          "changed_pauses": 1,
+          "delivered": 718,
+          "ever_stale": 39,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 29,
+          "independent_requests": 0,
+          "omitted": 261,
+          "penalized": 166,
+          "probes": 66,
+          "reads": 942,
+          "recovered": 21,
+          "restart_minor": 6583500,
+          "v1_changed": 65,
+          "v1_losses": 24,
+          "v1_wins": 39,
+          "waived": 75,
+          "wrong_reads": 164
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 3,
+            "days_worse": 2,
+            "interval": [
+              -45.0,
+              19.17
+            ],
+            "mean_day_sim": -9.79,
+            "total_sim": -235.0
+          },
+          "quiet": {
+            "days_better": 12,
+            "days_worse": 2,
+            "interval": [
+              6.25,
+              129.17
+            ],
+            "mean_day_sim": 63.33,
+            "total_sim": 1520.0
+          },
+          "v1": {
+            "days_better": 12,
+            "days_worse": 4,
+            "interval": [
+              -17.5,
+              125.0
+            ],
+            "mean_day_sim": 52.29,
+            "total_sim": 1255.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 157592000,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 1,
+        "days_worse": 0,
+        "interval": [
+          0.0,
+          3.75
+        ],
+        "mean_day_sim": 1.25,
+        "total_sim": 30.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 156816000,
+          "changed_pauses": 1,
+          "delivered": 716,
+          "ever_stale": 34,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 31,
+          "independent_requests": 0,
+          "omitted": 277,
+          "penalized": 0,
+          "probes": 52,
+          "reads": 972,
+          "recovered": 18,
+          "restart_minor": 6583500,
+          "v1_changed": 17,
+          "v1_losses": 10,
+          "v1_wins": 7,
+          "waived": 83,
+          "wrong_reads": 186
+        },
+        "versus": {
+          "v1": {
+            "days_better": 3,
+            "days_worse": 2,
+            "interval": [
+              -46.04,
+              16.67
+            ],
+            "mean_day_sim": -11.04,
+            "total_sim": -265.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 156789500,
+          "changed_pauses": 1,
+          "delivered": 718,
+          "ever_stale": 34,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 30,
+          "independent_requests": 0,
+          "omitted": 276,
+          "penalized": 0,
+          "probes": 53,
+          "reads": 971,
+          "recovered": 18,
+          "restart_minor": 6585500,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 185
+        },
+        "versus": {}
+      }
+    },
+    "selective_sample": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 156517500,
+          "changed_pauses": 2,
+          "delivered": 786,
+          "ever_stale": 41,
+          "extra_answers": 58,
+          "healthy_pauses": 0,
+          "in_flight": 27,
+          "independent_requests": 211,
+          "omitted": 193,
+          "penalized": 345,
+          "probes": 60,
+          "reads": 946,
+          "recovered": 23,
+          "restart_minor": 6565500,
+          "v1_changed": 95,
+          "v1_losses": 30,
+          "v1_wins": 63,
+          "waived": 0,
+          "wrong_reads": 168
+        },
+        "versus": {
+          "v1": {
+            "days_better": 18,
+            "days_worse": 4,
+            "interval": [
+              60.21,
+              279.58
+            ],
+            "mean_day_sim": 160.62,
+            "total_sim": 3855.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 156536500,
+          "changed_pauses": 2,
+          "delivered": 790,
+          "ever_stale": 39,
+          "extra_answers": 55,
+          "healthy_pauses": 0,
+          "in_flight": 27,
+          "independent_requests": 209,
+          "omitted": 195,
+          "penalized": 337,
+          "probes": 57,
+          "reads": 955,
+          "recovered": 20,
+          "restart_minor": 6565500,
+          "v1_changed": 115,
+          "v1_losses": 41,
+          "v1_wins": 71,
+          "waived": 111,
+          "wrong_reads": 167
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 4,
+            "days_worse": 4,
+            "interval": [
+              -52.92,
+              31.25
+            ],
+            "mean_day_sim": -7.92,
+            "total_sim": -190.0
+          },
+          "quiet": {
+            "days_better": 18,
+            "days_worse": 4,
+            "interval": [
+              64.17,
+              282.92
+            ],
+            "mean_day_sim": 166.88,
+            "total_sim": 4005.0
+          },
+          "v1": {
+            "days_better": 17,
+            "days_worse": 6,
+            "interval": [
+              38.96,
+              278.33
+            ],
+            "mean_day_sim": 152.71,
+            "total_sim": 3665.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 157592000,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 3,
+        "days_worse": 3,
+        "interval": [
+          -39.58,
+          53.96
+        ],
+        "mean_day_sim": 6.25,
+        "total_sim": 150.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 156937000,
+          "changed_pauses": 9,
+          "delivered": 790,
+          "ever_stale": 24,
+          "extra_answers": 66,
+          "healthy_pauses": 0,
+          "in_flight": 30,
+          "independent_requests": 212,
+          "omitted": 207,
+          "penalized": 0,
+          "probes": 31,
+          "reads": 996,
+          "recovered": 14,
+          "restart_minor": 6578500,
+          "v1_changed": 33,
+          "v1_losses": 17,
+          "v1_wins": 15,
+          "waived": 135,
+          "wrong_reads": 205
+        },
+        "versus": {
+          "v1": {
+            "days_better": 5,
+            "days_worse": 4,
+            "interval": [
+              -76.88,
+              36.67
+            ],
+            "mean_day_sim": -14.17,
+            "total_sim": -340.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 156903000,
+          "changed_pauses": 9,
+          "delivered": 789,
+          "ever_stale": 25,
+          "extra_answers": 67,
+          "healthy_pauses": 0,
+          "in_flight": 29,
+          "independent_requests": 213,
+          "omitted": 208,
+          "penalized": 0,
+          "probes": 32,
+          "reads": 994,
+          "recovered": 16,
+          "restart_minor": 6578500,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 208
+        },
+        "versus": {}
+      }
+    },
+    "six_hours": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 157692000,
+          "changed_pauses": 19,
+          "delivered": 510,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 108,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 243,
+          "probes": 133,
+          "reads": 485,
+          "recovered": 59,
+          "restart_minor": 6538500,
+          "v1_changed": 52,
+          "v1_losses": 24,
+          "v1_wins": 28,
+          "waived": 0,
+          "wrong_reads": 97
+        },
+        "versus": {
+          "v1": {
+            "days_better": 14,
+            "days_worse": 10,
+            "interval": [
+              -32.5,
+              102.92
+            ],
+            "mean_day_sim": 33.96,
+            "total_sim": 815.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 157659000,
+          "changed_pauses": 20,
+          "delivered": 514,
+          "ever_stale": 72,
+          "extra_answers": 0,
+          "healthy_pauses": 1,
+          "in_flight": 105,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 239,
+          "probes": 126,
+          "reads": 493,
+          "recovered": 59,
+          "restart_minor": 6538500,
+          "v1_changed": 60,
+          "v1_losses": 27,
+          "v1_wins": 33,
+          "waived": 18,
+          "wrong_reads": 99
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 6,
+            "days_worse": 3,
+            "interval": [
+              1.46,
+              30.83
+            ],
+            "mean_day_sim": 13.75,
+            "total_sim": 330.0
+          },
+          "quiet": {
+            "days_better": 15,
+            "days_worse": 9,
+            "interval": [
+              -6.88,
+              129.58
+            ],
+            "mean_day_sim": 59.58,
+            "total_sim": 1430.0
+          },
+          "v1": {
+            "days_better": 15,
+            "days_worse": 9,
+            "interval": [
+              -13.96,
+              114.58
+            ],
+            "mean_day_sim": 47.71,
+            "total_sim": 1145.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 156850000,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 8,
+        "days_worse": 3,
+        "interval": [
+          2.71,
+          54.79
+        ],
+        "mean_day_sim": 25.62,
+        "total_sim": 615.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 157802000,
+          "changed_pauses": 22,
+          "delivered": 534,
+          "ever_stale": 69,
+          "extra_answers": 0,
+          "healthy_pauses": 1,
+          "in_flight": 112,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 76,
+          "reads": 570,
+          "recovered": 62,
+          "restart_minor": 6538500,
+          "v1_changed": 23,
+          "v1_losses": 13,
+          "v1_wins": 10,
+          "waived": 29,
+          "wrong_reads": 139
+        },
+        "versus": {
+          "v1": {
+            "days_better": 6,
+            "days_worse": 6,
+            "interval": [
+              -44.58,
+              12.71
+            ],
+            "mean_day_sim": -11.88,
+            "total_sim": -285.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 157773500,
+          "changed_pauses": 20,
+          "delivered": 525,
+          "ever_stale": 69,
+          "extra_answers": 0,
+          "healthy_pauses": 0,
+          "in_flight": 113,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 86,
+          "reads": 552,
+          "recovered": 62,
+          "restart_minor": 6538500,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 133
+        },
+        "versus": {}
+      }
+    },
+    "timely": {
+      "accuracy": {
+        "counts": {
+          "candidate_minor": 156412000,
+          "changed_pauses": 17,
+          "delivered": 968,
+          "ever_stale": 30,
+          "extra_answers": 0,
+          "healthy_pauses": 3,
+          "in_flight": 35,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 411,
+          "probes": 36,
+          "reads": 967,
+          "recovered": 13,
+          "restart_minor": 6564000,
+          "v1_changed": 116,
+          "v1_losses": 56,
+          "v1_wins": 57,
+          "waived": 0,
+          "wrong_reads": 130
+        },
+        "versus": {
+          "v1": {
+            "days_better": 13,
+            "days_worse": 11,
+            "interval": [
+              -106.67,
+              101.04
+            ],
+            "mean_day_sim": 3.96,
+            "total_sim": 95.0
+          }
+        }
+      },
+      "both": {
+        "counts": {
+          "candidate_minor": 156420000,
+          "changed_pauses": 17,
+          "delivered": 967,
+          "ever_stale": 29,
+          "extra_answers": 0,
+          "healthy_pauses": 3,
+          "in_flight": 35,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 414,
+          "probes": 35,
+          "reads": 967,
+          "recovered": 12,
+          "restart_minor": 6564000,
+          "v1_changed": 125,
+          "v1_losses": 60,
+          "v1_wins": 61,
+          "waived": 202,
+          "wrong_reads": 131
+        },
+        "versus": {
+          "accuracy": {
+            "days_better": 5,
+            "days_worse": 2,
+            "interval": [
+              -45.42,
+              29.38
+            ],
+            "mean_day_sim": -3.33,
+            "total_sim": -80.0
+          },
+          "quiet": {
+            "days_better": 13,
+            "days_worse": 11,
+            "interval": [
+              -164.17,
+              60.62
+            ],
+            "mean_day_sim": -43.96,
+            "total_sim": -1055.0
+          },
+          "v1": {
+            "days_better": 12,
+            "days_worse": 12,
+            "interval": [
+              -103.96,
+              104.17
+            ],
+            "mean_day_sim": 0.62,
+            "total_sim": 15.0
+          }
+        }
+      },
+      "controls_minor": {
+        "no_reads": 158320000,
+        "previous": 156314500,
+        "wait": 165586500
+      },
+      "interaction": {
+        "days_better": 4,
+        "days_worse": 7,
+        "interval": [
+          -100.21,
+          3.75
+        ],
+        "mean_day_sim": -47.92,
+        "total_sim": -1150.0
+      },
+      "quiet": {
+        "counts": {
+          "candidate_minor": 156314500,
+          "changed_pauses": 24,
+          "delivered": 981,
+          "ever_stale": 0,
+          "extra_answers": 0,
+          "healthy_pauses": 4,
+          "in_flight": 38,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 0,
+          "reads": 1019,
+          "recovered": 0,
+          "restart_minor": 6552000,
+          "v1_changed": 31,
+          "v1_losses": 13,
+          "v1_wins": 17,
+          "waived": 314,
+          "wrong_reads": 163
+        },
+        "versus": {
+          "v1": {
+            "days_better": 10,
+            "days_worse": 5,
+            "interval": [
+              -7.08,
+              98.75
+            ],
+            "mean_day_sim": 44.58,
+            "total_sim": 1070.0
+          }
+        }
+      },
+      "v1": {
+        "counts": {
+          "candidate_minor": 156421500,
+          "changed_pauses": 24,
+          "delivered": 971,
+          "ever_stale": 4,
+          "extra_answers": 0,
+          "healthy_pauses": 4,
+          "in_flight": 38,
+          "independent_requests": 0,
+          "omitted": 0,
+          "penalized": 0,
+          "probes": 5,
+          "reads": 1004,
+          "recovered": 4,
+          "restart_minor": 6551000,
+          "v1_changed": 0,
+          "v1_losses": 0,
+          "v1_wins": 0,
+          "waived": 0,
+          "wrong_reads": 159
+        },
+        "versus": {}
+      }
+    }
+  }
+}

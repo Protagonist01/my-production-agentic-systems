@@ -1,5 +1,9 @@
 # Supply boundary evaluation, timing and scorecards
 
+See the [adaptive planning study and report-reader replay](supply-adaptive-results.md)
+for the separate opt-in Supply candidate. Its LLM reads invented freight bulletins.
+The interactive workbench and customer-language intake below remain unchanged.
+
 This implements the owner's four Supply recommendations in dependency order. The current
 workbench accepts structured incident commands. It has no customer-chat route or language
 model. This package strengthens that service and prepares explicit development contracts

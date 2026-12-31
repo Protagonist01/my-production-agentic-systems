@@ -1,0 +1,882 @@
+{
+  "balanced": {
+    "accuracy": {
+      "break_even_sim": 15.471,
+      "checks": 9877,
+      "cost_sim": {
+        "0": 18897225.0,
+        "1": 18907102.0,
+        "10": 18995995.0,
+        "20": 19094765.0,
+        "5": 18946610.0
+      },
+      "decisions": 6912,
+      "delay_minor": 1676064500,
+      "delivered": 8275,
+      "harm_minor": 114236500,
+      "harmful": 11916,
+      "in_flight": 621,
+      "intervention_minor": 213658000,
+      "interventions": 30230,
+      "omitted": 981,
+      "post_checks": 6588,
+      "post_cost_sim": 14253535.0,
+      "post_minor": 1422059500,
+      "probes": 1879,
+      "reads": 7998,
+      "return_minor": 79689500,
+      "shipments": 82944,
+      "total_minor": 1889722500,
+      "unchanged_reads": 3319,
+      "unresolved": 0,
+      "unsafe": 0,
+      "wait_minor": 1992395000,
+      "wrong_reads": 884
+    },
+    "accuracy_vs_shipments": {
+      "interval": [
+        309.86,
+        408.59
+      ],
+      "losses": 65,
+      "mean_sim": 359.1,
+      "wins": 221
+    },
+    "opening": {
+      "break_even_sim": 15.003,
+      "checks": 10006,
+      "cost_sim": {
+        "0": 18899910.0,
+        "1": 18909916.0,
+        "10": 18999970.0,
+        "20": 19100030.0,
+        "5": 18949940.0
+      },
+      "decisions": 6912,
+      "delay_minor": 1676219000,
+      "delivered": 8380,
+      "harm_minor": 114360500,
+      "harmful": 11932,
+      "in_flight": 635,
+      "intervention_minor": 213772000,
+      "interventions": 30254,
+      "omitted": 991,
+      "post_checks": 6717,
+      "post_cost_sim": 14256865.0,
+      "post_minor": 1422328000,
+      "probes": 1908,
+      "reads": 8098,
+      "return_minor": 79689500,
+      "shipments": 82944,
+      "total_minor": 1889991000,
+      "unchanged_reads": 3358,
+      "unresolved": 0,
+      "unsafe": 0,
+      "wait_minor": 1992395000,
+      "wrong_reads": 897
+    },
+    "opening_vs_accuracy": {
+      "interval": [
+        -28.32,
+        5.17
+      ],
+      "losses": 90,
+      "mean_sim": -11.56,
+      "wins": 75
+    },
+    "opening_vs_shipments": {
+      "interval": [
+        299.46,
+        396.81
+      ],
+      "losses": 67,
+      "mean_sim": 347.53,
+      "wins": 220
+    },
+    "shipments": {
+      "break_even_sim": null,
+      "checks": 0,
+      "cost_sim": {
+        "0": 19050030.0,
+        "1": 19050030.0,
+        "10": 19050030.0,
+        "20": 19050030.0,
+        "5": 19050030.0
+      },
+      "decisions": 6912,
+      "delay_minor": 1702211000,
+      "harm_minor": 121645000,
+      "harmful": 12057,
+      "intervention_minor": 202792000,
+      "interventions": 28322,
+      "post_checks": 0,
+      "post_cost_sim": 14304990.0,
+      "post_minor": 1430499000,
+      "return_minor": 79958500,
+      "shipments": 82944,
+      "total_minor": 1905003000,
+      "unchanged_reads": 0,
+      "unresolved": 0,
+      "unsafe": 0,
+      "wait_minor": 1992395000
+    }
+  },
+  "conditions": {
+    "blackout": {
+      "accuracy": {
+        "break_even_sim": 8.957,
+        "checks": 1218,
+        "cost_sim": {
+          "0": 3128795.0,
+          "1": 3130013.0,
+          "10": 3140975.0,
+          "20": 3153155.0,
+          "5": 3134885.0
+        },
+        "decisions": 1152,
+        "delay_minor": 278219500,
+        "delivered": 543,
+        "harm_minor": 17828500,
+        "harmful": 1863,
+        "in_flight": 0,
+        "intervention_minor": 34660000,
+        "interventions": 4907,
+        "omitted": 675,
+        "post_checks": 675,
+        "post_cost_sim": 2375075.0,
+        "post_minor": 237170000,
+        "probes": 668,
+        "reads": 550,
+        "return_minor": 12389000,
+        "shipments": 13824,
+        "total_minor": 312879500,
+        "unchanged_reads": 200,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 333527000,
+        "wrong_reads": 48
+      },
+      "accuracy_vs_shipments": {
+        "interval": [
+          25.73,
+          179.38
+        ],
+        "losses": 15,
+        "mean_sim": 100.42,
+        "wins": 32
+      },
+      "opening": {
+        "break_even_sim": 8.955,
+        "checks": 1215,
+        "cost_sim": {
+          "0": 3128825.0,
+          "1": 3130040.0,
+          "10": 3140975.0,
+          "20": 3153125.0,
+          "5": 3134900.0
+        },
+        "decisions": 1152,
+        "delay_minor": 278240500,
+        "delivered": 543,
+        "harm_minor": 17819000,
+        "harmful": 1862,
+        "in_flight": 0,
+        "intervention_minor": 34642000,
+        "interventions": 4904,
+        "omitted": 672,
+        "post_checks": 672,
+        "post_cost_sim": 2375090.0,
+        "post_minor": 237173000,
+        "probes": 672,
+        "reads": 543,
+        "return_minor": 12389000,
+        "shipments": 13824,
+        "total_minor": 312882500,
+        "unchanged_reads": 195,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 333527000,
+        "wrong_reads": 47
+      },
+      "opening_vs_accuracy": {
+        "interval": [
+          -7.5,
+          6.56
+        ],
+        "losses": 1,
+        "mean_sim": -0.31,
+        "wins": 1
+      },
+      "opening_vs_shipments": {
+        "interval": [
+          25.52,
+          178.75
+        ],
+        "losses": 15,
+        "mean_sim": 100.1,
+        "wins": 32
+      },
+      "shipments": {
+        "break_even_sim": null,
+        "checks": 0,
+        "cost_sim": {
+          "0": 3139705.0,
+          "1": 3139705.0,
+          "10": 3139705.0,
+          "20": 3139705.0,
+          "5": 3139705.0
+        },
+        "decisions": 1152,
+        "delay_minor": 280100500,
+        "harm_minor": 18366500,
+        "harmful": 1882,
+        "intervention_minor": 33870000,
+        "interventions": 4746,
+        "post_checks": 0,
+        "post_cost_sim": 2371730.0,
+        "post_minor": 237173000,
+        "return_minor": 12389000,
+        "shipments": 13824,
+        "total_minor": 313970500,
+        "unchanged_reads": 0,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 333527000
+      }
+    },
+    "continuous": {
+      "accuracy": {
+        "break_even_sim": 21.288,
+        "checks": 2155,
+        "cost_sim": {
+          "0": 3142220.0,
+          "1": 3144375.0,
+          "10": 3163770.0,
+          "20": 3185320.0,
+          "5": 3152995.0
+        },
+        "decisions": 1152,
+        "delay_minor": 278192000,
+        "delivered": 2068,
+        "harm_minor": 18797000,
+        "harmful": 1964,
+        "in_flight": 87,
+        "intervention_minor": 36030000,
+        "interventions": 5154,
+        "omitted": 0,
+        "post_checks": 1605,
+        "post_cost_sim": 2362760.0,
+        "post_minor": 235473500,
+        "probes": 55,
+        "reads": 2100,
+        "return_minor": 13642500,
+        "shipments": 13824,
+        "total_minor": 314222000,
+        "unchanged_reads": 856,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 331080000,
+        "wrong_reads": 205
+      },
+      "accuracy_vs_shipments": {
+        "interval": [
+          592.92,
+          881.67
+        ],
+        "losses": 2,
+        "mean_sim": 731.25,
+        "wins": 46
+      },
+      "opening": {
+        "break_even_sim": 21.288,
+        "checks": 2155,
+        "cost_sim": {
+          "0": 3142220.0,
+          "1": 3144375.0,
+          "10": 3163770.0,
+          "20": 3185320.0,
+          "5": 3152995.0
+        },
+        "decisions": 1152,
+        "delay_minor": 278192000,
+        "delivered": 2068,
+        "harm_minor": 18797000,
+        "harmful": 1964,
+        "in_flight": 87,
+        "intervention_minor": 36030000,
+        "interventions": 5154,
+        "omitted": 0,
+        "post_checks": 1605,
+        "post_cost_sim": 2362760.0,
+        "post_minor": 235473500,
+        "probes": 55,
+        "reads": 2100,
+        "return_minor": 13642500,
+        "shipments": 13824,
+        "total_minor": 314222000,
+        "unchanged_reads": 856,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 331080000,
+        "wrong_reads": 205
+      },
+      "opening_vs_accuracy": {
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "mean_sim": 0.0,
+        "wins": 0
+      },
+      "opening_vs_shipments": {
+        "interval": [
+          592.92,
+          881.67
+        ],
+        "losses": 2,
+        "mean_sim": 731.25,
+        "wins": 46
+      },
+      "shipments": {
+        "break_even_sim": null,
+        "checks": 0,
+        "cost_sim": {
+          "0": 3188095.0,
+          "1": 3188095.0,
+          "10": 3188095.0,
+          "20": 3188095.0,
+          "5": 3188095.0
+        },
+        "decisions": 1152,
+        "delay_minor": 285081500,
+        "harm_minor": 21426500,
+        "harmful": 2074,
+        "intervention_minor": 33728000,
+        "interventions": 4705,
+        "post_checks": 0,
+        "post_cost_sim": 2387535.0,
+        "post_minor": 238753500,
+        "return_minor": 13911500,
+        "shipments": 13824,
+        "total_minor": 318809500,
+        "unchanged_reads": 0,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 331080000
+      }
+    },
+    "local": {
+      "accuracy": {
+        "break_even_sim": 14.455,
+        "checks": 1614,
+        "cost_sim": {
+          "0": 3152400.0,
+          "1": 3154014.0,
+          "10": 3168540.0,
+          "20": 3184680.0,
+          "5": 3160470.0
+        },
+        "decisions": 1152,
+        "delay_minor": 279438000,
+        "delivered": 1416,
+        "harm_minor": 19042500,
+        "harmful": 2029,
+        "in_flight": 198,
+        "intervention_minor": 35802000,
+        "interventions": 5037,
+        "omitted": 0,
+        "post_checks": 1065,
+        "post_cost_sim": 2401300.0,
+        "post_minor": 239597500,
+        "probes": 307,
+        "reads": 1307,
+        "return_minor": 13744000,
+        "shipments": 13824,
+        "total_minor": 315240000,
+        "unchanged_reads": 569,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 331913500,
+        "wrong_reads": 175
+      },
+      "accuracy_vs_shipments": {
+        "interval": [
+          175.42,
+          454.79
+        ],
+        "losses": 14,
+        "mean_sim": 317.92,
+        "wins": 34
+      },
+      "opening": {
+        "break_even_sim": 14.066,
+        "checks": 1617,
+        "cost_sim": {
+          "0": 3152985.0,
+          "1": 3154602.0,
+          "10": 3169155.0,
+          "20": 3185325.0,
+          "5": 3161070.0
+        },
+        "decisions": 1152,
+        "delay_minor": 279706500,
+        "delivered": 1412,
+        "harm_minor": 18951000,
+        "harmful": 2007,
+        "in_flight": 205,
+        "intervention_minor": 35592000,
+        "interventions": 4995,
+        "omitted": 0,
+        "post_checks": 1068,
+        "post_cost_sim": 2401900.0,
+        "post_minor": 239656000,
+        "probes": 337,
+        "reads": 1280,
+        "return_minor": 13744000,
+        "shipments": 13824,
+        "total_minor": 315298500,
+        "unchanged_reads": 559,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 331913500,
+        "wrong_reads": 157
+      },
+      "opening_vs_accuracy": {
+        "interval": [
+          -57.71,
+          38.33
+        ],
+        "losses": 28,
+        "mean_sim": -12.5,
+        "wins": 17
+      },
+      "opening_vs_shipments": {
+        "interval": [
+          177.5,
+          436.77
+        ],
+        "losses": 12,
+        "mean_sim": 305.42,
+        "wins": 36
+      },
+      "shipments": {
+        "break_even_sim": null,
+        "checks": 0,
+        "cost_sim": {
+          "0": 3175730.0,
+          "1": 3175730.0,
+          "10": 3175730.0,
+          "20": 3175730.0,
+          "5": 3175730.0
+        },
+        "decisions": 1152,
+        "delay_minor": 284075000,
+        "harm_minor": 19811500,
+        "harmful": 2003,
+        "intervention_minor": 33498000,
+        "interventions": 4665,
+        "post_checks": 0,
+        "post_cost_sim": 2408140.0,
+        "post_minor": 240814000,
+        "return_minor": 13744000,
+        "shipments": 13824,
+        "total_minor": 317573000,
+        "unchanged_reads": 0,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 331913500
+      }
+    },
+    "quiet": {
+      "accuracy": {
+        "break_even_sim": 17.623,
+        "checks": 1851,
+        "cost_sim": {
+          "0": 3164395.0,
+          "1": 3166246.0,
+          "10": 3182905.0,
+          "20": 3201415.0,
+          "5": 3173650.0
+        },
+        "decisions": 1152,
+        "delay_minor": 280275500,
+        "delivered": 1589,
+        "harm_minor": 19500000,
+        "harmful": 2000,
+        "in_flight": 262,
+        "intervention_minor": 36164000,
+        "interventions": 5098,
+        "omitted": 0,
+        "post_checks": 1290,
+        "post_cost_sim": 2380635.0,
+        "post_minor": 237418500,
+        "probes": 257,
+        "reads": 1594,
+        "return_minor": 13610000,
+        "shipments": 13824,
+        "total_minor": 316439500,
+        "unchanged_reads": 686,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 332617000,
+        "wrong_reads": 152
+      },
+      "accuracy_vs_shipments": {
+        "interval": [
+          376.98,
+          597.6
+        ],
+        "losses": 4,
+        "mean_sim": 486.77,
+        "wins": 44
+      },
+      "opening": {
+        "break_even_sim": 16.612,
+        "checks": 1911,
+        "cost_sim": {
+          "0": 3165270.0,
+          "1": 3167181.0,
+          "10": 3184380.0,
+          "20": 3203490.0,
+          "5": 3174825.0
+        },
+        "decisions": 1152,
+        "delay_minor": 280177000,
+        "delivered": 1644,
+        "harm_minor": 19637500,
+        "harmful": 2018,
+        "in_flight": 267,
+        "intervention_minor": 36350000,
+        "interventions": 5131,
+        "omitted": 0,
+        "post_checks": 1350,
+        "post_cost_sim": 2381810.0,
+        "post_minor": 237506000,
+        "probes": 262,
+        "reads": 1649,
+        "return_minor": 13610000,
+        "shipments": 13824,
+        "total_minor": 316527000,
+        "unchanged_reads": 716,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 332617000,
+        "wrong_reads": 154
+      },
+      "opening_vs_accuracy": {
+        "interval": [
+          -85.31,
+          37.08
+        ],
+        "losses": 22,
+        "mean_sim": -24.48,
+        "wins": 24
+      },
+      "opening_vs_shipments": {
+        "interval": [
+          356.77,
+          570.62
+        ],
+        "losses": 4,
+        "mean_sim": 462.29,
+        "wins": 44
+      },
+      "shipments": {
+        "break_even_sim": null,
+        "checks": 0,
+        "cost_sim": {
+          "0": 3197015.0,
+          "1": 3197015.0,
+          "10": 3197015.0,
+          "20": 3197015.0,
+          "5": 3197015.0
+        },
+        "decisions": 1152,
+        "delay_minor": 286119500,
+        "harm_minor": 20713000,
+        "harmful": 2017,
+        "intervention_minor": 33582000,
+        "interventions": 4698,
+        "post_checks": 0,
+        "post_cost_sim": 2393840.0,
+        "post_minor": 239384000,
+        "return_minor": 13610000,
+        "shipments": 13824,
+        "total_minor": 319701500,
+        "unchanged_reads": 0,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 332617000
+      }
+    },
+    "temporary": {
+      "accuracy": {
+        "break_even_sim": 14.986,
+        "checks": 2069,
+        "cost_sim": {
+          "0": 3157625.0,
+          "1": 3159694.0,
+          "10": 3178315.0,
+          "20": 3199005.0,
+          "5": 3167970.0
+        },
+        "decisions": 1152,
+        "delay_minor": 279574500,
+        "delivered": 1689,
+        "harm_minor": 19168500,
+        "harmful": 2042,
+        "in_flight": 74,
+        "intervention_minor": 36188000,
+        "interventions": 5155,
+        "omitted": 306,
+        "post_checks": 1520,
+        "post_cost_sim": 2370045.0,
+        "post_minor": 236244500,
+        "probes": 216,
+        "reads": 1853,
+        "return_minor": 12894000,
+        "shipments": 13824,
+        "total_minor": 315762500,
+        "unchanged_reads": 782,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 332052500,
+        "wrong_reads": 200
+      },
+      "accuracy_vs_shipments": {
+        "interval": [
+          293.54,
+          568.23
+        ],
+        "losses": 10,
+        "mean_sim": 430.42,
+        "wins": 38
+      },
+      "opening": {
+        "break_even_sim": 14.383,
+        "checks": 2138,
+        "cost_sim": {
+          "0": 3157880.0,
+          "1": 3160018.0,
+          "10": 3179260.0,
+          "20": 3200640.0,
+          "5": 3168570.0
+        },
+        "decisions": 1152,
+        "delay_minor": 279432000,
+        "delivered": 1743,
+        "harm_minor": 19247000,
+        "harmful": 2061,
+        "in_flight": 76,
+        "intervention_minor": 36356000,
+        "interventions": 5194,
+        "omitted": 319,
+        "post_checks": 1589,
+        "post_cost_sim": 2370645.0,
+        "post_minor": 236270000,
+        "probes": 208,
+        "reads": 1930,
+        "return_minor": 12894000,
+        "shipments": 13824,
+        "total_minor": 315788000,
+        "unchanged_reads": 810,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 332052500,
+        "wrong_reads": 227
+      },
+      "opening_vs_accuracy": {
+        "interval": [
+          -63.65,
+          39.48
+        ],
+        "losses": 27,
+        "mean_sim": -12.5,
+        "wins": 21
+      },
+      "opening_vs_shipments": {
+        "interval": [
+          282.71,
+          559.06
+        ],
+        "losses": 10,
+        "mean_sim": 417.92,
+        "wins": 38
+      },
+      "shipments": {
+        "break_even_sim": null,
+        "checks": 0,
+        "cost_sim": {
+          "0": 3188630.0,
+          "1": 3188630.0,
+          "10": 3188630.0,
+          "20": 3188630.0,
+          "5": 3188630.0
+        },
+        "decisions": 1152,
+        "delay_minor": 284575000,
+        "harm_minor": 20994500,
+        "harmful": 2091,
+        "intervention_minor": 34288000,
+        "interventions": 4796,
+        "post_checks": 0,
+        "post_cost_sim": 2384280.0,
+        "post_minor": 238428000,
+        "return_minor": 12894000,
+        "shipments": 13824,
+        "total_minor": 318863000,
+        "unchanged_reads": 0,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 332052500
+      }
+    },
+    "widespread": {
+      "accuracy": {
+        "break_even_sim": 9.345,
+        "checks": 970,
+        "cost_sim": {
+          "0": 3151790.0,
+          "1": 3152760.0,
+          "10": 3161490.0,
+          "20": 3171190.0,
+          "5": 3156640.0
+        },
+        "decisions": 1152,
+        "delay_minor": 280365000,
+        "delivered": 970,
+        "harm_minor": 19900000,
+        "harmful": 2018,
+        "in_flight": 0,
+        "intervention_minor": 34814000,
+        "interventions": 4879,
+        "omitted": 0,
+        "post_checks": 433,
+        "post_cost_sim": 2363720.0,
+        "post_minor": 236155500,
+        "probes": 376,
+        "reads": 594,
+        "return_minor": 13410000,
+        "shipments": 13824,
+        "total_minor": 315179000,
+        "unchanged_reads": 226,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 331205000,
+        "wrong_reads": 104
+      },
+      "accuracy_vs_shipments": {
+        "interval": [
+          10.31,
+          168.54
+        ],
+        "losses": 20,
+        "mean_sim": 87.81,
+        "wins": 27
+      },
+      "opening": {
+        "break_even_sim": 8.376,
+        "checks": 970,
+        "cost_sim": {
+          "0": 3152730.0,
+          "1": 3153700.0,
+          "10": 3162430.0,
+          "20": 3172130.0,
+          "5": 3157580.0
+        },
+        "decisions": 1152,
+        "delay_minor": 280471000,
+        "delivered": 970,
+        "harm_minor": 19909000,
+        "harmful": 2020,
+        "in_flight": 0,
+        "intervention_minor": 34802000,
+        "interventions": 4876,
+        "omitted": 0,
+        "post_checks": 433,
+        "post_cost_sim": 2364660.0,
+        "post_minor": 236249500,
+        "probes": 374,
+        "reads": 596,
+        "return_minor": 13410000,
+        "shipments": 13824,
+        "total_minor": 315273000,
+        "unchanged_reads": 222,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 331205000,
+        "wrong_reads": 107
+      },
+      "opening_vs_accuracy": {
+        "interval": [
+          -53.65,
+          11.67
+        ],
+        "losses": 12,
+        "mean_sim": -19.58,
+        "wins": 12
+      },
+      "opening_vs_shipments": {
+        "interval": [
+          -8.44,
+          146.77
+        ],
+        "losses": 24,
+        "mean_sim": 68.23,
+        "wins": 24
+      },
+      "shipments": {
+        "break_even_sim": null,
+        "checks": 0,
+        "cost_sim": {
+          "0": 3160855.0,
+          "1": 3160855.0,
+          "10": 3160855.0,
+          "20": 3160855.0,
+          "5": 3160855.0
+        },
+        "decisions": 1152,
+        "delay_minor": 282259500,
+        "harm_minor": 20333000,
+        "harmful": 1990,
+        "intervention_minor": 33826000,
+        "interventions": 4712,
+        "post_checks": 0,
+        "post_cost_sim": 2359465.0,
+        "post_minor": 235946500,
+        "return_minor": 13410000,
+        "shipments": 13824,
+        "total_minor": 316085500,
+        "unchanged_reads": 0,
+        "unresolved": 0,
+        "unsafe": 0,
+        "wait_minor": 331205000
+      }
+    }
+  },
+  "local": {
+    "latency": {
+      "accuracy": {
+        "count": 6912,
+        "p50_ms": 11.202,
+        "p95_ms": 43.387,
+        "p95_plus_100ms_per_read": 241.415
+      },
+      "opening": {
+        "count": 6912,
+        "p50_ms": 11.597,
+        "p95_ms": 42.487,
+        "p95_plus_100ms_per_read": 240.746
+      },
+      "shipments": {
+        "count": 6912,
+        "p50_ms": 2.43,
+        "p95_ms": 6.26,
+        "p95_plus_100ms_per_read": 6.26
+      }
+    },
+    "python": "3.13.4",
+    "system": "Windows"
+  }
+}

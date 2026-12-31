@@ -1,0 +1,701 @@
+{
+  "losses": [
+    {
+      "final_excess": 110,
+      "parcels": [
+        {
+          "actual": "clear",
+          "after": "wait",
+          "before": "reroute",
+          "change": 40,
+          "excess": 0,
+          "parcel": "parcel-2",
+          "region": "west",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "reroute",
+          "change": 0,
+          "excess": 110,
+          "parcel": "parcel-3",
+          "region": "east",
+          "signal": null
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": -120,
+          "excess": 0,
+          "parcel": "parcel-10",
+          "region": "north",
+          "signal": "congested"
+        }
+      ],
+      "prior_excess": 190,
+      "reads": [
+        {
+          "actual": "congested",
+          "region": "north",
+          "signal": "congested"
+        },
+        {
+          "actual": "clear",
+          "region": "west",
+          "signal": "congested"
+        }
+      ],
+      "report_change": -80,
+      "seed": 41001,
+      "waiting": 1780
+    },
+    {
+      "final_excess": 200,
+      "parcels": [
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "reroute",
+          "change": 0,
+          "excess": 80,
+          "parcel": "parcel-0",
+          "region": "east",
+          "signal": "clear"
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": 10,
+          "excess": 0,
+          "parcel": "parcel-2",
+          "region": "west",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "reroute",
+          "change": 0,
+          "excess": 20,
+          "parcel": "parcel-3",
+          "region": "east",
+          "signal": "clear"
+        },
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "wait",
+          "change": 100,
+          "excess": 100,
+          "parcel": "parcel-9",
+          "region": "east",
+          "signal": "clear"
+        }
+      ],
+      "prior_excess": 90,
+      "reads": [
+        {
+          "actual": "congested",
+          "region": "east",
+          "signal": "clear"
+        },
+        {
+          "actual": "congested",
+          "region": "west",
+          "signal": "congested"
+        }
+      ],
+      "report_change": 110,
+      "seed": 41003,
+      "waiting": 1235
+    },
+    {
+      "final_excess": 50,
+      "parcels": [
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "reroute",
+          "change": 0,
+          "excess": -40,
+          "parcel": "parcel-1",
+          "region": "north",
+          "signal": "clear"
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": 60,
+          "excess": 0,
+          "parcel": "parcel-5",
+          "region": "west",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "expedite",
+          "before": "wait",
+          "change": 30,
+          "excess": 30,
+          "parcel": "parcel-7",
+          "region": "north",
+          "signal": "clear"
+        },
+        {
+          "actual": "congested",
+          "after": "expedite",
+          "before": "wait",
+          "change": 60,
+          "excess": 60,
+          "parcel": "parcel-10",
+          "region": "north",
+          "signal": "clear"
+        }
+      ],
+      "prior_excess": -100,
+      "reads": [
+        {
+          "actual": "congested",
+          "region": "west",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "region": "north",
+          "signal": "clear"
+        }
+      ],
+      "report_change": 150,
+      "seed": 41007,
+      "waiting": 1345
+    },
+    {
+      "final_excess": 20,
+      "parcels": [
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": -120,
+          "excess": 0,
+          "parcel": "parcel-1",
+          "region": "north",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": 40,
+          "excess": 0,
+          "parcel": "parcel-4",
+          "region": "north",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "reroute",
+          "change": 0,
+          "excess": 20,
+          "parcel": "parcel-5",
+          "region": "west",
+          "signal": null
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": -40,
+          "excess": 0,
+          "parcel": "parcel-7",
+          "region": "north",
+          "signal": "congested"
+        },
+        {
+          "actual": "clear",
+          "after": "wait",
+          "before": "reroute",
+          "change": 140,
+          "excess": 0,
+          "parcel": "parcel-9",
+          "region": "east",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": -120,
+          "excess": 0,
+          "parcel": "parcel-10",
+          "region": "north",
+          "signal": "congested"
+        }
+      ],
+      "prior_excess": 120,
+      "reads": [
+        {
+          "actual": "congested",
+          "region": "north",
+          "signal": "congested"
+        },
+        {
+          "actual": "clear",
+          "region": "east",
+          "signal": "congested"
+        }
+      ],
+      "report_change": -100,
+      "seed": 41015,
+      "waiting": 2575
+    },
+    {
+      "final_excess": 20,
+      "parcels": [
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": 40,
+          "excess": 0,
+          "parcel": "parcel-3",
+          "region": "east",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": -140,
+          "excess": 0,
+          "parcel": "parcel-5",
+          "region": "west",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": 130,
+          "excess": 0,
+          "parcel": "parcel-6",
+          "region": "east",
+          "signal": "congested"
+        },
+        {
+          "actual": "clear",
+          "after": "reroute",
+          "before": "reroute",
+          "change": 0,
+          "excess": 20,
+          "parcel": "parcel-7",
+          "region": "north",
+          "signal": null
+        }
+      ],
+      "prior_excess": -10,
+      "reads": [
+        {
+          "actual": "congested",
+          "region": "west",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "region": "east",
+          "signal": "congested"
+        }
+      ],
+      "report_change": 30,
+      "seed": 41018,
+      "waiting": 2285
+    },
+    {
+      "final_excess": 240,
+      "parcels": [
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "reroute",
+          "change": 0,
+          "excess": 20,
+          "parcel": "parcel-2",
+          "region": "west",
+          "signal": null
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": -20,
+          "excess": 0,
+          "parcel": "parcel-4",
+          "region": "north",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": -80,
+          "excess": 0,
+          "parcel": "parcel-6",
+          "region": "east",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "reroute",
+          "change": 0,
+          "excess": 110,
+          "parcel": "parcel-8",
+          "region": "west",
+          "signal": null
+        },
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "reroute",
+          "change": 0,
+          "excess": 110,
+          "parcel": "parcel-11",
+          "region": "west",
+          "signal": null
+        }
+      ],
+      "prior_excess": 340,
+      "reads": [
+        {
+          "actual": "congested",
+          "region": "east",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "region": "north",
+          "signal": "congested"
+        }
+      ],
+      "report_change": -100,
+      "seed": 41019,
+      "waiting": 2840
+    },
+    {
+      "final_excess": 20,
+      "parcels": [
+        {
+          "actual": "clear",
+          "after": "wait",
+          "before": "reroute",
+          "change": 40,
+          "excess": 0,
+          "parcel": "parcel-1",
+          "region": "north",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": -40,
+          "excess": 0,
+          "parcel": "parcel-2",
+          "region": "west",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": -80,
+          "excess": 0,
+          "parcel": "parcel-8",
+          "region": "west",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "reroute",
+          "change": 0,
+          "excess": 20,
+          "parcel": "parcel-9",
+          "region": "east",
+          "signal": null
+        }
+      ],
+      "prior_excess": 100,
+      "reads": [
+        {
+          "actual": "congested",
+          "region": "west",
+          "signal": "congested"
+        },
+        {
+          "actual": "clear",
+          "region": "north",
+          "signal": "congested"
+        }
+      ],
+      "report_change": -80,
+      "seed": 41021,
+      "waiting": 1635
+    },
+    {
+      "final_excess": 290,
+      "parcels": [
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "reroute",
+          "change": 0,
+          "excess": 80,
+          "parcel": "parcel-0",
+          "region": "east",
+          "signal": "clear"
+        },
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "reroute",
+          "change": 0,
+          "excess": 60,
+          "parcel": "parcel-1",
+          "region": "north",
+          "signal": null
+        },
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "reroute",
+          "change": 0,
+          "excess": 110,
+          "parcel": "parcel-3",
+          "region": "east",
+          "signal": "clear"
+        },
+        {
+          "actual": "congested",
+          "after": "expedite",
+          "before": "wait",
+          "change": 40,
+          "excess": 40,
+          "parcel": "parcel-9",
+          "region": "east",
+          "signal": "clear"
+        },
+        {
+          "actual": "clear",
+          "after": "wait",
+          "before": "reroute",
+          "change": 120,
+          "excess": 0,
+          "parcel": "parcel-11",
+          "region": "west",
+          "signal": "congested"
+        }
+      ],
+      "prior_excess": 130,
+      "reads": [
+        {
+          "actual": "clear",
+          "region": "west",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "region": "east",
+          "signal": "clear"
+        }
+      ],
+      "report_change": 160,
+      "seed": 41022,
+      "waiting": 2100
+    },
+    {
+      "final_excess": 270,
+      "parcels": [
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": 70,
+          "excess": 0,
+          "parcel": "parcel-0",
+          "region": "east",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": -40,
+          "excess": 0,
+          "parcel": "parcel-1",
+          "region": "north",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "expedite",
+          "change": 10,
+          "excess": 0,
+          "parcel": "parcel-3",
+          "region": "east",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "reroute",
+          "change": 0,
+          "excess": 170,
+          "parcel": "parcel-5",
+          "region": "west",
+          "signal": null
+        },
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "reroute",
+          "change": 0,
+          "excess": 100,
+          "parcel": "parcel-8",
+          "region": "west",
+          "signal": null
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": -100,
+          "excess": 0,
+          "parcel": "parcel-9",
+          "region": "east",
+          "signal": "congested"
+        }
+      ],
+      "prior_excess": 330,
+      "reads": [
+        {
+          "actual": "congested",
+          "region": "east",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "region": "north",
+          "signal": "congested"
+        }
+      ],
+      "report_change": -60,
+      "seed": 41027,
+      "waiting": 2345
+    },
+    {
+      "final_excess": 90,
+      "parcels": [
+        {
+          "actual": "congested",
+          "after": "expedite",
+          "before": "expedite",
+          "change": 0,
+          "excess": 20,
+          "parcel": "parcel-1",
+          "region": "north",
+          "signal": "clear"
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": -20,
+          "excess": 0,
+          "parcel": "parcel-2",
+          "region": "west",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "after": "reroute",
+          "before": "wait",
+          "change": 70,
+          "excess": 70,
+          "parcel": "parcel-7",
+          "region": "north",
+          "signal": "clear"
+        },
+        {
+          "actual": "congested",
+          "after": "wait",
+          "before": "reroute",
+          "change": 20,
+          "excess": 0,
+          "parcel": "parcel-8",
+          "region": "west",
+          "signal": "congested"
+        }
+      ],
+      "prior_excess": 20,
+      "reads": [
+        {
+          "actual": "congested",
+          "region": "west",
+          "signal": "congested"
+        },
+        {
+          "actual": "congested",
+          "region": "north",
+          "signal": "clear"
+        }
+      ],
+      "report_change": 70,
+      "seed": 41032,
+      "waiting": 1575
+    }
+  ],
+  "training_hours": {
+    "clear": [
+      [
+        25,
+        48,
+        75
+      ],
+      [
+        35,
+        102,
+        242
+      ],
+      [
+        63,
+        200,
+        545
+      ]
+    ],
+    "congested": [
+      [
+        54,
+        -27,
+        4
+      ],
+      [
+        63,
+        -33,
+        76
+      ],
+      [
+        95,
+        -51,
+        185
+      ]
+    ]
+  },
+  "unit": "SIM"
+}
